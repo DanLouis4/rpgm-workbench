@@ -38,6 +38,7 @@ public class ImageController {
      * Constructs the ImageController with the configured Cloudinary client.
      *
      * @param cloudinary configured Cloudinary client
+     * @param imageService service used for image operations
      */
     public ImageController(Cloudinary cloudinary, ImageService imageService) {
         this.cloudinary = cloudinary;
@@ -180,7 +181,14 @@ public class ImageController {
     }
 
 
-    /** Saves a Campaign's 5:2 hero crop after checking record ownership. */
+    /**
+     * Saves a Campaign's 5:2 hero crop after checking record ownership.
+     *
+     * @param campaignId identifier of the Campaign
+     * @param request current HTTP request
+     * @param authentication current Spring Security authentication
+     * @return HTTP response containing the crop result or an error message
+     */
     @PostMapping("/campaigns/{campaignId}/crop")
     @ResponseBody
     public ResponseEntity<Map<String, String>> saveCampaignImageCrop(
@@ -211,7 +219,14 @@ public class ImageController {
                     .body(Map.of("error", "Unable to save image crop."));
         }
     }
-    /** Saves a Character portrait's custom 3:4 crop after ownership checks. */
+    /**
+     * Saves a Character portrait's custom 3:4 crop after ownership checks.
+     *
+     * @param characterId identifier of the Character
+     * @param request current HTTP request
+     * @param authentication current Spring Security authentication
+     * @return HTTP response containing the portrait crop result or an error message
+     */
     @PostMapping("/characters/{characterId}/crop")
     @ResponseBody
     public ResponseEntity<Map<String, String>> saveCharacterImageCrop(

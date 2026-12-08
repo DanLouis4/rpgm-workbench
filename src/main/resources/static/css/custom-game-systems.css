@@ -94,8 +94,9 @@
     filter: brightness(1.03);
 }
 
-.rpgm-game-systems-card:nth-child(3n),
-.rpgm-game-systems-card:last-child {
+/* Count record cards only; membership modals are sibling div elements. */
+.rpgm-game-systems-card:nth-of-type(3n),
+.rpgm-game-systems-card:last-of-type {
     border-right: 1px solid var(--rpgm-gold);
 }
 
@@ -307,6 +308,19 @@
 }
 
 
+/* Join Campaign */
+.rpgm-action-join {
+    background-color: var(--rpgm-control-brown);
+    color: var(--rpgm-cream);
+}
+
+.rpgm-action-join:hover,
+.rpgm-action-join:focus {
+    background-color: var(--rpgm-control-brown-hover);
+    color: var(--rpgm-cream);
+}
+
+
 .rpgm-action-delete {
     background-color: #7A3030;
     color: var(--rpgm-cream);
@@ -340,12 +354,12 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .rpgm-game-systems-card {
+    .rpgm-game-systems-card:nth-of-type(n) {
         border-right: 0;
     }
 
-    .rpgm-game-systems-card:nth-child(2n),
-    .rpgm-game-systems-card:last-child {
+    .rpgm-game-systems-card:nth-of-type(2n),
+    .rpgm-game-systems-card:last-of-type {
         border-right: 1px solid var(--rpgm-gold);
     }
 }
@@ -355,7 +369,7 @@
         grid-template-columns: 1fr;
     }
 
-    .rpgm-game-systems-card {
+    .rpgm-game-systems-card:nth-of-type(n) {
         border-right: 1px solid var(--rpgm-gold);
     }
 }
@@ -645,6 +659,16 @@
 
     letter-spacing: 0.03em;
     text-transform: uppercase;
+}
+
+
+.rpgm-system-config-page .rpgm-option-value-count {
+    border-color: rgba(225, 160, 71, 0.35);
+
+    background:
+        rgba(225, 160, 71, 0.10);
+
+    color: var(--rpgm-gold-light);
 }
 
 
@@ -1132,10 +1156,10 @@
     margin-bottom: 1rem;
 
     border:
-        1px solid rgba(80, 55, 30, 0.22);
+        1px solid rgba(225, 160, 71, 0.30);
 
     background:
-        rgba(247, 236, 192, 0.18);
+        #293442;
 }
 
 
@@ -1190,12 +1214,12 @@ details[open]>summary .rpgm-config-collapse-icon {
 
 .rpgm-config-parent-value-body .rpgm-config-option-value {
     border:
-        1px solid rgba(80, 55, 30, 0.18);
+        1px solid rgba(225, 160, 71, 0.25);
 
     margin-top: 0.5rem;
 
     background:
-        rgba(255, 255, 255, 0.60);
+        #19212c;
 }
 
 /* ---------------------------------------------------------

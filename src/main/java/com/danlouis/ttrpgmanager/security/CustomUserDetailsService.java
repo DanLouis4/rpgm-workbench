@@ -55,7 +55,10 @@ public class CustomUserDetailsService implements UserDetailsService {
                 .withUsername(user.getUsername())
                 .password(user.getPasswordHash())
                 .roles(user.getRole().getRoleName())
-                .disabled(!user.isEnabled())
+                .disabled(!user.isEnabled() || (!"ADMINISTRATOR".equals(user.getRole().getRoleName())
+                        && (com.danlouis.ttrpgmanager.entity.Role.functionalRank(user.getRole().getRoleName()) < 0
+                        || com.danlouis.ttrpgmanager.entity.Role.functionalRank(user.getRole().getRoleName())
+                        > com.danlouis.ttrpgmanager.entity.Role.functionalRank(user.getMaxRole().getRoleName()))))
                 .build();
     }
 }

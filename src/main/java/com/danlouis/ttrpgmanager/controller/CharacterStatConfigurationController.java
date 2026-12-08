@@ -32,6 +32,13 @@ public class CharacterStatConfigurationController {
     private final CharacterDetailsService detailsService;
     private final CharacterStatConfigurationService configurationService;
 
+    /**
+     * Constructs a CharacterStatConfigurationController instance with the supplied dependencies.
+     *
+     * @param characterService service used for character operations
+     * @param detailsService service used for character details operations
+     * @param configurationService service used for character stat configuration operations
+     */
     public CharacterStatConfigurationController(CharacterService characterService,
             CharacterDetailsService detailsService,
             CharacterStatConfigurationService configurationService) {
@@ -40,6 +47,14 @@ public class CharacterStatConfigurationController {
         this.configurationService = configurationService;
     }
 
+    /**
+     * Displays the configurable statistics for a Character the user may manage.
+     *
+     * @param characterId identifier of the Character
+     * @param authentication current Spring Security authentication
+     * @param model model used to supply view attributes
+     * @return Character statistic configuration view
+     */
     @GetMapping
     public String showStats(@PathVariable Long characterId, Authentication authentication, Model model) {
         String username = authentication == null ? null : authentication.getName();
@@ -60,6 +75,15 @@ public class CharacterStatConfigurationController {
         }
     }
 
+    /**
+     * Processes submitted Character statistic values through the configuration services.
+     *
+     * @param characterId identifier of the Character
+     * @param submitted submitted configuration values
+     * @param authentication current Spring Security authentication
+     * @param redirectAttributes redirect attributes used to carry feedback
+     * @return redirect for the Character statistic workflow
+     */
     @PostMapping
     public String saveStats(@PathVariable Long characterId,
             @RequestParam Map<String, String> submitted,

@@ -966,3 +966,99 @@
     }
 
 }
+
+/* ---------------------------------------------------------
+   Content Reporting Control
+   --------------------------------------------------------- */
+
+.rpgm-profile-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.rpgm-profile-navigation .rpgm-profile-back-link {
+    margin-bottom: 0;
+}
+
+.rpgm-report-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 1.85rem;
+    padding: 0;
+    background: transparent;
+    color: #aaa398;
+    border: 1px solid rgba(170, 163, 152, 0.35);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.rpgm-report-button:hover,
+.rpgm-report-button:focus-visible {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.rpgm-report-button:focus-visible {
+    outline: 2px solid #dc3545;
+    outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   Content Reporting Modal
+   --------------------------------------------------------- */
+
+.rpgm-report-modal {
+    background-color: var(--rpgm-parchment);
+    background-image:
+        linear-gradient(rgba(247, 236, 192, 0.82),
+            rgba(244, 207, 127, 0.72)),
+        url("../images/textures/parchment-grain.webp");
+    background-repeat: repeat;
+    background-size: auto, 512px 512px;
+    border: 1px solid var(--rpgm-gold);
+    border-radius: 0.25rem;
+    color: var(--rpgm-brown);
+}
+
+.rpgm-report-modal .modal-title {
+    color: var(--rpgm-brown);
+    font-family: var(--rpgm-font-heading);
+    font-weight: 600;
+}
+
+.rpgm-report-modal .modal-header,
+.rpgm-report-modal .modal-footer {
+    border-color: rgba(83, 46, 28, 0.25);
+}
+
+.rpgm-report-modal .modal-body a {
+    color: var(--rpgm-control-brown);
+    font-weight: 600;
+    text-decoration: underline;
+    transition: color 0.18s ease;
+}
+
+.rpgm-report-modal .modal-body a:hover,
+.rpgm-report-modal .modal-body a:focus {
+    color: var(--rpgm-copper);
+}
+
+.rpgm-report-modal .btn-secondary {
+    --bs-btn-color: var(--rpgm-parchment);
+    --bs-btn-bg: var(--rpgm-control-brown);
+    --bs-btn-border-color: var(--rpgm-control-brown);
+    --bs-btn-hover-color: var(--rpgm-cream);
+    --bs-btn-hover-bg: var(--rpgm-control-brown-hover);
+    --bs-btn-hover-border-color: var(--rpgm-control-brown-hover);
+    --bs-btn-active-color: var(--rpgm-cream);
+    --bs-btn-active-bg: var(--rpgm-brown);
+    --bs-btn-active-border-color: var(--rpgm-brown);
+    --bs-btn-focus-shadow-rgb: 83, 46, 28;
+}

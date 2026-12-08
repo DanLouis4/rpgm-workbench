@@ -11,10 +11,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.danlouis.ttrpgmanager.entity.Character;
 import com.danlouis.ttrpgmanager.entity.CharacterProfile;
-import com.danlouis.ttrpgmanager.repository.CharacterProfileRepository;
 import com.danlouis.ttrpgmanager.entity.GameSystem;
 import com.danlouis.ttrpgmanager.entity.User;
 import com.danlouis.ttrpgmanager.form.CharacterForm;
+import com.danlouis.ttrpgmanager.repository.CharacterProfileRepository;
 import com.danlouis.ttrpgmanager.repository.CharacterRepository;
 import com.danlouis.ttrpgmanager.repository.GameSystemRepository;
 import com.danlouis.ttrpgmanager.repository.UserRepository;
@@ -32,6 +32,8 @@ import com.danlouis.ttrpgmanager.repository.UserRepository;
 @Service
 public class CharacterService {
 
+    private final CharacterCampaignService membershipService;
+
     private final CharacterRepository characterRepository;
     private final GameSystemRepository gameSystemRepository;
     private final UserRepository userRepository;
@@ -43,10 +45,13 @@ public class CharacterService {
      * @param characterRepository repository for Character records
      * @param gameSystemRepository repository for Game System records
      * @param userRepository repository for user accounts
+     * @param characterProfileRepository repository for character profile records
+     * @param membershipService service used for character campaign operations
      */
     public CharacterService(CharacterRepository characterRepository,
             GameSystemRepository gameSystemRepository, UserRepository userRepository,
-            CharacterProfileRepository characterProfileRepository) {
+            CharacterProfileRepository characterProfileRepository, CharacterCampaignService membershipService) {
+        this.membershipService = membershipService;
         this.characterRepository = characterRepository;
         this.gameSystemRepository = gameSystemRepository;
         this.userRepository = userRepository;
@@ -156,7 +161,7 @@ public class CharacterService {
      * <p>Owners may view their own non-deleted Characters. Other visitors
      * may view only unflagged public Characters whose Game Systems are
      * public, active, and not flagged or deleted. Campaign-only access for
-     * approved participants will be added with campaign membership.</p>
+     * approved participants is evaluated through Campaign membership.</p>
      *
      * @param characterId the requested Character identifier
      * @param username authenticated username, or null for a guest
@@ -170,21 +175,36 @@ public class CharacterService {
         }
         Character character = characterRepository.findById(characterId)
                 .orElseThrow(() -> new IllegalArgumentException("Character unavailable."));
-        if (character.isDeleted()) {
-            throw new IllegalArgumentException("Character unavailable.");
-        }
-        boolean owner = username != null && character.getOwner() != null
-                && username.equals(character.getOwner().getUsername());
-        if (owner) {
-            return character;
-        }
-        GameSystem system = character.getGameSystem();
-        if (character.getVisibility() != Character.Visibility.Public
-                || character.isFlagged()
-                || system == null || !system.isPublic() || !isUsable(system)) {
+        if (!canViewCharacter(character, username)) {
             throw new IllegalArgumentException("Character unavailable.");
         }
         return character;
+    }
+
+    /**
+     * Evaluates normal Character profile access without throwing on denial.
+     *
+     * @param character the character
+     * @param username username of the requesting user
+     * @return true if the user may view the Character; otherwise false
+     */
+    @Transactional(readOnly = true)
+    public boolean canViewCharacter(Character character, String username) {
+        if (character == null || character.isDeleted()) {
+            return false;
+        }
+        if (isOwner(character, username)) {
+            return true;
+        }
+        if (character.isFlagged() || character.getGameSystem() == null
+                || !isUsable(character.getGameSystem())) return false;
+        if (membershipService.canViewCampaignOnly(character, username)) {
+            return true;
+        }
+        GameSystem system = character.getGameSystem();
+        return character.getVisibility() == Character.Visibility.Public
+                && !character.isFlagged() && system != null
+                && system.isPublic() && isUsable(system);
     }
 
     /**
@@ -212,6 +232,24 @@ public class CharacterService {
      * @return the saved Character with its generated identifier
      * @throws SecurityException when the user is unauthenticated
      * @throws IllegalArgumentException when the selected system or form is invalid
+     * @param campaignId identifier of the Campaign
+     */
+    @Transactional
+    public Character createCharacterForCampaign(String username, CharacterForm form, Long campaignId) {
+        var campaign = membershipService.creationCampaign(campaignId, username);
+        if (!campaign.getGameSystem().getGameSystemId().equals(form.getGameSystemId()))
+            throw new IllegalArgumentException("Character must use the Campaign Game System.");
+        Character saved = createCharacter(username, form);
+        membershipService.request(saved.getCharacterId(), campaignId, username);
+        return saved;
+    }
+
+    /**
+     * Creates a Character using the submitted form and authenticated owner.
+     *
+     * @param username username of the requesting user
+     * @param form submitted form data
+     * @return the created Character
      */
     @Transactional
     public Character createCharacter(String username, CharacterForm form) {
@@ -330,7 +368,12 @@ public class CharacterService {
 
 
 
-    /** Saves optional profile details in the same transaction as the Character. */
+    /**
+     * Saves optional profile details in the same transaction as the Character.
+     *
+     * @param character the character
+     * @param form submitted form data
+     */
     private void saveCharacterProfile(Character character, CharacterForm form) {
         CharacterProfile profile = characterProfileRepository
                 .findByCharacter_CharacterId(character.getCharacterId())

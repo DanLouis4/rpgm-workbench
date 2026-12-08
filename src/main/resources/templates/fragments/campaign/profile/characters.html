@@ -1,47 +1,131 @@
+<!-- ========================================================= -->
+<!-- Campaign Character Roster -->
+<!-- ========================================================= -->
 
-<!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org">
+<section xmlns:th="http://www.thymeleaf.org"
+         th:fragment="charactersTab(campaign)"
+         class="rpgm-profile-section rpgm-roster">
+    <h2>
+        Campaign Characters
+    </h2>
+    <div th:replace="~{fragments/character/membership-feedback :: feedback}">
+    </div>
 
-<body>
-
-    <!-- ===================================================== -->
-    <!-- Campaign Profile - Characters Tab                     -->
-    <!-- ===================================================== -->
-
-    <section th:fragment="charactersTab(campaign)"
-             class="rpgm-profile-section">
-
-        <div class="rpgm-profile-section-heading">
-
-            <div>
-                <h2>Campaign Characters</h2>
-
-                <p>
-                    Characters participating in this Campaign.
-                </p>
-            </div>
-
+    <!-- Incoming membership applications (Campaign owner only) -->
+    <section class="rpgm-roster-section"
+             th:if="${canManageCampaign and !#lists.isEmpty(campaignIncomingMemberships)}">
+        <h3 class="h5">
+            Incoming Membership Requests
+            <span class="badge rounded-pill text-bg-danger ms-1"
+                  th:text="${#lists.size(campaignIncomingMemberships)}">
+            </span>
+        </h3>
+        <div class="rpgm-member-grid">
+            <th:block th:each="membership : ${campaignIncomingMemberships}">
+                <div th:replace="~{fragments/dashboard/requests :: requestCard(${membership}, 'Incoming', 'campaign', 'campaign')}">
+                </div>
+            </th:block>
         </div>
-
-        <!-- ================================================= -->
-        <!-- Empty Character Roster                            -->
-        <!-- ================================================= -->
-
-        <div class="rpgm-profile-placeholder">
-
-            <i class="bi bi-people"></i>
-
-            <h3>No Characters Assigned</h3>
-
-            <p>
-                No Characters have been assigned to this
-                Campaign.
-            </p>
-
-        </div>
-
+        <hr class="rpgm-identity-divider">
     </section>
 
-</body>
-</html>
+    <!-- Group approved members by Character type -->
+    <section class="rpgm-roster-section"
+             th:each="type : ${ {'Player_Character', 'NPC', 'Monster'} }"
+             th:with="members=${roster.?[characterType.name() == #vars.type]}, candidates=${inviteCandidates.?[characterType.name() == #vars.type]}, key=|invite-${campaign.campaignId}-${type}|">
+        <h3 class="h5"
+            th:text="${type == 'Player_Character' ? 'Player Characters' : (type == 'NPC' ? 'Non-Player Characters' : 'Monsters')}">
+        </h3>
+        <div class="rpgm-member-grid">
+
+            <!-- Approved Character cards -->
+            <article th:each="character : ${members}"
+                     class="rpgm-member-card rpgm-wide-card"
+                     th:with="owned=${#authentication != null and character.owner != null and #authentication.name == character.owner.username}, artwork=${@imageService.getImageForCharacter(character.characterId).orElse(null)}">
+                <div class="rpgm-member-portrait">
+                    <i class="bi bi-person-fill">
+                    </i>
+                    <img th:if="${artwork != null or character.imageUrl != null}"
+                         th:src="${artwork != null ? #strings.replace(artwork.imageUrl, '/upload/', '/upload/c_crop,g_custom/c_limit,w_800/') : character.imageUrl}"
+                         alt=""
+                         loading="lazy">
+                </div>
+                <div class="rpgm-wide-main">
+                    <div class="rpgm-wide-content">
+                        <div class="rpgm-wide-copy">
+                            <a class="rpgm-wide-title"
+                               th:href="@{/characters/{id}(id=${character.characterId})}"
+                               th:text="${character.characterName}">
+                            </a>
+                            <small th:text="|By: ${character.owner != null ? character.owner.username : 'Unknown'}|">
+                            </small>
+                            <hr class="rpgm-identity-divider">
+                            <div th:text="${#strings.replace(character.characterType.name(), '_', ' ')}">
+                            </div>
+                            <div th:text="${character.gameSystem != null ? character.gameSystem.name : 'No Game System'}">
+                            </div>
+                            <div class="rpgm-wide-status"
+                                 th:text="${#strings.replace(character.visibility.name(), '_', ' ')}">
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="rpgm-wide-footer">
+                        <a class="rpgm-wide-action rpgm-control-view"
+                           th:href="@{/characters/{id}(id=${character.characterId})}">
+                            <i class="bi bi-eye">
+                            </i>
+                            View
+                        </a>
+                        <a th:if="${owned}"
+                           class="rpgm-wide-action rpgm-control-edit"
+                           th:href="@{/characters/{id}/edit(id=${character.characterId})}">
+                            <i class="bi bi-pencil">
+                            </i>
+                            Edit
+                        </a>
+                        <form th:if="${canManageCampaign or owned}"
+                              method="post"
+                              th:action="@{/memberships/leave}"
+                              onsubmit="return confirm('End this Campaign membership?');">
+                            <input type="hidden"
+                                   name="characterId"
+                                   th:value="${character.characterId}">
+                            <input type="hidden"
+                                   name="campaignId"
+                                   th:value="${campaign.campaignId}">
+                            <input type="hidden"
+                                   name="source"
+                                   value="campaign">
+                            <button class="rpgm-wide-action rpgm-control-withdraw" type="submit">
+                                <i class="bi bi-box-arrow-right">
+                                </i>
+                                <span th:text="${canManageCampaign ? 'Remove' : 'Leave Campaign'}">
+                                </span>
+                            </button>
+                        </form>
+                    </footer>
+                </div>
+            </article>
+
+            <!-- Campaign owner invitation control -->
+            <button th:if="${canManageCampaign}"
+                    type="button"
+                    class="rpgm-member-add rpgm-roster-add"
+                    data-bs-toggle="modal"
+                    th:attr="data-bs-target=|#${key}|">
+                <i class="bi bi-plus-circle">
+                </i>
+                <span>
+                    Add / Invite
+                </span>
+            </button>
+        </div>
+        <p th:if="${#lists.isEmpty(members) and !canManageCampaign}" class="mt-2">
+            None assigned.
+        </p>
+        <th:block th:if="${canManageCampaign}">
+            <div th:replace="~{fragments/character/membership-selection :: dialog(${key}, 'Add / Invite', ${campaign.name}, ${candidates}, 'invite', ${campaign.campaignId}, 'campaign')}">
+            </div>
+        </th:block>
+    </section>
+</section>

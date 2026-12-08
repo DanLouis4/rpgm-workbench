@@ -6,6 +6,7 @@
 >
   <body>
     <section th:fragment="overviewTab(gameSystem)" class="rpgm-profile-section">
+
       <!-- ===================================================== -->
       <!-- About This System                                     -->
       <!-- ===================================================== -->
@@ -65,6 +66,7 @@
           <h3 class="rpgm-profile-subheading">System Information</h3>
 
           <div class="rpgm-profile-details-grid">
+
             <!-- System Name -->
             <div class="rpgm-profile-detail">
               <span class="rpgm-profile-detail-label"> System Name </span>
@@ -195,6 +197,7 @@
       <!-- ===================================================== -->
       <!-- Record Information                                    -->
       <!-- ===================================================== -->
+
       <section
         class="rpgm-profile-overview-block"
         sec:authorize="hasRole('ADMINISTRATOR')"
@@ -203,6 +206,7 @@
           <h3 class="rpgm-profile-subheading">Record Information</h3>
 
           <div class="rpgm-profile-details-grid">
+
             <!-- Record ID -->
             <div class="rpgm-profile-detail">
               <span class="rpgm-profile-detail-label"> System ID </span>

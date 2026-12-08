@@ -8,7 +8,6 @@
 <section th:fragment="statsTab(gameSystem, systemTerms, statDefinitionsByTerm, canManage)"
          class="rpgm-profile-section">
 
-
     <!-- ===================================================== -->
     <!-- Section Heading                                       -->
     <!-- ===================================================== -->
@@ -21,7 +20,6 @@
         </p>
 
     </div>
-
 
     <!-- ===================================================== -->
     <!-- Empty State for No Stat Terminology                   -->
@@ -38,7 +36,6 @@
 
     </div>
 
-
     <!-- ===================================================== -->
     <!-- Stats for each Terminology                            -->
     <!-- ===================================================== -->
@@ -53,9 +50,7 @@
                  ) + '-stats'}"
                  open>
 
-
             <!-- Terminology Heading -->
-
             <summary class="rpgm-profile-stat-term-heading">
 
                 <div class="rpgm-profile-collapse-summary">
@@ -92,16 +87,13 @@
 
             </summary>
 
-
             <!-- ================================================= -->
             <!-- Collapsible Content                               -->
             <!-- ================================================= -->
 
             <div class="rpgm-profile-collapse-content">
 
-
                 <!-- No Stats Defined for Terminology -->
-
                 <div th:if="${stats == null or #lists.isEmpty(stats)}"
                      class="rpgm-profile-empty-state">
 
@@ -111,22 +103,16 @@
 
                 </div>
 
-
                 <!-- Defined Stats -->
-
                 <div th:if="${stats != null and !#lists.isEmpty(stats)}"
                      class="rpgm-profile-stat-list">
 
-
                     <!-- Root Stats -->
-
                     <article th:each="stat : ${stats}"
                              th:if="${stat.parentStat == null}"
                              class="rpgm-profile-stat">
 
-
                         <!-- Stat Heading -->
-
                         <div class="rpgm-profile-stat-heading">
 
                             <h4 th:text="${stat.statName}">
@@ -141,18 +127,14 @@
 
                         </div>
 
-
                         <!-- Stat Description -->
-
                         <p class="rpgm-preserve-text"
                            th:if="${stat.description != null}"
                            th:text="${stat.description}">
                             Stat description.
                         </p>
 
-
                         <!-- Child Stats -->
-
                         <div th:each="childStat : ${stats}"
                              th:if="${childStat.parentStat != null
                                 and childStat.parentStat.statDefinitionId

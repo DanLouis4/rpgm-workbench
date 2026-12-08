@@ -13,9 +13,52 @@
     --rpgm-parchment: #F7ECC0;
     --rpgm-cream: #FFF9E8;
 
+    /* Shared brown action controls (Configure / Join). */
+    --rpgm-control-brown: #674029;
+    --rpgm-control-brown-hover: #895939;
+
     --rpgm-font-brand: "Rye", serif;
     --rpgm-font-heading: "Cinzel", serif;
     --rpgm-font-body: "Cormorant Garamond", serif;
+    --scrollbar-width: 6px;
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: var(--rpgm-gold);
+    --scrollbar-hover: var(--rpgm-gold-light);
+}
+
+/* ================================================================
+   Global Scrollbar Styles
+   ================================================================ */
+
+/* Firefox fallback */
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+}
+
+/* Chrome, Edge, Safari (WebKit) */
+::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-hover);
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
 }
 
 body {
@@ -167,7 +210,7 @@ h6 {
    Shared Browse / Gallery Pages
    ================================================================ */
 
-/* RPGM Index Page */ 
+/* RPGM Index Page */
 .rpgm-index-page {
     flex-grow: 1;
     padding-top: 3.5rem;
@@ -258,7 +301,7 @@ h6 {
 /* ================================================================
    Image Preview
    ================================================================ */
-   
+
 .rpgm-image-preview {
     width: 100%;
     aspect-ratio: 5 / 1;
@@ -457,7 +500,7 @@ h6 {
         transform: none !important;
         transition: none !important;
     }
-    
+
     .rpgm-module-card {
         transition: none;
     }
@@ -465,4 +508,97 @@ h6 {
     .rpgm-module-card:hover {
         transform: none;
     }
+}
+
+
+/* ================================================================
+   Search and Filtering
+   ================================================================ */
+
+.rpgm-search-page,
+.rpgm-browse-toolbar {
+    color: var(--rpgm-parchment);
+}
+
+.rpgm-search-page .rpgm-browse-toolbar a:not(.btn),
+.rpgm-browse-toolbar a:not(.btn) {
+    color: var(--rpgm-gold-light);
+}
+
+.rpgm-search-page .table {
+    --bs-table-color: var(--rpgm-parchment);
+    --bs-table-bg: var(--rpgm-navy);
+    --bs-table-border-color: var(--rpgm-brown);
+}
+
+.rpgm-search-page code {
+    color: var(--rpgm-gold-light);
+}
+
+.rpgm-search-icon {
+    --bs-btn-color: var(--rpgm-gold-light);
+    --bs-btn-bg: var(--rpgm-navy);
+    --bs-btn-border-color: var(--rpgm-gold);
+    --bs-btn-hover-color: var(--rpgm-navy);
+    --bs-btn-hover-bg: var(--rpgm-gold-light);
+    --bs-btn-hover-border-color: var(--rpgm-gold);
+    --bs-btn-active-color: var(--rpgm-navy);
+    --bs-btn-active-bg: var(--rpgm-gold);
+    --bs-btn-active-border-color: var(--rpgm-gold);
+}
+
+.rpgm-search-toggle {
+    color: var(--rpgm-parchment);
+    width: 100%;
+    text-align: left;
+}
+
+.rpgm-search-toggle:hover,
+.rpgm-search-toggle:focus-visible {
+    color: var(--rpgm-gold-light);
+}
+
+.rpgm-search-toggle .bi-chevron-down {
+    transition: transform 0.2s ease;
+}
+
+.rpgm-search-toggle[aria-expanded="true"] .bi-chevron-down {
+    transform: rotate(180deg);
+}
+
+.rpgm-search-fields .form-check-input:checked {
+    background-color: var(--rpgm-gold);
+    border-color: var(--rpgm-gold);
+}
+
+.rpgm-search-page .rpgm-search-users {
+    background-color: var(--rpgm-navy);
+    border: 1px solid var(--rpgm-gold);
+    color: var(--rpgm-parchment);
+}
+
+.rpgm-search-choices {
+    max-height: 10rem;
+    overflow-y: auto;
+    padding: 0.25rem;
+}
+
+.rpgm-browse-toolbar .form-select.rpgm-search-input {
+    background-image: var(--bs-form-select-bg-img),
+        linear-gradient(rgba(247, 236, 192, 0.82), rgba(244, 207, 127, 0.72)),
+        url("../images/textures/parchment-grain.webp");
+    background-position: right 0.75rem center, center, center;
+    background-size: 16px 12px, auto, 512px 512px;
+    background-repeat: no-repeat, repeat, repeat;
+}
+
+.rpgm-search-toggle:active,
+.rpgm-search-toggle:focus {
+    color: var(--rpgm-gold-light);
+}
+
+.rpgm-btn-gold {
+    --bs-btn-active-color: var(--rpgm-navy);
+    --bs-btn-active-bg: var(--rpgm-gold-light);
+    --bs-btn-active-border-color: var(--rpgm-gold);
 }

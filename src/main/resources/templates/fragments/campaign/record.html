@@ -16,7 +16,6 @@
             1
         </td>
 
-
         <!-- Name -->
         <td>
 
@@ -27,7 +26,6 @@
 
         </td>
 
-
         <!-- Game System -->
         <td th:text="${campaign.gameSystem != null
                         ? campaign.gameSystem.name
@@ -35,14 +33,12 @@
             Game System
         </td>
 
-
         <!-- Owner -->
         <td th:text="${campaign.owner != null
                         ? campaign.owner.username
                         : 'Unknown'}">
             Owner
         </td>
-
 
         <!-- Visibility -->
         <td>
@@ -59,7 +55,6 @@
 
         </td>
 
-
         <!-- Flag Status -->
         <td>
 
@@ -75,7 +70,6 @@
 
         </td>
 
-
         <!-- Last Updated -->
         <td th:text="${campaign.updatedAt != null
                         ? #temporals.format(
@@ -84,7 +78,6 @@
                         : '-'}">
             Jan 01, 2026
         </td>
-
 
         <!-- ========================================================= -->
         <!-- Actions                                                    -->
@@ -100,7 +93,6 @@
                 View
 
             </a>
-
 
             <!-- ----------------------------------------------------- -->
             <!-- Campaign Ownership Actions                            -->
@@ -139,7 +131,6 @@
                 </th:block>
 
             </th:block>
-
 
             <!-- ----------------------------------------------------- -->
             <!-- Administrator Moderation                              -->

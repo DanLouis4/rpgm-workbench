@@ -14,15 +14,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.danlouis.ttrpgmanager.entity.Campaign;
-import com.danlouis.ttrpgmanager.entity.Character;
 import com.danlouis.ttrpgmanager.entity.CampaignSection;
+import com.danlouis.ttrpgmanager.entity.Character;
 import com.danlouis.ttrpgmanager.entity.GameSystem;
 import com.danlouis.ttrpgmanager.service.CampaignSectionService;
 import com.danlouis.ttrpgmanager.service.CampaignService;
 import com.danlouis.ttrpgmanager.service.CharacterService;
 import com.danlouis.ttrpgmanager.service.GameSystemService;
 import com.danlouis.ttrpgmanager.service.TrashBinService;
-
 
 /**
  * Handles access to the authenticated user's Trash Bin.

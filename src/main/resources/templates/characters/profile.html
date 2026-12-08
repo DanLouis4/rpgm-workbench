@@ -11,13 +11,25 @@
 </head>
 <body>
 <main layout:fragment="content" class="rpgm-system-profile rpgm-character-profile flex-grow-1">
+        <div class="container mt-3" th:if="${moderationMessage != null or moderationError != null}">
+            <div th:if="${moderationMessage != null}" class="alert alert-success" th:text="${moderationMessage}"></div>
+            <div th:if="${moderationError != null}" class="alert alert-danger" th:text="${moderationError}"></div>
+        </div>
+        <th:block th:if="${(#authentication == null or #authentication.name != character.owner.username) and !character.isDeleted}"><th:block th:replace="~{fragments/profile/report :: reportModal('CHARACTER',${character.characterId},${character.characterName})}"></th:block></th:block>
+
     <div class="container py-4">
+
         <!-- ===================================================== -->
         <!-- Return Navigation                                     -->
         <!-- ===================================================== -->
-        <a th:href="@{/characters}" class="rpgm-profile-back-link">
-            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to Characters
-        </a>
+
+        <div class="rpgm-profile-navigation">
+            <a th:href="@{/characters}" class="rpgm-profile-back-link">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to Characters
+            </a>
+
+            <th:block th:if="${(#authentication == null or #authentication.name != character.owner.username) and !character.isDeleted}"><th:block th:replace="~{fragments/profile/report :: reportButton('CHARACTER',${character.characterId},${character.characterName},false)}"></th:block></th:block>
+        </div>
 
         <div th:if="${trashReview}" class="alert alert-warning" role="alert">
             This Character is in your Trash Bin. This profile is read-only.
@@ -26,6 +38,7 @@
         <!-- ===================================================== -->
         <!-- Character Identity and Portrait                       -->
         <!-- ===================================================== -->
+
         <section class="rpgm-character-profile-layout">
             <div class="rpgm-character-profile-info">
                 <header class="rpgm-character-profile-intro">
@@ -45,7 +58,8 @@
 
                 <div class="rpgm-character-profile-summary">
                     <div class="rpgm-character-profile-summary-heading">
-                        <h2>Character Information</h2>
+                        <h2>Character Options</h2>
+
                         <!-- Owner-specific management actions -->
                         <div class="dropdown" th:if="${canManageCharacter and (trashReview == null or !trashReview)}">
                             <button class="btn rpgm-character-profile-actions dropdown-toggle"
@@ -74,23 +88,58 @@
                             </ul>
                         </div>
                     </div>
-                    <dl class="rpgm-character-profile-facts">
-                        <div><dt>Character Type</dt>
-                            <dd th:text="${#strings.replace(character.characterType.name(), '_', ' ')}">Player Character</dd></div>
-                        <div><dt>Age</dt><dd th:text="${characterProfile != null and !#strings.isEmpty(characterProfile.age) ? characterProfile.age : '—'}">—</dd></div>
-                        <div><dt>Gender</dt><dd th:text="${characterProfile != null and !#strings.isEmpty(characterProfile.gender) ? characterProfile.gender : '—'}">—</dd></div>
-                        <div><dt>Height</dt><dd th:text="${characterProfile != null and !#strings.isEmpty(characterProfile.height) ? characterProfile.height : '—'}">—</dd></div>
-                        <div><dt>Weight</dt><dd th:text="${characterProfile != null and !#strings.isEmpty(characterProfile.weight) ? characterProfile.weight : '—'}">—</dd></div>
-                        <div class="rpgm-character-profile-record-start"><dt>Visibility</dt><dd th:text="${character.visibility}">PUBLIC</dd></div>
-                        <div><dt>Game System</dt><dd>
-                            <a th:if="${character.gameSystem != null and !character.gameSystem.deleted}"
-                               th:href="@{/systems/{id}(id=${character.gameSystem.gameSystemId})}"
-                               th:text="${character.gameSystem.name}">Game System</a>
-                            <span th:unless="${character.gameSystem != null and !character.gameSystem.deleted}">Unavailable</span>
-                        </dd></div>
-                        <div><dt>Character Created</dt><dd th:text="${character.createdAt != null ? #temporals.format(character.createdAt, 'MMM d, yyyy') : '—'}">—</dd></div>
-                        <div><dt>Character Updated</dt><dd th:text="${character.updatedAt != null ? #temporals.format(character.updatedAt, 'MMM d, yyyy') : '—'}">—</dd></div>
-                    </dl>
+
+                    <!-- Character Options and Statistics -->
+                    <section class="rpgm-character-profile-compact-options">
+                        <div th:if="${#lists.isEmpty(characterOptions)}" class="rpgm-character-profile-compact-empty">
+                            <p>No character options have been assigned yet.</p>
+                        </div>
+
+                        <!-- Group selections by their owning Terminology; preserve parent-child pairs. -->
+                        <div th:unless="${#lists.isEmpty(characterOptions)}"
+                             id="characterProfileOptionSummary" class="rpgm-character-profile-options-summary">
+                            <div class="rpgm-character-profile-option-source" hidden>
+                                <div th:each="selection : ${characterOptions}"
+                                     class="rpgm-character-profile-option-selection"
+                                     th:attr="data-term-id=${selection.optionValue.optionGroup.systemTerm.systemTermId},
+                                              data-term-name=${selection.optionValue.optionGroup.systemTerm.singularLabel},
+                                               data-term-plural=${selection.optionValue.optionGroup.systemTerm.pluralLabel},
+                                              data-group-id=${selection.optionValue.optionGroup.optionGroupId},
+                                              data-group-name=${selection.optionValue.optionGroup.groupName},
+                                              data-parent-group-id=${selection.optionValue.optionGroup.parentOptionGroup != null ? selection.optionValue.optionGroup.parentOptionGroup.optionGroupId : ''},
+                                              data-value-id=${selection.optionValue.optionValueId},
+                                              data-parent-value-id=${selection.optionValue.parentOptionValue != null ? selection.optionValue.parentOptionValue.optionValueId : ''},
+                                              data-value-name=${selection.optionValue.valueName}"></div>
+                            </div>
+                            <div class="rpgm-character-profile-options-rendered"></div>
+                        </div>
+                    </section>
+                    <section class="rpgm-character-profile-compact-stats">
+                        <h2>Character Statistics</h2>
+                        <div th:if="${#lists.isEmpty(characterStats)}" class="rpgm-character-profile-compact-empty">
+                            <p>No character statistics have been recorded yet.</p>
+                        </div>
+
+                        <!-- Metadata is read from the saved Stat Definition relationships.
+                             The renderer groups by System Term and Display Order. -->
+                        <div th:unless="${#lists.isEmpty(characterStats)}"
+                             id="characterProfileStatSummary" class="rpgm-character-profile-stat-summary">
+                            <div hidden>
+                                <div th:each="stat : ${characterStats}" class="rpgm-character-profile-stat-source"
+                                     th:attr="data-term-id=${stat.statDefinition.systemTerm.systemTermId},
+                                              data-term-name=${stat.statDefinition.systemTerm.singularLabel},
+                                              data-term-order=${stat.statDefinition.systemTerm.displayOrder},
+                                              data-stat-id=${stat.statDefinition.statDefinitionId},
+                                              data-parent-id=${stat.statDefinition.parentStat != null ? stat.statDefinition.parentStat.statDefinitionId : ''},
+                                              data-stat-order=${stat.statDefinition.displayOrder},
+                                              data-stat-name=${stat.statDefinition.statName},
+                                              data-stat-abbr=${stat.statDefinition.abbreviation},
+                                              data-stat-value=${stat.statValue}"></div>
+                            </div>
+                            <div class="rpgm-character-profile-stats-rendered"></div>
+                        </div>
+                    </section>
+
                     <div th:if="${character.flagged}" class="rpgm-character-profile-notice">
                         <i class="bi bi-flag" aria-hidden="true"></i> Flagged for moderation
                     </div>
@@ -119,17 +168,12 @@
         <!-- ===================================================== -->
         <!-- Character Details Tabs                                -->
         <!-- ===================================================== -->
+
         <nav class="rpgm-profile-tabs rpgm-character-profile-tabs" aria-label="Character details">
             <div class="nav nav-tabs" id="characterTabs" role="tablist">
                 <button class="nav-link active" id="character-overview-tab" data-bs-toggle="tab"
                         data-bs-target="#character-overview-pane" type="button" role="tab"
                         aria-controls="character-overview-pane" aria-selected="true">Overview</button>
-                <button class="nav-link" id="character-options-tab" data-bs-toggle="tab"
-                        data-bs-target="#character-options-pane" type="button" role="tab"
-                        aria-controls="character-options-pane" aria-selected="false">Options</button>
-                <button class="nav-link" id="character-stats-tab" data-bs-toggle="tab"
-                        data-bs-target="#character-stats-pane" type="button" role="tab"
-                        aria-controls="character-stats-pane" aria-selected="false">Stats</button>
                 <button class="nav-link" id="character-campaign-tab" data-bs-toggle="tab"
                         data-bs-target="#character-campaign-pane" type="button" role="tab"
                         aria-controls="character-campaign-pane" aria-selected="false">Campaign</button>
@@ -139,8 +183,20 @@
         <div class="rpgm-profile-content rpgm-character-profile-content tab-content" id="characterTabContent">
             <section class="tab-pane fade show active" id="character-overview-pane" role="tabpanel"
                      aria-labelledby="character-overview-tab" tabindex="0">
-                <h2>Overview</h2>
-                <h3>Special Characteristics</h3>
+                <h2>Character Information</h2>
+
+                <!-- Physical Characteristics -->
+                <dl class="rpgm-character-profile-facts">
+                    <div><dt>Character Type</dt>
+                        <dd th:text="${#strings.replace(character.characterType.name(), '_', ' ')}">Player Character</dd></div>
+                    <div><dt>Age</dt><dd th:text="${characterProfile != null and !#strings.isEmpty(characterProfile.age) ? characterProfile.age : '—'}">—</dd></div>
+                    <div><dt>Gender</dt><dd th:text="${characterProfile != null and !#strings.isEmpty(characterProfile.gender) ? characterProfile.gender : '—'}">—</dd></div>
+                    <div><dt>Height</dt><dd th:text="${characterProfile != null and !#strings.isEmpty(characterProfile.height) ? characterProfile.height : '—'}">—</dd></div>
+                    <div><dt>Weight</dt><dd th:text="${characterProfile != null and !#strings.isEmpty(characterProfile.weight) ? characterProfile.weight : '—'}">—</dd></div>
+                </dl>
+
+                <!-- Special Characteristics -->
+                <h3 class="mt-4">Special Characteristics</h3>
                 <p class="rpgm-character-profile-longtext"
                    th:if="${characterProfile != null and !#strings.isEmpty(characterProfile.specialCharacteristics)}"
                    th:text="${characterProfile.specialCharacteristics}">Character characteristics</p>
@@ -149,66 +205,122 @@
                     <i class="bi bi-journal-text" aria-hidden="true"></i>
                     <p>No special characteristics have been recorded.</p>
                 </div>
+
+                <!-- Record Information -->
+                <dl class="rpgm-character-profile-facts">
+                    <div class="rpgm-character-profile-record-start"><dt>Visibility</dt><dd th:text="${character.visibility}">PUBLIC</dd></div>
+                    <div><dt>Game System</dt><dd>
+                        <a th:if="${character.gameSystem != null and !character.gameSystem.deleted}"
+                           th:href="@{/systems/{id}(id=${character.gameSystem.gameSystemId})}"
+                           th:text="${character.gameSystem.name}">Game System</a>
+                        <span th:unless="${character.gameSystem != null and !character.gameSystem.deleted}">Unavailable</span>
+                    </dd></div>
+                    <div><dt>Character Created</dt><dd th:text="${character.createdAt != null ? #temporals.format(character.createdAt, 'MMM d, yyyy') : '—'}">—</dd></div>
+                    <div><dt>Character Updated</dt><dd th:text="${character.updatedAt != null ? #temporals.format(character.updatedAt, 'MMM d, yyyy') : '—'}">—</dd></div>
+                </dl>
             </section>
-            <section class="tab-pane fade" id="character-options-pane" role="tabpanel"
-                     aria-labelledby="character-options-tab" tabindex="0">
-                <h2>Character Options</h2>
-                <div th:if="${#lists.isEmpty(characterOptions)}" class="rpgm-character-profile-empty">
-                    <i class="bi bi-ui-checks-grid" aria-hidden="true"></i>
-                    <p>No character options have been assigned yet.</p>
+
+            <!-- Campaign membership associations -->
+            <section class="tab-pane fade"
+                     id="character-campaign-pane"
+                     role="tabpanel"
+                     aria-labelledby="character-campaign-tab"
+                     tabindex="0">
+                <h2>
+                    Campaign Association
+                </h2>
+                <div th:replace="~{fragments/character/membership-feedback :: feedback}">
                 </div>
-                <!-- Group selections by their owning Terminology; preserve parent-child pairs. -->
-                <div th:unless="${#lists.isEmpty(characterOptions)}"
-                     id="characterProfileOptionSummary" class="rpgm-character-profile-options-summary">
-                    <div class="rpgm-character-profile-option-source" hidden>
-                        <div th:each="selection : ${characterOptions}"
-                             class="rpgm-character-profile-option-selection"
-                             th:attr="data-term-id=${selection.optionValue.optionGroup.systemTerm.systemTermId},
-                                      data-term-name=${selection.optionValue.optionGroup.systemTerm.singularLabel},
-                                       data-term-plural=${selection.optionValue.optionGroup.systemTerm.pluralLabel},
-                                      data-group-id=${selection.optionValue.optionGroup.optionGroupId},
-                                      data-group-name=${selection.optionValue.optionGroup.groupName},
-                                      data-parent-group-id=${selection.optionValue.optionGroup.parentOptionGroup != null ? selection.optionValue.optionGroup.parentOptionGroup.optionGroupId : ''},
-                                      data-value-id=${selection.optionValue.optionValueId},
-                                      data-parent-value-id=${selection.optionValue.parentOptionValue != null ? selection.optionValue.parentOptionValue.optionValueId : ''},
-                                      data-value-name=${selection.optionValue.valueName}"></div>
-                    </div>
-                    <div class="rpgm-character-profile-options-rendered"></div>
+                <div th:if="${canManageCharacter and trashReview != true and membershipHistory != null}">
+                    <p th:if="${#lists.isEmpty(membershipHistory)}">
+                        No Campaign associations.
+                    </p>
+                    <th:block th:each="status : ${ {'APPROVED','PENDING','INACTIVE','REJECTED'} }"
+                              th:with="items=${membershipHistory.?[membershipStatus.name() == #vars.status]}">
+                        <section class="rpgm-roster-section" th:if="${!#lists.isEmpty(items)}">
+                            <h3 class="h5"
+                                th:text="${status == 'APPROVED' ? 'Current Campaign' : (status == 'PENDING' ? 'Pending Requests' : (status == 'INACTIVE' ? 'Previous Memberships' : 'Rejected Requests'))}">
+                            </h3>
+                            <article th:each="membership : ${items}"
+                                     class="rpgm-member-card rpgm-wide-card rpgm-request-card"
+                                     th:with="campaign=${membership.campaign}, viewable=${@characterCampaignService.canViewRequestRecord(membership, 'character', #authentication.name)}, artwork=${viewable ? @imageService.getImageForCampaign(campaign.campaignId).orElse(null) : null}, outgoing=${membership.requestedBy.username == #authentication.name}">
+                                <div class="rpgm-member-portrait">
+                                    <i class="bi bi-image">
+                                    </i>
+                                    <img th:if="${artwork != null}"
+                                         th:src="${#strings.replace(artwork.imageUrl, '/upload/', '/upload/c_crop,g_custom/c_limit,w_800/')}"
+                                         alt="">
+                                </div>
+                                <div class="rpgm-wide-main">
+                                    <div class="rpgm-wide-content">
+                                        <div class="rpgm-wide-copy">
+                                            <h3 class="rpgm-wide-title"
+                                                th:text="${viewable ? campaign.name : 'Campaign unavailable'}">
+                                            </h3>
+                                            <small th:if="${viewable}"
+                                                   th:text="|By: ${campaign.owner.username}|">
+                                            </small>
+                                            <hr class="rpgm-identity-divider">
+                                            <div th:if="${viewable}"
+                                                 th:text="${campaign.gameSystem != null ? campaign.gameSystem.name : 'No Game System'}">
+                                            </div>
+                                            <p th:if="${viewable}"
+                                               class="rpgm-wide-description"
+                                               th:text="${campaign.description}">
+                                            </p>
+                                            <div th:text="${status == 'PENDING' ? (outgoing ? 'Application sent' : 'Invitation received') : status}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <footer class="rpgm-wide-footer">
+                                        <a th:if="${viewable}"
+                                           class="rpgm-wide-action rpgm-control-view"
+                                           th:href="@{/campaigns/{id}(id=${campaign.campaignId})}">
+                                            <i class="bi bi-eye">
+                                            </i>
+                                            View
+                                        </a>
+                                        <form th:each="action : ${ {'leave','withdraw','approve','reject'} }"
+                                              th:if="${status == 'APPROVED' ? action == 'leave' : (status == 'PENDING' and (outgoing ? action == 'withdraw' : (action == 'reject' or (action == 'approve' and viewable))))}"
+                                              method="post"
+                                              th:action="@{/memberships/{action}(action=${action})}"
+                                              onsubmit="return confirm('Update this Campaign membership?');">
+                                            <input type="hidden"
+                                                   name="characterId"
+                                                   th:value="${character.characterId}">
+                                            <input type="hidden"
+                                                   name="campaignId"
+                                                   th:value="${campaign.campaignId}">
+                                            <input type="hidden"
+                                                   name="source"
+                                                   value="character">
+                                            <button type="submit"
+                                                    class="rpgm-wide-action"
+                                                    th:classappend="${action == 'approve' ? 'rpgm-control-edit' : (action == 'reject' ? 'rpgm-control-delete' : 'rpgm-control-withdraw')}"
+                                                    th:text="${action == 'leave' ? 'Leave Campaign' : (action == 'withdraw' ? 'Withdraw' : (action == 'approve' ? 'Accept' : 'Decline'))}">
+                                            </button>
+                                        </form>
+                                    </footer>
+                                </div>
+                            </article>
+                        </section>
+                    </th:block>
+                    <th:block th:unless="${@characterCampaignService.active(character.characterId)}">
+                        <button class="btn rpgm-character-profile-join"
+                                type="button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#character-profile-join">
+                            <i class="bi bi-person-plus">
+                            </i>
+                            Join a Campaign
+                        </button>
+                        <div th:replace="~{fragments/character/membership-selection :: dialog('character-profile-join', 'Join a Campaign', ${character.characterName}, ${applicationCandidates}, 'character', ${character.characterId}, 'character')}">
+                        </div>
+                    </th:block>
                 </div>
-            </section>
-            <section class="tab-pane fade" id="character-stats-pane" role="tabpanel"
-                     aria-labelledby="character-stats-tab" tabindex="0">
-                <h2>Character Statistics</h2>
-                <div th:if="${#lists.isEmpty(characterStats)}" class="rpgm-character-profile-empty">
-                    <i class="bi bi-bar-chart" aria-hidden="true"></i>
-                    <p>No character statistics have been recorded yet.</p>
-                </div>
-                <!-- Metadata is read from the saved Stat Definition relationships.
-                     The renderer groups by System Term and Display Order. -->
-                <div th:unless="${#lists.isEmpty(characterStats)}"
-                     id="characterProfileStatSummary" class="rpgm-character-profile-stat-summary">
-                    <div hidden>
-                        <div th:each="stat : ${characterStats}" class="rpgm-character-profile-stat-source"
-                             th:attr="data-term-id=${stat.statDefinition.systemTerm.systemTermId},
-                                      data-term-name=${stat.statDefinition.systemTerm.singularLabel},
-                                      data-term-order=${stat.statDefinition.systemTerm.displayOrder},
-                                      data-stat-id=${stat.statDefinition.statDefinitionId},
-                                      data-parent-id=${stat.statDefinition.parentStat != null ? stat.statDefinition.parentStat.statDefinitionId : ''},
-                                      data-stat-order=${stat.statDefinition.displayOrder},
-                                      data-stat-name=${stat.statDefinition.statName},
-                                      data-stat-abbr=${stat.statDefinition.abbreviation},
-                                      data-stat-value=${stat.statValue}"></div>
-                    </div>
-                    <div class="rpgm-character-profile-stats-rendered"></div>
-                </div>
-            </section>
-            <section class="tab-pane fade" id="character-campaign-pane" role="tabpanel"
-                     aria-labelledby="character-campaign-tab" tabindex="0">
-                <h2>Campaign Association</h2>
-                <div class="rpgm-character-profile-empty">
-                    <i class="bi bi-people" aria-hidden="true"></i>
-                    <p>Campaign membership and requests will be available when campaign–character integration is implemented.</p>
-                </div>
+                <p th:unless="${canManageCharacter}"
+                   th:text="${@characterCampaignService.active(character.characterId) ? 'Currently in a Campaign.' : 'Not currently in a Campaign.'}">
+                </p>
             </section>
         </div>
     </div>

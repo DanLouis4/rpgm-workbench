@@ -1,0 +1,9 @@
+<!-- Shared Character Card adapters -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="membershipCard(character)">
+    <div th:replace="~{fragments/dashboard/wide-cards :: wideCharacter(${character}, false)}">
+    </div>
+</th:block>
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="dashboardCard(character)">
+    <div th:replace="~{fragments/dashboard/wide-cards :: wideCharacter(${character}, true)}">
+    </div>
+</th:block>

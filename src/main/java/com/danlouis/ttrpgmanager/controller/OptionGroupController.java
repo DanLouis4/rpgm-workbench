@@ -60,6 +60,7 @@ public class OptionGroupController {
          * @param optionGroupService service used to manage Option Groups
          * @param systemTermService service used to manage System Terms
          * @param gameSystemService service used to manage Game Systems
+         * @param optionValueService service used for option value operations
          */
         public OptionGroupController(
                 OptionGroupService optionGroupService,
@@ -321,6 +322,17 @@ public class OptionGroupController {
 
         /**
          * Processes changes to an existing Option Group.
+         *
+         * @param gameSystemId identifier of the Game System
+         * @param systemTermId identifier of the System Term
+         * @param optionGroupId identifier of the Option Group
+         * @param optionGroupForm submitted Option Group form
+         * @param bindingResult validation results for the submitted form
+         * @param returnUrl requested local workflow return URL
+         * @param authentication current Spring Security authentication
+         * @param model model used to supply view attributes
+         * @param redirectAttributes redirect attributes used to carry feedback
+         * @return view name or redirect destination for the request
          */
         @PostMapping("/{optionGroupId}/edit")
         public String updateOptionGroup(
@@ -590,6 +602,9 @@ public class OptionGroupController {
 
         /**
          * Returns the authenticated username for a protected management request.
+         *
+         * @param authentication current Spring Security authentication
+         * @return view name or redirect destination for the request
          */
         private String requireAuthenticatedUsername(
                 Authentication authentication) {
@@ -613,6 +628,9 @@ public class OptionGroupController {
         /**
          * Determines whether the supplied return URL refers to a local
          * application path.
+         *
+         * @param returnUrl requested local workflow return URL
+         * @return true if the valid return url is set; otherwise false
          */
         private boolean isValidReturnUrl(
                 String returnUrl) {
@@ -626,6 +644,9 @@ public class OptionGroupController {
 
         /**
          * Returns a safe workflow return destination.
+         *
+         * @param returnUrl requested local workflow return URL
+         * @return view name or redirect destination for the request
          */
         private String getSafeReturnUrl(
                 String returnUrl) {
@@ -638,6 +659,10 @@ public class OptionGroupController {
 
         /**
          * Builds a redirect to the Option Group configuration page.
+         *
+         * @param gameSystemId identifier of the Game System
+         * @param systemTermId identifier of the System Term
+         * @return view name or redirect destination for the request
          */
         private String redirectToOptionGroups(
                 Long gameSystemId,

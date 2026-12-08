@@ -11,7 +11,6 @@
     </title>
 
     <!-- Game System Module Styles -->
-
     <th:block layout:fragment="styles">
         <link rel="stylesheet"
               th:href="@{/css/custom-game-systems.css}">
@@ -90,7 +89,6 @@
 
         <div class="row g-4">
 
-
             <!-- ================================================= -->
             <!-- Existing Terminology                              -->
             <!-- ================================================= -->
@@ -106,9 +104,7 @@
 
                     <div class="card-body">
 
-
                         <!-- Empty State -->
-
                         <div class="text-center py-4"
                              th:if="${#lists.isEmpty(systemTerms)}">
 
@@ -123,9 +119,7 @@
 
                         </div>
 
-
                         <!-- Existing Terms -->
-
                         <div th:unless="${#lists.isEmpty(systemTerms)}">
 
                             <div class="border-bottom py-3"
@@ -134,9 +128,7 @@
 
                                 <div class="d-flex justify-content-between align-items-start gap-3">
 
-
                                     <!-- Term Information -->
-
                                     <div class="flex-grow-1">
 
                                         <div class="d-flex align-items-center gap-2 mb-1">
@@ -174,14 +166,10 @@
 
                                     </div>
 
-
                                     <!-- Actions -->
-
                                     <div class="d-flex gap-2 flex-shrink-0">
 
-
                                         <!-- Options -->
-
                                         <a class="btn btn-sm btn-outline-primary text-nowrap"
                                            th:if="${term.hasCharacterOptions}"
                                            th:href="@{/systems/{gameSystemId}/terms/{systemTermId}/groups(
@@ -195,9 +183,7 @@
 
                                         </a>
 
-
                                         <!-- Stats -->
-
                                         <a class="btn btn-sm btn-outline-primary text-nowrap"
                                            th:if="${term.hasStats}"
                                            th:href="@{/systems/{gameSystemId}/terms/{systemTermId}/stats(
@@ -211,9 +197,7 @@
 
                                         </a>
 
-
                                         <!-- Edit -->
-
                                         <a class="btn btn-sm btn-outline-success text-nowrap"
                                            th:href="@{/systems/{gameSystemId}/terms/{systemTermId}/edit(
                                                 gameSystemId=${gameSystem.gameSystemId},
@@ -226,9 +210,7 @@
 
                                         </a>
 
-
                                         <!-- Retire -->
-
                                         <form method="post"
                                               th:if="${term.active}"
                                               th:action="@{/systems/{gameSystemId}/terms/{systemTermId}/retire(
@@ -250,9 +232,7 @@
 
                                         </form>
 
-
                                         <!-- Restore -->
-
                                         <form method="post"
                                               th:if="${!term.active}"
                                               th:action="@{/systems/{gameSystemId}/terms/{systemTermId}/restore(
@@ -286,7 +266,6 @@
                 </div>
 
             </div>
-
 
             <!-- ================================================= -->
             <!-- Add / Edit Terminology                            -->
@@ -324,9 +303,7 @@
                             <input type="hidden" name="returnUrl"
                                    th:value="${returnUrl}">
 
-
                             <!-- Global Errors -->
-
                             <div class="alert alert-danger"
                                  th:if="${#fields.hasGlobalErrors()}">
 
@@ -337,9 +314,7 @@
 
                             </div>
 
-
                             <!-- Singular Label -->
-
                             <div class="mb-3">
 
                                 <label for="singularLabel" class="form-label">
@@ -362,9 +337,7 @@
 
                             </div>
 
-
                             <!-- Plural Label -->
-
                             <div class="mb-3">
 
                                 <label for="pluralLabel" class="form-label">
@@ -387,9 +360,7 @@
 
                             </div>
 
-
                             <!-- Description -->
-
                             <div class="mb-3">
 
                                 <label for="description" class="form-label">
@@ -402,9 +373,7 @@
 
                             </div>
 
-
                             <!-- Character Options -->
-
                             <div class="mb-3">
 
                                 <div class="form-check form-switch">
@@ -426,9 +395,7 @@
 
                             </div>
 
-
                             <!-- Stats -->
-
                             <div class="mb-3">
 
                                 <div class="form-check form-switch">
@@ -450,9 +417,7 @@
 
                             </div>
 
-
                             <!-- Display Order -->
-
                             <div class="mb-4">
 
                                 <label for="displayOrder" class="form-label">
@@ -472,9 +437,7 @@
 
                             </div>
 
-
                             <!-- Actions -->
-
                             <div class="d-flex gap-2">
 
                                 <button type="submit" class="btn btn-primary">
@@ -513,7 +476,6 @@
             </div>
 
         </div>
-
 
         <!-- ===================================================== -->
         <!-- Workflow Navigation                                   -->

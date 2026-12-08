@@ -27,29 +27,39 @@ public class CharacterStat {
 
     // -------------------- Fields -------------------- //
 
-    /** Database-generated identifier. */
+    /**
+     * Database-generated identifier.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "character_stat_id", nullable = false, updatable = false)
     private Long characterStatId;
 
-    /** Associated Character. */
+    /**
+     * Associated Character.
+     */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "character_id", nullable = false)
     private Character character;
 
-    /** Associated StatDefinition. */
+    /**
+     * Associated StatDefinition.
+     */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "stat_definition_id", nullable = false)
     private StatDefinition statDefinition;
 
-    /** Optional statValue detail. */
+    /**
+     * Optional statValue detail.
+     */
     @Column(name = "stat_value", length = 50)
     private String statValue;
 
     // -------------------- Constructors -------------------- //
 
-    /** Constructs an empty CharacterStat for JPA. */
+    /**
+     * Constructs an empty CharacterStat for JPA.
+     */
     public CharacterStat() {
     }
 

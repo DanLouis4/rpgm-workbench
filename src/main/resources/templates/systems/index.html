@@ -103,58 +103,11 @@
 
             </div>
 
-
         <!-- ========================================================= -->
         <!-- Browse / Search Controls                                  -->
         <!-- ========================================================= -->
 
-        <section class="rpgm-browse-toolbar mb-4">
-
-            <div class="row g-3 align-items-end">
-
-                <!-- Search Field -->
-                <div class="col-12 col-lg">
-
-                    <label for="systemSearch"
-                        class="form-label rpgm-browse-label">
-                        Search Game Systems
-                    </label>
-
-                    <div class="input-group">
-
-                        <span class="input-group-text rpgm-search-icon">
-                            <i class="bi bi-search"></i>
-                        </span>
-
-                        <input id="systemSearch"
-                            type="search"
-                            class="form-control rpgm-search-input"
-                            placeholder="Search by name..."
-                            disabled>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Search Action -->
-                <div class="col-12 col-lg-auto d-grid">
-
-                    <button class="btn rpgm-btn-gold rpgm-search-button"
-                            type="button"
-                            disabled>
-
-                        <i class="bi bi-search me-1"></i>
-                        Search
-
-                    </button>
-
-                </div>
-
-            </div>
-
-        </section>
-
+        <div th:replace="~{fragments/search-toolbar :: toolbar('/systems', 'Search Game Systems', 'genre:fantasy ruleset:d20')}"></div>
 
     <!-- ========================================================= -->
     <!-- Gallery Records                                           -->

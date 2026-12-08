@@ -3,6 +3,7 @@ package com.danlouis.ttrpgmanager.controller;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -22,9 +23,12 @@ import com.danlouis.ttrpgmanager.entity.GameSystem;
 import com.danlouis.ttrpgmanager.entity.Image;
 import com.danlouis.ttrpgmanager.form.CampaignForm;
 import com.danlouis.ttrpgmanager.form.CampaignSectionForm;
+import com.danlouis.ttrpgmanager.search.SearchCategory;
+import com.danlouis.ttrpgmanager.search.SearchQueryParser.SearchSyntaxException;
 import com.danlouis.ttrpgmanager.service.CampaignSectionService;
 import com.danlouis.ttrpgmanager.service.CampaignService;
 import com.danlouis.ttrpgmanager.service.ImageService;
+import com.danlouis.ttrpgmanager.service.SearchService;
 
 import jakarta.validation.Valid;
 
@@ -42,6 +46,10 @@ import jakarta.validation.Valid;
 @RequestMapping("/campaigns")
 public class CampaignController {
 
+    private final SearchService searchService;
+
+    private final com.danlouis.ttrpgmanager.service.CharacterCampaignService membershipService;
+
     // Redirect URL used when a game system is unavailable.
     private static final String UNAVAILABLE_REDIRECT = "redirect:/campaigns?status=unavailable";
     private static final String UNAUTHORIZED_REDIRECT = "redirect:/campaigns?status=unauthorized";
@@ -56,8 +64,12 @@ public class CampaignController {
      * @param campaignService the service for managing campaigns
      * @param campaignSectionService the service for managing campaign sections
      * @param imageService the service for managing images
+     * @param searchService service used to search and filter gallery records
+     * @param membershipService service used for com.danlouis.ttrpgmanager.service.character campaign operations
      */
-    public CampaignController(CampaignService campaignService, CampaignSectionService campaignSectionService, ImageService imageService) {
+    public CampaignController(CampaignService campaignService, CampaignSectionService campaignSectionService, ImageService imageService, com.danlouis.ttrpgmanager.service.CharacterCampaignService membershipService, SearchService searchService) {
+        this.searchService = searchService;
+        this.membershipService = membershipService;
 
         this.campaignService = campaignService;
         this.campaignSectionService = campaignSectionService;
@@ -74,14 +86,45 @@ public class CampaignController {
      *
      * @param status optional status message to display on the index page
      * @param model the model to populate with campaign data
+     * @param keyword optional search expression
+     * @param searchDescriptions whether descriptive text is searched
+     * @param sort requested gallery sort order
+     * @param filters submitted field-specific filters
      * @return the name of the Campaigns index Thymeleaf template
+     * @param gameSystemId identifier of the Game System
      */
     @GetMapping
     public String showCampaigns(
             @RequestParam(required = false) String status,
-            Model model) {
+            @RequestParam(required = false) Long gameSystemId,
+            Model model,
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(defaultValue = "true") boolean searchDescriptions,
+            @RequestParam(defaultValue = "") String sort,
+            @RequestParam Map<String, String> filters) {
 
         List<Campaign> campaigns = campaignService.getPublicCampaigns();
+        if (gameSystemId != null) {
+            campaigns = campaigns.stream().filter(c -> c.getGameSystem() != null
+                    && gameSystemId.equals(c.getGameSystem().getGameSystemId())).toList();
+        }
+        model.addAttribute("gameSystemFilter", gameSystemId);
+
+        model.addAttribute("searchFilterOptions", searchService.getFilterOptions(campaigns));
+
+        try {
+            campaigns = searchService.filterGallery(campaigns, SearchCategory.CAMPAIGN, keyword,
+                    searchDescriptions, sort, null, filters, record -> "/campaigns/" + record.getCampaignId(),
+                    record -> Objects.requireNonNull(record).getName(),
+                    record -> Objects.requireNonNull(record).getCreatedAt());
+        } catch (SearchSyntaxException exception) {
+            model.addAttribute("searchError", exception.getMessage());
+            campaigns = List.of();
+        }
+        model.addAttribute("searchFilters", filters);
+        model.addAttribute("moduleKeyword", keyword);
+        model.addAttribute("moduleDescriptions", searchDescriptions);
+        model.addAttribute("moduleSort", sort);
 
         Map<Long, Image> campaignImages = new HashMap<>();
 
@@ -137,9 +180,20 @@ public class CampaignController {
             model.addAttribute("campaignImage", imageService.getImageForCampaign(campaignId).orElse(null));
 
             // Determine whether the current user can manage Campaign Sections.
-            boolean canManageCampaign = campaignService.isOwner(campaign, username);
+            boolean canManageCampaign = campaignService.isOwner(campaign, username) && authentication != null && authentication.getAuthorities().stream().anyMatch(a -> java.util.List.of("ROLE_GAME_MASTER", "ROLE_GAME_DESIGNER", "ROLE_ADMINISTRATOR").contains(a.getAuthority()));
 
             model.addAttribute("canManageCampaign", canManageCampaign);
+            boolean canCreateCampaignCharacter = false;
+            if (authentication != null && authentication.isAuthenticated()) {
+                try {
+                    membershipService.creationCampaign(campaignId, username);
+                    canCreateCampaignCharacter = true;
+                } catch (IllegalArgumentException | SecurityException ignored) { }
+            }
+            model.addAttribute("canCreateCampaignCharacter", canCreateCampaignCharacter);
+            model.addAttribute("roster", membershipService.roster(campaign, username));
+            model.addAttribute("campaignIncomingMemberships", membershipService.campaignIncoming(campaign, username));
+            model.addAttribute("inviteCandidates", membershipService.inviteCandidates(campaign, username));
 
             // Suggest a name for the cloned Campaign.
             final String suffix = " - Copy";
@@ -219,6 +273,7 @@ public class CampaignController {
      * @param authentication current authenticated user
      * @param model model used to redisplay the form
      * @return Campaign index redirect or creation form
+     * @param redirectAttributes redirect attributes used to carry feedback
      */
     @PostMapping("/create")
     public String createCampaign(
@@ -914,7 +969,12 @@ public class CampaignController {
         }
     }
 
-    /** Checks whether all image metadata fields are populated. */
+    /**
+     * Checks whether all image metadata fields are populated.
+     *
+     * @param form submitted form data
+     * @return true if all required image metadata is populated; otherwise false
+     */
     private boolean hasImageData(CampaignForm form) {
         return form.getImageAssetId() != null && !form.getImageAssetId().isBlank()
                 && form.getImagePublicId() != null && !form.getImagePublicId().isBlank()

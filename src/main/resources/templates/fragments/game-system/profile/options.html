@@ -15,7 +15,6 @@
             canManage)"
             class="rpgm-profile-section">
 
-
         <!-- ===================================================== -->
         <!-- Section Heading                                       -->
         <!-- ===================================================== -->
@@ -28,7 +27,6 @@
             </p>
 
         </div>
-
 
         <!-- ===================================================== -->
         <!-- Empty State                                           -->
@@ -48,7 +46,6 @@
 
         </div>
 
-
         <!-- ===================================================== -->
         <!-- Configured Options                                    -->
         <!-- ===================================================== -->
@@ -58,7 +55,6 @@
 
             <details th:if="${groups != null and !#lists.isEmpty(groups)}"
                     class="rpgm-profile-option-term rpgm-profile-collapse">
-
 
                 <!-- ================================================= -->
                 <!-- Terminology Heading                               -->
@@ -100,13 +96,11 @@
 
                 </summary>
 
-
                 <!-- ================================================= -->
                 <!-- Terminology Content                               -->
                 <!-- ================================================= -->
 
                 <div class="rpgm-profile-collapse-content">
-
 
                     <!-- ================================================= -->
                     <!-- Root Option Groups                                -->
@@ -119,9 +113,7 @@
                                 th:with="values=${optionValuesByGroup.get(group.optionGroupId)}"
                                 class="rpgm-profile-option-group">
 
-
                             <!-- Root Group Heading -->
-
                             <div class="rpgm-profile-option-group-heading">
 
                                 <div>
@@ -153,7 +145,6 @@
 
                             </div>
 
-
                             <!-- ================================================= -->
                             <!-- Root Option Values                                -->
                             <!-- ================================================= -->
@@ -177,7 +168,6 @@
                                             hasDescription=${value.description != null
                                                 and !#strings.isEmpty(value.description)}
                                         ">
-
 
                                     <!-- ========================================= -->
                                     <!-- Collapsible Parent Value                  -->
@@ -204,9 +194,7 @@
                                         <div class="rpgm-profile-collapse-content
                                                     rpgm-option-value-body">
 
-
                                             <!-- Value Description -->
-
                                             <div class="rpgm-expandable-description-container"
                                                 th:if="${hasDescription}">
 
@@ -230,9 +218,7 @@
 
                                             </div>
 
-
                                             <!-- Nested Child Groups / Values -->
-
                                             <div th:if="${hasChildren}"
                                                 th:replace="~{
                                                 fragments/game-system/profile/options-child
@@ -247,7 +233,6 @@
                                         </div>
 
                                     </details>
-
 
                                     <!-- ========================================= -->
                                     <!-- Leaf Parent Value                         -->

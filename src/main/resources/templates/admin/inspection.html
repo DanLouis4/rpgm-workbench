@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/defaultTemplate}">
+<head>
+    <title>Content Inspection</title>
+</head>
+<body>
+    <section layout:fragment="content" class="container py-4">
+        <div class="rpgm-content bg-light text-dark p-4 rounded">
+            <a th:href="@{/admin(tab='content')}">Back to Admin Controls</a>
+            <h1 th:text="${inspection.content.name}"></h1>
+            <p class="alert alert-warning">Administrative inspection — read-only. Access is logged.</p>
+            <div th:if="${moderationError != null}" class="alert alert-danger" th:text="${moderationError}"></div>
+            <p><span th:text="${inspection.content.type.displayName}"></span> · Owner: <span th:text="${inspection.content.owner}"></span> · <span th:text="${inspection.content.visibility}"></span></p>
+            <p th:if="${inspection.content.flagged}" class="text-danger">Flagged</p>
+            <p th:if="${inspection.content.deleted}">In Trash Bin</p>
+            <img th:if="${inspection.imageUrl != null and #strings.startsWith(inspection.imageUrl,'https://res.cloudinary.com/')}" th:src="${inspection.imageUrl}" alt="Content image" class="img-fluid mb-3" style="max-height:420px" referrerpolicy="no-referrer">
+            <div th:each="detail : ${inspection.details}" class="mb-3">
+                <h2 class="h5" th:text="${detail.label}"></h2>
+                <p class="text-break" style="white-space:pre-wrap" th:text="${detail.value}"></p>
+            </div>
+            <hr>
+            <h2>Initiate Moderation Case</h2>
+            <form method="post" th:action="@{/admin/content/{type}/{id}/report(type=${inspection.content.type.name()},id=${inspection.content.id})}">
+                <label for="reason" class="form-label">Reason</label>
+                <select required id="reason" name="reason" class="form-select">
+                    <option value="">Select a reason</option>
+                    <option th:each="reason : ${reasons}" th:value="${reason.name()}" th:text="${reason.displayName}"></option>
+                </select>
+                <label for="comment" class="form-label mt-3">Comment (required for Other)</label><textarea id="comment" name="comment" class="form-control" maxlength="4000" rows="4"></textarea>
+                <button type="submit" class="btn btn-danger mt-3">Create Case</button>
+            </form>
+            <p class="mt-2">Review and flag or clear the case from the Reports tab.</p>
+        </div>
+    </section>
+</body>
+</html>

@@ -18,6 +18,7 @@
 
         <!-- Character portrait / image -->
         <div class="rpgm-character-card-image">
+            <i th:if="${@characterCampaignService.active(character.characterId)}" class="bi bi-link-45deg rpgm-gallery-membership-icon" title="Currently in a Campaign" aria-label="Currently in a Campaign"></i>
             <div class="rpgm-character-card-placeholder" aria-hidden="true">
                 <i class="bi bi-person-bounding-box"></i>
             </div>

@@ -101,6 +101,8 @@ public class Campaign {
      * @param name the campaign's display name
      * @param description descriptive information about the campaign
      * @param isPublic whether the campaign is publicly viewable
+     * @param isActive the active state
+     * @param isCloneable the cloning permission
      */
 
     public Campaign(
@@ -123,6 +125,11 @@ public class Campaign {
         return campaignId;
     }
 
+    /**
+     * Sets the campaign id.
+     *
+     * @param campaignId identifier of the Campaign
+     */
     public void setCampaignId(Long campaignId) {
         this.campaignId = campaignId;
     }
@@ -136,6 +143,11 @@ public class Campaign {
         return gameSystem;
     }
 
+    /**
+     * Sets the game system.
+     *
+     * @param gameSystem the game system
+     */
     public void setGameSystem(GameSystem gameSystem) {
         this.gameSystem = gameSystem;
     }
@@ -149,6 +161,11 @@ public class Campaign {
         return owner;
     }
 
+    /**
+     * Sets the owner.
+     *
+     * @param owner the owner
+     */
     public void setOwner(User owner) {
         this.owner = owner;
     }
@@ -162,6 +179,11 @@ public class Campaign {
         return name;
     }
 
+    /**
+     * Sets the name.
+     *
+     * @param name the name
+     */
     public void setName(String name) {
         this.name = name;
     }
@@ -175,6 +197,11 @@ public class Campaign {
         return description;
     }
 
+    /**
+     * Sets the description.
+     *
+     * @param description the description
+     */
     public void setDescription(String description) {
         this.description = description;
     }
@@ -188,6 +215,11 @@ public class Campaign {
         return isPublic;
     }
 
+    /**
+     * Sets the public visibility setting.
+     *
+     * @param isPublic the public visibility setting
+     */
     public void setPublic(boolean isPublic) {
         this.isPublic = isPublic;
     }
@@ -201,6 +233,11 @@ public class Campaign {
         return isActive;
     }
 
+    /**
+     * Sets the active state.
+     *
+     * @param isActive the active state
+     */
     public void setActive(boolean isActive) {
         this.isActive = isActive;
     }
@@ -232,6 +269,11 @@ public class Campaign {
         return clonedFromCampaign;
     }
 
+    /**
+     * Sets the cloned from campaign.
+     *
+     * @param clonedFromCampaign the cloned from campaign
+     */
     public void setClonedFromCampaign(Campaign clonedFromCampaign) {
         this.clonedFromCampaign = clonedFromCampaign;
     }
@@ -265,6 +307,11 @@ public class Campaign {
         return isFlagged;
     }
 
+    /**
+     * Sets the administrative moderation flag.
+     *
+     * @param isFlagged the administrative moderation flag
+     */
     public void setFlagged(boolean isFlagged) {
         this.isFlagged = isFlagged;
     }
@@ -278,6 +325,11 @@ public class Campaign {
         return createdAt;
     }
 
+    /**
+     * Sets the created at.
+     *
+     * @param createdAt the created at
+     */
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
@@ -291,6 +343,11 @@ public class Campaign {
         return updatedAt;
     }
 
+    /**
+     * Sets the updated at.
+     *
+     * @param updatedAt the updated at
+     */
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
@@ -304,6 +361,11 @@ public class Campaign {
         return isDeleted;
     }
 
+    /**
+     * Sets the soft-deletion state.
+     *
+     * @param isDeleted the soft-deletion state
+     */
     public void setDeleted(boolean isDeleted) {
         this.isDeleted = isDeleted;
     }
@@ -317,6 +379,11 @@ public class Campaign {
         return deletedAt;
     }
 
+    /**
+     * Sets the deleted at.
+     *
+     * @param deletedAt the deleted at
+     */
     public void setDeletedAt(LocalDateTime deletedAt) {
         this.deletedAt = deletedAt;
     }

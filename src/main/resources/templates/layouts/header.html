@@ -3,7 +3,7 @@
     xmlns:th="http://www.thymeleaf.org"
     xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top app-navbar">
+    <nav class="navbar navbar-expand-xl navbar-dark fixed-top app-navbar">
 
         <div class="container-fluid">
 
@@ -70,6 +70,27 @@
 
                 </ul>
 
+                <!-- ===================================================== -->
+                <!-- Global Search                                         -->
+                <!-- ===================================================== -->
+
+                <form th:action="@{/search}"
+                      method="get"
+                      class="rpgm-navbar-search d-flex align-items-center gap-2 mx-xl-3 my-2 my-xl-0"
+                      role="search">
+
+                    <div class="input-group input-group-sm">
+                        <input class="form-control rpgm-search-input" type="search" name="keyword"
+                               placeholder="Search RPGM Workbench..."
+                               aria-label="Search keyword" maxlength="256" required>
+                        <button class="btn rpgm-search-icon" type="submit" aria-label="Search">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+
+                    <a class="nav-link" th:href="@{/search(advanced=true,openCriteria=true)}">Advanced</a>
+
+                </form>
 
                 <!-- ===================================================== -->
                 <!-- Anonymous User Navigation                             -->
@@ -104,7 +125,6 @@
 
                 </ul>
 
-
                 <!-- ===================================================== -->
                 <!-- Authenticated User Navigation                         -->
                 <!-- ===================================================== -->
@@ -112,23 +132,30 @@
                 <ul class="navbar-nav ms-auto"
                     sec:authorize="isAuthenticated()">
 
-                    <li class="nav-item dropdown">
+                    <li class="nav-item dropdown"
+                        th:with="notificationCount=${@characterCampaignService.incomingCount(#authentication.name)}">
 
                         <!-- User Dropdown Toggle -->
-                        <a class="nav-link dropdown-toggle"
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2"
                            href="#"
                            id="userDropdown"
                            role="button"
                            data-bs-toggle="dropdown"
                            aria-expanded="false">
 
-                            Welcome,
-                            <span th:text="${#authentication.name}">
-                                User
+                            <span>
+                                Welcome,
+                                <span th:text="${#authentication.name}">
+                                    User
+                                </span>
+                            </span>
+                            <span class="badge rounded-pill text-bg-danger rpgm-notification-badge"
+                                  th:if="${notificationCount > 0}"
+                                  th:text="${notificationCount}"
+                                  th:attr="aria-label=|${notificationCount} pending membership requests|">
                             </span>
 
                         </a>
-
 
                         <!-- User Dropdown Menu -->
                         <ul class="dropdown-menu dropdown-menu-end"
@@ -137,11 +164,18 @@
                             <!-- Dashboard -->
                             <li>
 
-                                <a class="dropdown-item"
+                                <a class="dropdown-item d-flex align-items-center gap-2"
                                    th:href="@{/dashboard}">
 
-                                    <i class="bi bi-speedometer2"></i>
-                                    Dashboard
+                                    <span>
+                                        <i class="bi bi-speedometer2"></i>
+                                        Dashboard
+                                    </span>
+                                    <span class="badge rounded-pill text-bg-danger rpgm-notification-badge"
+                                          th:if="${notificationCount > 0}"
+                                          th:text="${notificationCount}"
+                                          th:attr="aria-label=|${notificationCount} pending membership requests|">
+                                    </span>
 
                                 </a>
 
@@ -152,8 +186,8 @@
                                 <hr class="dropdown-divider">
                             </li>
 
-
                             <!-- Account Profile -->
+
                             <!-- Route will be activated with Account Management -->
                             <li>
 
@@ -168,14 +202,12 @@
 
                             </li>
 
-
                             <!-- Account Settings -->
+
                             <!-- Route will be activated with Account Management -->
                             <li>
 
-                                <a class="dropdown-item disabled"
-                                   href="#"
-                                   aria-disabled="true">
+                                <a class="dropdown-item" th:href="@{/account/settings}">
 
                                     <i class="bi bi-gear-fill"></i>
                                     Account Settings
@@ -183,7 +215,6 @@
                                 </a>
 
                             </li>
-
 
                             <!-- ================================================= -->
                             <!-- Administrator Controls                            -->
@@ -197,9 +228,7 @@
 
                                 <li>
 
-                                    <a class="dropdown-item disabled"
-                                       href="#"
-                                       aria-disabled="true">
+                                    <a class="dropdown-item" th:href="@{/admin}">
 
                                         <i class="bi bi-shield-lock-fill"></i>
                                         Admin Controls

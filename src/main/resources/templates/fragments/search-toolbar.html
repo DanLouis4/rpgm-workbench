@@ -1,0 +1,72 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="toolbar(route, title, example)">
+
+    <!-- ========================================================= -->
+    <!-- Module Browse / Search Controls                           -->
+    <!-- ========================================================= -->
+
+    <section class="rpgm-browse-toolbar mb-4">
+
+        <!-- Collapsible Search Header -->
+        <button type="button" class="btn rpgm-search-toggle d-flex align-items-center justify-content-between p-0"
+                data-bs-toggle="collapse" data-bs-target="#moduleSearchCriteria"
+                aria-expanded="false" aria-controls="moduleSearchCriteria">
+            <span>Search, Sort, and Display Options
+
+                <!-- Active search or sorting indicator -->
+                <span class="badge text-bg-warning ms-2" th:if="${(moduleKeyword != null and !#strings.isEmpty(moduleKeyword)) or (moduleSort != null and !#strings.isEmpty(moduleSort))}">search filter applied</span>
+            </span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+
+        <!-- ========================================================= -->
+        <!-- Search Criteria Form                                      -->
+        <!-- ========================================================= -->
+
+        <div class="collapse" id="moduleSearchCriteria">
+            <form th:action="@{${route}}" method="get" class="row g-3 align-items-end mt-1">
+
+                <!-- Preserve the current Game System filter -->
+                <input th:if="${gameSystemFilter != null}" type="hidden" name="gameSystemId" th:value="${gameSystemFilter}">
+
+                <!-- Search Expression -->
+                <div class="col-12 col-lg-8">
+                    <label for="moduleSearch" class="form-label rpgm-browse-label" th:text="${title}"></label>
+                    <input id="moduleSearch" name="keyword" type="search" class="form-control rpgm-search-input"
+                           th:value="${moduleKeyword}" th:placeholder="${example}" maxlength="256">
+                </div>
+
+                <!-- Sort Options -->
+                <div class="col-12 col-lg-4">
+                    <label for="moduleSort" class="form-label rpgm-browse-label">Sort By</label>
+                    <select id="moduleSort" name="sort" class="form-select rpgm-search-input">
+                        <option value="">Default</option>
+                        <option value="nameAsc" th:selected="${moduleSort == 'nameAsc'}">Name (A–Z)</option>
+                        <option value="nameDesc" th:selected="${moduleSort == 'nameDesc'}">Name (Z–A)</option>
+                        <option value="newest" th:selected="${moduleSort == 'newest'}">Newest</option>
+                        <option value="oldest" th:selected="${moduleSort == 'oldest'}">Oldest</option>
+                    </select>
+                </div>
+
+                <!-- Module-specific dynamic filter builder -->
+                <div th:replace="~{fragments/search-filters :: fields(${route == '/systems' ? 'GAME_SYSTEM' : (route == '/campaigns' ? 'CAMPAIGN' : 'CHARACTER')})}"></div>
+
+                <!-- Search Help / Form Actions -->
+                <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                    <a class="rpgm-gallery-hero-link" th:href="@{/search/help}">Search Help</a>
+                    <button class="btn rpgm-btn-gold ms-auto" type="submit">Search</button>
+                    <a class="btn rpgm-btn-gold" th:href="@{${route}(gameSystemId=${gameSystemFilter})}">Clear</a>
+                </div>
+
+                <!-- Example search syntax -->
+                <p class="rpgm-browse-label mb-0" th:text="${example}"></p>
+            </form>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- Search Validation Feedback                                -->
+        <!-- ========================================================= -->
+
+        <p class="alert alert-warning mt-3 mb-0" th:if="${searchError != null}" th:text="${searchError}"></p>
+
+    </section>
+</th:block>

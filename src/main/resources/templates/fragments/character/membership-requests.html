@@ -1,0 +1,52 @@
+<!-- Membership request list fragment -->
+<section xmlns:th="http://www.thymeleaf.org"
+         th:fragment="requests"
+         class="container rpgm-dashboard-section">
+    <h2 class="h4 text-center">
+        Membership Requests
+    </h2>
+    <div th:replace="~{fragments/character/membership-feedback :: feedback}">
+    </div>
+    <h3 class="h5">
+        Incoming
+    </h3>
+    <p th:if="${#lists.isEmpty(incomingMemberships)}">
+        No incoming requests.
+    </p>
+    <div class="border rounded p-3 mb-2" th:each="membership : ${incomingMemberships}">
+        <strong th:text="${membership.requestedBy.userId == membership.campaign.owner.userId ? 'Campaign invitation' : 'Character application'}">
+        </strong>
+        <p class="mb-1" th:text="|${membership.character.characterName} — ${membership.campaign.name}|">
+        </p>
+        <small th:text="|Requested by: ${membership.requestedBy.username}|">
+        </small>
+        <div class="d-flex gap-2 mt-2">
+            <form th:each="action : ${ {'approve','reject'} }"
+                  method="post"
+                  th:action="@{/memberships/{action}(action=${action})}">
+                <input type="hidden"
+                       name="characterId"
+                       th:value="${membership.character.characterId}">
+                <input type="hidden"
+                       name="campaignId"
+                       th:value="${membership.campaign.campaignId}">
+                <button type="submit"
+                        class="btn btn-sm"
+                        th:classappend="${action == 'approve' ? 'btn-outline-success' : 'btn-outline-danger'}"
+                        th:text="${action == 'approve' ? 'Approve' : 'Reject'}">
+                </button>
+            </form>
+        </div>
+    </div>
+    <h3 class="h5 mt-3">
+        Outgoing
+    </h3>
+    <p th:if="${#lists.isEmpty(outgoingMemberships)}">
+        No outgoing requests.
+    </p>
+    <div class="border rounded p-2 mb-2" th:each="membership : ${outgoingMemberships}">
+        <span th:text="|${membership.character.characterName} — ${membership.campaign.name}|">
+        </span>
+        — Pending
+    </div>
+</section>

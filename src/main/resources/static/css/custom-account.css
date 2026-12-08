@@ -1,0 +1,87 @@
+/* ================================================================
+   RPGM Workbench Account and Role Selection
+   ================================================================ */
+.rpgm-account-page .rpgm-account-card, .rpgm-admin-page .rpgm-admin-panel {
+    background: #282521;
+    color: var(--rpgm-cream, #eee0c5);
+    border: 1px solid #77613c;
+}
+.rpgm-account-card .text-muted, .rpgm-account-card .form-text {
+    color: #c7bba6 !important;
+}
+.rpgm-role-options {
+    display: grid;
+    gap: .7rem;
+}
+.rpgm-role-option {
+    position: relative;
+}
+.rpgm-role-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+.rpgm-role-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 2px solid #625a49;
+    border-radius: .4rem;
+    background: #211f1d;
+    cursor: pointer;
+    color: #d7cbb5;
+}
+.rpgm-role-card span {
+    flex: 1;
+}
+.rpgm-role-card small {
+    color: #c7bba6;
+    font-weight: normal;
+}
+.rpgm-role-option input:checked + label {
+    border-color: #ffc107;
+    color: #ffc107;
+    background: #37301e;
+}
+.rpgm-role-option input:checked + label .rpgm-role-indicator {
+    background: #ffc107;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px #37301e;
+}
+.rpgm-role-option input:focus-visible + label {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+.rpgm-role-option input:disabled + label {
+    opacity: .6;
+    cursor: not-allowed;
+}
+.rpgm-admin-page .nav-tabs {
+    border-color: #77613c;
+}
+.rpgm-admin-page .nav-tabs .nav-link {
+    color: #c7bba6;
+}
+.rpgm-admin-page .nav-tabs .nav-link.active {
+    color: #ffc107;
+    background: #342d20;
+    border-color: #77613c #77613c #ffc107;
+}
+.rpgm-admin-page .rpgm-admin-panel {
+    border-radius: .4rem;
+    padding: 1rem;
+}
+.rpgm-admin-page .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #eee0c5;
+    --bs-table-border-color: #64543b;
+}
+
+.rpgm-account-logo {
+    width: min(220px, 80%);
+    height: auto;
+    max-height: 120px;
+    object-fit: contain;
+}

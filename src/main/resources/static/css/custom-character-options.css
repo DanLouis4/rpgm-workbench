@@ -135,3 +135,12 @@
 .rpgm-character-config-add[hidden],.rpgm-character-config-remove[hidden] { display:none!important; }
 .rpgm-character-config-repeat-children .rpgm-character-config-repeat-pair { grid-template-columns:minmax(0,1fr); }
 @media (max-width:767.98px) { .rpgm-character-config-repeat-pair { grid-template-columns:minmax(0,1fr); } }
+
+/* A selection with no dependent options occupies the available width. */
+.rpgm-character-config-repeat-pair.rpgm-character-config-repeat-single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.rpgm-character-config-repeat-children[hidden] {
+    display: none;
+}

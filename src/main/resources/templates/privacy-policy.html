@@ -5,17 +5,116 @@
       layout:decorate="~{layouts/defaultTemplate}">
 
 <head>
-    <title>RPGM Workbench: Privacy Policy</title>
-    <link rel="stylesheet" th:href="@{/css/rpgm-theme.css}" href="/css/rpgm-theme.css">
+    <title>Privacy Policy</title>
+    <th:block layout:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/custom-dashboard.css}">
+        <link rel="stylesheet" th:href="@{/css/custom-foundation.css}">
+    </th:block>
 </head>
 
 <body>
-    <section layout:fragment="content">
-        <div class="rpgm-content m-5">
-            <h1>Privacy Policy</h1>
-                <p>
-                    <!-- Privacy policy content goes here -->
-                </p>
+    <section layout:fragment="content" class="rpgm-dashboard rpgm-foundation flex-grow-1">
+
+        <!-- ========================================================= -->
+        <!-- Page Header                                               -->
+        <!-- ========================================================= -->
+
+        <header class="rpgm-dashboard-header">
+            <div class="container text-center">
+                <p class="rpgm-dashboard-eyebrow mb-2">RPGM Workbench</p>
+                <h1 class="display-6 fw-bold mb-2">Privacy Policy</h1>
+                <p class="rpgm-dashboard-welcome mb-0">How account information and creative content are handled.</p>
+            </div>
+        </header>
+
+        <div class="container rpgm-foundation-content">
+            <section class="rpgm-dashboard-section" aria-labelledby="privacy-policy-section-1">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-person-lock"></i>
+                    </span>
+                    <h2 id="privacy-policy-section-1" class="h4 mb-1">Information We Store</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Account information includes your username, email address, encoded password hash, selected role, permitted role ceiling, account status, and account timestamps. The Workbench also stores the game systems, campaigns, characters, artwork, and other information you submit, together with their relationships and visibility settings.</p>
+                    <p>Moderation cases may contain the reporting account, content identifiers and names, reasons, comments, review decisions, and timestamps. Operational logs may contain information associated with administrative actions and application requests.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="privacy-policy-section-2">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-eye"></i>
+                    </span>
+                    <h2 id="privacy-policy-section-2" class="h4 mb-1">Content Visibility</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Public content may be viewed by guests and registered users. Private content is restricted according to applicable ownership and authorized access rules; it is not exempt from administrative oversight. Account email addresses and password hashes are not intended for public display.</p>
+                    <p>Administrators may inspect public or private content for legitimate moderation, security, operational, or legal purposes. Administrative access does not confer ownership of your creative work.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="privacy-policy-sharing">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-people"></i>
+                    </span>
+                    <h2 id="privacy-policy-sharing" class="h4 mb-1">Sharing, Cloning and Membership</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Public records may be discovered by other users. Enabling cloning on a public Game System permits eligible users to create independent copies through the Workbench. Source and original contributor references may be retained as provenance. Changing visibility or deleting the source does not automatically remove independent copies already created.</p>
+                    <p>Campaign membership records include the associated character and campaign, the requesting account, membership status and request or review timestamps. Approved participation can provide access to otherwise restricted campaign and campaign-only character content in accordance with the application’s access rules. Participation does not transfer record ownership. Administrators may inspect private campaign sections and other private records for legitimate oversight.</p>
+                    <p>Artwork may be stored or processed using Cloudinary, and characters may reference external image URLs. External image providers may receive ordinary connection information when images are requested. Content visibility in the Workbench should not be treated as a guarantee that externally hosted image URLs are confidential.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="privacy-policy-section-3">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-shield-lock"></i>
+                    </span>
+                    <h2 id="privacy-policy-section-3" class="h4 mb-1">Use and Security</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Account information is used to authenticate users, enforce permissions, manage content, and support moderation. Session cookies support signed-in functionality. Passwords are stored as encoded hashes rather than plain text. No online service can guarantee absolute security.</p>
+                    <p>Hosting and other infrastructure services may process information needed to operate the Workbench. The interface loads Bootstrap resources and Google Fonts from external providers, which may receive ordinary connection information when your browser requests those resources.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="privacy-policy-section-4">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-trash"></i>
+                    </span>
+                    <h2 id="privacy-policy-section-4" class="h4 mb-1">Deletion and Retention</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Deleting a content record may move it to the Trash Bin. Permanent purge removes the record subject to applicable data relationships and system restrictions. Moderation history and historical identifiers may remain after content is purged, including the content name, type, owner identifier, report details and review decisions. Independent clones are not automatically removed when their source is purged. Administrative inspections and decisions are recorded in application logs; a separate permanent database audit log is not part of this version. Backups and operational logs may also retain information for a period.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="privacy-policy-section-5">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-info-circle"></i>
+                    </span>
+                    <h2 id="privacy-policy-section-5" class="h4 mb-1">Policy Questions</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Please direct privacy questions or requests to the operator of RPGM Workbench through the contact channel provided for your deployment. This policy should be reviewed when hosting arrangements, data practices, or application functionality change.</p>
+                </div>
+            </section>
+
+            <nav class="rpgm-foundation-links text-center pt-3" aria-label="Foundation pages">
+                <a class="mx-2" th:href="@{/about}">About</a>
+                <a class="mx-2" th:href="@{/terms-of-use}">Terms of Use</a>
+            </nav>
         </div>
     </section>
 </body>

@@ -5,20 +5,142 @@
       layout:decorate="~{layouts/defaultTemplate}">
 
 <head>
-    <title>RPGM Workbench: Terms of Use</title>
-    <link rel="stylesheet" th:href="@{/css/rpgm-theme.css}" href="/css/rpgm-theme.css">
+    <title>Terms of Use</title>
+    <th:block layout:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/custom-dashboard.css}">
+        <link rel="stylesheet" th:href="@{/css/custom-foundation.css}">
+    </th:block>
 </head>
 
 <body>
+    <section layout:fragment="content" class="rpgm-dashboard rpgm-foundation flex-grow-1">
 
-    <section layout:fragment="content">
-        <div class="rpgm-content m-5">
-        <h1>Terms of Use</h1>
-        <p>
-            <!-- Terms of use content goes here -->
-        </p>
+        <!-- ========================================================= -->
+        <!-- Page Header                                               -->
+        <!-- ========================================================= -->
+
+        <header class="rpgm-dashboard-header">
+            <div class="container text-center">
+                <p class="rpgm-dashboard-eyebrow mb-2">RPGM Workbench</p>
+                <h1 class="display-6 fw-bold mb-2">Terms of Use</h1>
+                <p class="rpgm-dashboard-welcome mb-0">Responsibilities when using RPGM Workbench.</p>
+            </div>
+        </header>
+
+        <div class="container rpgm-foundation-content">
+            <section class="rpgm-dashboard-section" aria-labelledby="terms-of-use-section-1">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-book"></i>
+                    </span>
+                    <h2 id="terms-of-use-section-1" class="h4 mb-1">Purpose and Accounts</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>RPGM Workbench provides tools for organizing tabletop roleplaying content. Keep your account credentials secure and use only the privileges available to your account. Do not attempt to bypass security, access restrictions, or moderation decisions.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="terms-of-use-section-2">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-pencil-square"></i>
+                    </span>
+                    <h2 id="terms-of-use-section-2" class="h4 mb-1">Content and Intellectual Property</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>You retain any intellectual property rights you already hold in content you submit. RPGM Workbench and its operators do not acquire ownership of your work merely because you upload it. Record ownership and “Added by” identify responsibility for a database record, not copyright ownership or proof of authorship.</p>
+                    <p>Submit, reproduce, share, or clone only material you have the right to use. A public record or an available cloning feature does not by itself grant permission to reuse someone else’s intellectual property. By submitting content, you authorize the Workbench to store, process, and display it as necessary to provide its functions and enforce these terms, subject to applicable visibility settings.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="terms-of-use-cloning">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-files"></i>
+                    </span>
+                    <h2 id="terms-of-use-cloning" class="h4 mb-1">Cloning and Attribution</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Only clone or enable cloning of material you are entitled to reproduce or share. Enabling cloning permits use of the Workbench copying feature; it does not grant rights in third-party material or establish ownership of the underlying rules, stories, artwork or trademarks. Users remain responsible for complying with applicable permissions and license terms.</p>
+                    <p>Clones are independent records. Changes to the source, including changes to its visibility or deletion, do not automatically change or remove existing copies. Preserve attribution and respect the rights of the original creators.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="terms-of-use-participation">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-people"></i>
+                    </span>
+                    <h2 id="terms-of-use-participation" class="h4 mb-1">Campaign Participation</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Character owners and campaign owners must respect each other’s content and participation choices. Membership requests and invitations require approval by the receiving owner when the records belong to different accounts. Participation does not grant ownership of another user’s record or permission to edit, delete or reproduce it. Either owner may end an approved membership.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="terms-of-use-deletion">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-trash"></i>
+                    </span>
+                    <h2 id="terms-of-use-deletion" class="h4 mb-1">Deletion and Shared Dependencies</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>You are responsible for considering the effect of deletion on other users who rely on your Game Systems or Campaigns. Deleting a Game System makes dependent campaigns private and restricts access and participation based on system availability. Permanently purging a system removes system definitions and dependent character options and statistics, even where the affected characters belong to another account. The independently owned campaign and character records are intended to remain.</p>
+                    <p>Deleting a campaign preserves associated content for restoration; permanent purge removes its sections and membership links while preserving independently owned characters and the associated Game System. Purged records cannot be restored through the Workbench. Maintain independent backups of important content. See the About page for details of the record lifecycle.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="terms-of-use-section-3">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </span>
+                    <h2 id="terms-of-use-section-3" class="h4 mb-1">Acceptable Use</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Do not upload unlawful or infringing material, sexually exploitative content, threats, targeted harassment, hateful abuse, deceptive material, malicious code, or spam. Do not use public or private records to distribute prohibited content, evade restrictions, or abuse reporting features.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="terms-of-use-section-4">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-flag"></i>
+                    </span>
+                    <h2 id="terms-of-use-section-4" class="h4 mb-1">Reporting and Moderation</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Registered users may report accessible content. Administrators may also initiate investigations of public or private records. A report is an allegation, not a finding of a violation. Administrators may inspect public and private records without a prior report, review cases, flag content to restrict ordinary access, and clear flags. Clearing one case does not remove a flag upheld by another case. Administrators may restrict accounts to Game Master or Player privileges, restore privileges, or suspend and reactivate ordinary accounts when appropriate. A restriction may downgrade the selected role; restoring privileges does not automatically promote the user.</p>
+                    <p>Administrative moderation does not transfer record ownership or grant ordinary permission to edit another user’s creative work. Owners may manage or purge their records subject to applicable permissions and data constraints; moderation history may remain.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="terms-of-use-section-5">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-tools"></i>
+                    </span>
+                    <h2 id="terms-of-use-section-5" class="h4 mb-1">Availability and Changes</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>The Workbench is a capstone application and may change as development continues. Availability, accuracy, and uninterrupted operation are not guaranteed. Keep independent copies of important creative work. These terms may be revised as functionality and operational practices change.</p>
+                </div>
+            </section>
+
+            <nav class="rpgm-foundation-links text-center pt-3" aria-label="Foundation pages">
+                <a class="mx-2" th:href="@{/about}">About</a>
+                <a class="mx-2" th:href="@{/privacy-policy}">Privacy Policy</a>
+            </nav>
         </div>
     </section>
-    
 </body>
 </html>

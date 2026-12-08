@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -28,10 +29,13 @@ import com.danlouis.ttrpgmanager.entity.OptionValue;
 import com.danlouis.ttrpgmanager.entity.StatDefinition;
 import com.danlouis.ttrpgmanager.entity.SystemTerm;
 import com.danlouis.ttrpgmanager.form.GameSystemForm;
+import com.danlouis.ttrpgmanager.search.SearchCategory;
+import com.danlouis.ttrpgmanager.search.SearchQueryParser.SearchSyntaxException;
 import com.danlouis.ttrpgmanager.service.GameSystemService;
 import com.danlouis.ttrpgmanager.service.ImageService;
 import com.danlouis.ttrpgmanager.service.OptionGroupService;
 import com.danlouis.ttrpgmanager.service.OptionValueService;
+import com.danlouis.ttrpgmanager.service.SearchService;
 import com.danlouis.ttrpgmanager.service.StatDefinitionService;
 import com.danlouis.ttrpgmanager.service.SystemTermService;
 
@@ -56,6 +60,8 @@ public class GameSystemController {
     private static final String UNAVAILABLE_REDIRECT = "redirect:/systems?status=unavailable";
     private static final String UNAUTHORIZED_REDIRECT = "redirect:/systems?status=unauthorized";
 
+    private final SearchService searchService;
+
     private final GameSystemService gameSystemService;
     private final SystemTermService systemTermService;
     private final StatDefinitionService statDefinitionService;
@@ -74,11 +80,13 @@ public class GameSystemController {
      * @param statDefinitionService service used to manage stat definitions
      * @param imageService service used to manage images
      *
+     * @param searchService service used to search and filter gallery records
      */
     public GameSystemController(GameSystemService gameSystemService, SystemTermService systemTermService,
                                 OptionGroupService optionGroupService, OptionValueService optionValueService,
                                 StatDefinitionService statDefinitionService,
-                                ImageService imageService) {
+                                ImageService imageService, SearchService searchService) {
+        this.searchService = searchService;
 
         this.gameSystemService = gameSystemService;
         this.systemTermService = systemTermService;
@@ -95,15 +103,39 @@ public class GameSystemController {
      *
      * @param status optional page-status value
      * @param model model used to supply game systems and feedback
+     * @param keyword optional search expression
+     * @param searchDescriptions whether descriptive text is searched
+     * @param sort requested gallery sort order
+     * @param filters submitted field-specific filters
      * @return the Game Systems index template
      */
     @GetMapping
     public String showGameSystems(
             @RequestParam(required = false) String status,
-            Model model) {
+            Model model,
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(defaultValue = "true") boolean searchDescriptions,
+            @RequestParam(defaultValue = "") String sort,
+            @RequestParam Map<String, String> filters) {
 
         List<GameSystem> gameSystems =
                 gameSystemService.getPublicGameSystems();
+
+        model.addAttribute("searchFilterOptions", searchService.getFilterOptions(gameSystems));
+
+        try {
+            gameSystems = searchService.filterGallery(gameSystems, SearchCategory.GAME_SYSTEM, keyword,
+                    searchDescriptions, sort, null, filters, record -> "/systems/" + record.getGameSystemId(),
+                    record -> Objects.requireNonNull(record).getName(),
+                    record -> Objects.requireNonNull(record).getCreatedAt());
+        } catch (SearchSyntaxException exception) {
+            model.addAttribute("searchError", exception.getMessage());
+            gameSystems = List.of();
+        }
+        model.addAttribute("searchFilters", filters);
+        model.addAttribute("moduleKeyword", keyword);
+        model.addAttribute("moduleDescriptions", searchDescriptions);
+        model.addAttribute("moduleSort", sort);
 
         Map<Long, Image> gameSystemImages =
                 new HashMap<>();
@@ -179,10 +211,10 @@ public class GameSystemController {
             }
 
             // Suppress all editing and cloning controls during review.
-            boolean canManageProfile = isOwner && !trashReview;
+            boolean canManageProfile = isOwner && !trashReview && authentication != null && authentication.getAuthorities().stream().anyMatch(a -> java.util.List.of("ROLE_GAME_DESIGNER", "ROLE_ADMINISTRATOR").contains(a.getAuthority()));
             boolean canCloneProfile = canClone && !trashReview;
 
-            if (!gameSystem.isPublic() && !isOwner) {
+            if ((!gameSystem.isPublic() || gameSystem.isFlagged()) && !isOwner) {
                 return UNAVAILABLE_REDIRECT;
             }
 
@@ -359,6 +391,7 @@ public class GameSystemController {
      *
      * @param model model used to supply the form object
      * @return the Game System form template
+     * @param request current HTTP request
      */
     @GetMapping("/create")
     public String showCreateForm(HttpServletRequest request, Model model) {
@@ -413,6 +446,7 @@ public class GameSystemController {
                     gameSystemForm.getRulesetEdition(),
                     gameSystemForm.getDescription(),
                     gameSystemForm.getSystemOverview(),
+                    gameSystemForm.getIsActive(),
                     gameSystemForm.getIsPublic(),
                     gameSystemForm.getCloneable());
 
@@ -476,6 +510,10 @@ public class GameSystemController {
                 return UNAUTHORIZED_REDIRECT;
             }
 
+            if (gameSystem.isDeleted()) {
+                return "redirect:/systems";
+            }
+
             GameSystemForm gameSystemForm = new GameSystemForm();
 
             gameSystemForm.setName(gameSystem.getName());
@@ -489,6 +527,8 @@ public class GameSystemController {
             gameSystemForm.setDescription(gameSystem.getDescription());
 
             gameSystemForm.setSystemOverview(gameSystem.getSystemOverview());
+
+            gameSystemForm.setIsActive(gameSystem.isActive());
 
             gameSystemForm.setIsPublic(gameSystem.isPublic());
 
@@ -564,6 +604,7 @@ public class GameSystemController {
                     gameSystemForm.getRulesetEdition(),
                     gameSystemForm.getDescription(),
                     gameSystemForm.getSystemOverview(),
+                    gameSystemForm.getIsActive(),
                     gameSystemForm.getIsPublic(),
                     gameSystemForm.getCloneable()
                 );

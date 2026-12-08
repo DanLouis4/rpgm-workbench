@@ -1,0 +1,122 @@
+<!-- ========================================================= -->
+<!-- Campaign Membership Selection Dialog -->
+<!-- ========================================================= -->
+
+<th:block xmlns:th="http://www.thymeleaf.org"
+          th:fragment="dialog(key, title, subtitle, records, context, fixedId, source)">
+    <div class="modal fade rpgm-request-modal"
+         th:id="${key}"
+         tabindex="-1"
+         aria-hidden="true"
+         th:attr="aria-labelledby=|${key}-title|">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <!-- Dialog heading -->
+                <div class="modal-header">
+                    <div>
+                        <h2 class="modal-title fs-5"
+                            th:id="|${key}-title|"
+                            th:text="${title}">
+                        </h2>
+                        <div class="rpgm-request-subtitle" th:text="${subtitle}">
+                        </div>
+                    </div>
+                    <button class="btn-close btn-close-white"
+                            type="button"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+                </div>
+
+                <!-- Eligible records -->
+                <div class="modal-body">
+                    <div th:if="${#lists.isEmpty(records)}" class="rpgm-request-empty">
+                        <i class="bi bi-inbox">
+                        </i>
+                        <p>
+                            No eligible records. Check Game System compatibility, existing memberships, pending requests and visibility.
+                        </p>
+                    </div>
+                    <article th:each="record : ${records}"
+                             class="rpgm-member-card rpgm-wide-card rpgm-request-card"
+                             th:with="isCharacter=${context != 'character'}, artwork=${isCharacter ? @imageService.getImageForCharacter(record.characterId).orElse(null) : @imageService.getImageForCampaign(record.campaignId).orElse(null)}, own=${record.owner != null and record.owner.username == #authentication.name}">
+                        <div class="rpgm-member-portrait">
+                            <i class="bi"
+                               th:classappend="${isCharacter ? 'bi-person-fill' : 'bi-image'}">
+                            </i>
+                            <img th:if="${artwork != null or (isCharacter and record.imageUrl != null and !#strings.isEmpty(record.imageUrl))}"
+                                 th:src="${artwork != null ? #strings.replace(artwork.imageUrl, '/upload/', '/upload/c_crop,g_custom/c_limit,w_800/') : record.imageUrl}"
+                                 alt=""
+                                 loading="lazy">
+                        </div>
+                        <div class="rpgm-wide-main">
+                            <div class="rpgm-wide-content">
+                                <div class="rpgm-wide-copy">
+                                    <h3 class="rpgm-wide-title"
+                                        th:text="${isCharacter ? record.characterName : record.name}">
+                                    </h3>
+                                    <small th:text="|By: ${record.owner != null ? record.owner.username : 'Unknown'}|">
+                                    </small>
+                                    <hr class="rpgm-identity-divider">
+                                    <div th:if="${isCharacter}"
+                                         th:text="${#strings.replace(record.characterType.name(), '_', ' ')}">
+                                    </div>
+                                    <div th:text="${record.gameSystem != null ? record.gameSystem.name : 'No Game System'}">
+                                    </div>
+                                    <p th:unless="${isCharacter}"
+                                       class="rpgm-wide-description"
+                                       th:text="${record.description}">
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Record actions -->
+                            <footer class="rpgm-wide-footer">
+                                <a th:if="${isCharacter}"
+                                   class="rpgm-wide-action rpgm-control-view"
+                                   th:href="@{/characters/{id}(id=${record.characterId})}">
+                                    <i class="bi bi-eye">
+                                    </i>
+                                    View
+                                </a>
+                                <a th:unless="${isCharacter}"
+                                   class="rpgm-wide-action rpgm-control-view"
+                                   th:href="@{/campaigns/{id}(id=${record.campaignId})}">
+                                    <i class="bi bi-eye">
+                                    </i>
+                                    View
+                                </a>
+                                <form method="post" th:action="@{/memberships/request}">
+                                    <input type="hidden"
+                                           name="characterId"
+                                           th:value="${isCharacter ? record.characterId : fixedId}">
+                                    <input type="hidden"
+                                           name="campaignId"
+                                           th:value="${isCharacter ? fixedId : record.campaignId}">
+                                    <input type="hidden"
+                                           name="source"
+                                           th:value="${source}">
+                                    <button class="rpgm-wide-action rpgm-control-configure"
+                                            type="submit">
+                                        <i class="bi bi-send">
+                                        </i>
+                                        <span th:text="${context == 'invite' ? (own ? 'Add' : 'Invite') : 'Join / Apply'}">
+                                        </span>
+                                    </button>
+                                </form>
+                            </footer>
+                        </div>
+                    </article>
+                </div>
+                <div class="modal-footer">
+                    <button type="button"
+                            class="rpgm-wide-action rpgm-control-close"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>

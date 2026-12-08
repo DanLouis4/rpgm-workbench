@@ -14,7 +14,6 @@
     </title>
 
     <!-- Game System Module Styles -->
-
     <th:block layout:fragment="styles">
 
         <link rel="stylesheet"
@@ -31,7 +30,6 @@
       class="rpgm-system-config-page flex-grow-1">
 
     <div class="container py-4 rpgm-system-config">
-
 
         <!-- ===================================================== -->
         <!-- Page Heading                                          -->
@@ -69,7 +67,6 @@
 
         </div>
 
-
         <!-- ===================================================== -->
         <!-- Context                                               -->
         <!-- ===================================================== -->
@@ -90,9 +87,7 @@
                 Plural Name
             </strong>
 
-
             <!-- Child Group Relationship -->
-
             <th:block th:if="${parentOptionGroup != null}">
 
                 <i class="bi bi-chevron-right"></i>
@@ -106,7 +101,6 @@
             </th:block>
 
         </div>
-
 
         <!-- ===================================================== -->
         <!-- Page Feedback                                         -->
@@ -138,7 +132,6 @@
 
         <div class="row g-4">
 
-
             <!-- ================================================= -->
             <!-- Existing Option Values                            -->
             <!-- ================================================= -->
@@ -154,9 +147,7 @@
 
                     <div class="card-body">
 
-
                         <!-- Empty State -->
-
                         <div class="text-center py-4"
                              th:if="${#lists.isEmpty(optionValues)}">
 
@@ -177,11 +168,8 @@
 
                         </div>
 
-
                         <!-- Existing Values -->
-
                         <div th:unless="${#lists.isEmpty(optionValues)}">
-
 
                             <!-- ================================================= -->
                             <!-- Root Option Group Values                          -->
@@ -195,9 +183,7 @@
                                                 ? ' opacity-50'
                                                 : ''">
 
-
                                     <!-- Value Summary -->
-
                                     <summary class="rpgm-config-option-summary">
 
                                         <div class="d-flex align-items-center gap-2">
@@ -220,9 +206,7 @@
 
                                     </summary>
 
-
                                     <!-- Value Content -->
-
                                     <div class="rpgm-config-option-body">
 
                                         <p class="mb-2 rpgm-preserve-text"
@@ -243,14 +227,10 @@
 
                                         </p>
 
-
                                         <!-- Actions -->
-
                                         <div class="d-flex gap-2 flex-wrap">
 
-
                                             <!-- Edit -->
-
                                             <a class="btn btn-sm btn-outline-success text-nowrap"
                                             th:href="@{/systems/{gameSystemId}/terms/{systemTermId}/groups/{optionGroupId}/values/{optionValueId}/edit(
                                                     gameSystemId=${gameSystem.gameSystemId},
@@ -265,9 +245,7 @@
 
                                             </a>
 
-
                                             <!-- Retire -->
-
                                             <form method="post"
                                                 th:if="${value.active}"
                                                 th:action="@{/systems/{gameSystemId}/terms/{systemTermId}/groups/{optionGroupId}/values/{optionValueId}/retire(
@@ -291,9 +269,7 @@
 
                                             </form>
 
-
                                             <!-- Restore -->
-
                                             <form method="post"
                                                 th:if="${!value.active}"
                                                 th:action="@{/systems/{gameSystemId}/terms/{systemTermId}/groups/{optionGroupId}/values/{optionValueId}/restore(
@@ -324,10 +300,12 @@
 
                             </th:block>
 
-
                             <!-- ================================================= -->
+
                             <!-- Child Option Group Values                         -->
+
                             <!-- Grouped by Parent Option Value                    -->
+
                             <!-- ================================================= -->
 
                             <th:block th:if="${parentOptionGroup != null}">
@@ -336,7 +314,6 @@
                                         th:with="childValues=${optionValuesByParentValue.get(
                                                 parentValue.optionValueId
                                         )}">
-
 
                                     <!-- ================================================= -->
                                     <!-- Parent Option Value Container                     -->
@@ -349,9 +326,7 @@
                                                     ? ' opacity-50'
                                                     : ''">
 
-
                                         <!-- Parent Value Summary -->
-
                                         <summary class="rpgm-config-parent-value-summary">
 
                                             <div class="d-flex align-items-center gap-2">
@@ -365,9 +340,7 @@
                                                     Elf
                                                 </h3>
 
-
                                                 <!-- Child Value Count -->
-
                                                 <span class="rpgm-option-value-count"
                                                     th:text="${#lists.size(childValues) == 1
                                                             ? '1 Value'
@@ -376,9 +349,7 @@
                                                     3 Values
                                                 </span>
 
-
                                                 <!-- Parent Retired Indicator -->
-
                                                 <span class="badge text-bg-secondary"
                                                     th:if="${!parentValue.active}">
                                                     Parent Retired
@@ -387,7 +358,6 @@
                                             </div>
 
                                         </summary>
-
 
                                         <!-- ================================================= -->
                                         <!-- Values Belonging to Parent                        -->
@@ -417,9 +387,7 @@
                                                             ? ' opacity-50'
                                                             : ''">
 
-
                                                 <!-- Child Value Summary -->
-
                                                 <summary class="rpgm-config-option-summary">
 
                                                     <div class="d-flex align-items-center gap-2">
@@ -442,9 +410,7 @@
 
                                                 </summary>
 
-
                                                 <!-- Child Value Content -->
-
                                                 <div class="rpgm-config-option-body">
 
                                                     <p class="mb-2 rpgm-preserve-text"
@@ -467,14 +433,10 @@
 
                                                     </p>
 
-
                                                     <!-- Actions -->
-
                                                     <div class="d-flex gap-2 flex-wrap">
 
-
                                                         <!-- Edit -->
-
                                                         <a class="btn btn-sm btn-outline-success text-nowrap"
                                                         th:href="@{/systems/{gameSystemId}/terms/{systemTermId}/groups/{optionGroupId}/values/{optionValueId}/edit(
                                                                 gameSystemId=${gameSystem.gameSystemId},
@@ -489,9 +451,7 @@
 
                                                         </a>
 
-
                                                         <!-- Retire -->
-
                                                         <form method="post"
                                                             th:if="${value.active}"
                                                             th:action="@{/systems/{gameSystemId}/terms/{systemTermId}/groups/{optionGroupId}/values/{optionValueId}/retire(
@@ -515,9 +475,7 @@
 
                                                         </form>
 
-
                                                         <!-- Restore -->
-
                                                         <form method="post"
                                                             th:if="${!value.active}"
                                                             th:action="@{/systems/{gameSystemId}/terms/{systemTermId}/groups/{optionGroupId}/values/{optionValueId}/restore(
@@ -562,7 +520,6 @@
 
             </div>
 
-
             <!-- ================================================= -->
             <!-- Add / Edit Option Value                           -->
             <!-- ================================================= -->
@@ -603,9 +560,7 @@
                             <input type="hidden" name="returnUrl"
                                    th:value="${returnUrl}">
 
-
                             <!-- Global Errors -->
-
                             <div class="alert alert-danger"
                                  th:if="${#fields.hasGlobalErrors()}">
 
@@ -616,9 +571,7 @@
 
                             </div>
 
-
                             <!-- Value Name -->
-
                             <div class="mb-3">
 
                                 <label for="valueName" class="form-label">
@@ -647,9 +600,7 @@
 
                             </div>
 
-
                             <!-- Belongs To -->
-
                             <div class="mb-3"
                                  th:if="${parentOptionGroup != null and !organizationalParentGroup}">
 
@@ -688,9 +639,7 @@
 
                             </div>
 
-
                             <!-- Root Group Explanation -->
-
                             <div class="mb-3"
                                  th:if="${parentOptionGroup == null or organizationalParentGroup}">
 
@@ -709,9 +658,7 @@
 
                             </div>
 
-
                             <!-- Description -->
-
                             <div class="mb-3">
 
                                 <label for="description" class="form-label">
@@ -724,9 +671,7 @@
 
                             </div>
 
-
                             <!-- Display Order -->
-
                             <div class="mb-4">
 
                                 <label for="displayOrder" class="form-label">
@@ -746,9 +691,7 @@
 
                             </div>
 
-
                             <!-- Actions -->
-
                             <div class="d-flex gap-2">
 
                                 <button type="submit" class="btn btn-primary">

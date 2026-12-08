@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
+
 <!-- Recursive fragment: every configured Stat appears once, including deeper hierarchies. -->
 <th:block th:fragment="statNode(node)">
     <section class="rpgm-character-stat-node" th:classappend="${#lists.isEmpty(node.children)} ? ' rpgm-character-stat-leaf' : ' rpgm-character-stat-parent-node'">
@@ -21,6 +22,7 @@
            class="rpgm-character-stat-description" th:text="${node.definition.description}"></p>
         <details th:if="${!#lists.isEmpty(node.children)}" class="rpgm-character-stat-children" open>
             <summary>Related statistics <span th:text="'(' + ${#lists.size(node.children)} + ')'">(3)</span></summary>
+
             <!-- Choose a compact column count from this parent's direct child count.
                  This is presentation only; selection, IDs and persistence are unchanged. -->
             <div class="rpgm-character-stat-child-grid"

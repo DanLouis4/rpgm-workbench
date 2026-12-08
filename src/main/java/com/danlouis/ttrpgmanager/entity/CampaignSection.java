@@ -99,6 +99,11 @@ public class CampaignSection {
         return campaignSectionId;
     }
 
+    /**
+     * Sets the campaign section id.
+     *
+     * @param campaignSectionId identifier of the campaign section
+     */
     public void setCampaignSectionId(Long campaignSectionId) {
         this.campaignSectionId = campaignSectionId;
     }
@@ -112,6 +117,11 @@ public class CampaignSection {
         return campaign;
     }
 
+    /**
+     * Sets the campaign.
+     *
+     * @param campaign the campaign
+     */
     public void setCampaign(Campaign campaign) {
         this.campaign = campaign;
     }
@@ -125,6 +135,11 @@ public class CampaignSection {
         return sectionTitle;
     }
 
+    /**
+     * Sets the section title.
+     *
+     * @param sectionTitle the section title
+     */
     public void setSectionTitle(String sectionTitle) {
         this.sectionTitle = sectionTitle;
     }
@@ -138,6 +153,11 @@ public class CampaignSection {
         return content;
     }
 
+    /**
+     * Sets the content.
+     *
+     * @param content the content
+     */
     public void setContent(String content) {
         this.content = content;
     }
@@ -151,6 +171,11 @@ public class CampaignSection {
         return isPrivate;
     }
 
+    /**
+     * Sets the private.
+     *
+     * @param isPrivate the is private
+     */
     public void setPrivate(boolean isPrivate) {
         this.isPrivate = isPrivate;
     }
@@ -164,6 +189,11 @@ public class CampaignSection {
         return displayOrder;
     }
 
+    /**
+     * Sets the display order.
+     *
+     * @param displayOrder the display order
+     */
     public void setDisplayOrder(int displayOrder) {
         this.displayOrder = displayOrder;
     }

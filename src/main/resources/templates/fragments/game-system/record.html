@@ -16,7 +16,6 @@
             ID
         </td>
 
-
         <!-- Name -->
         <td>
 
@@ -27,14 +26,12 @@
 
         </td>
 
-
         <!-- Owner -->
         <td th:text="${system.owner != null
                         ? system.owner.username
                         : 'Unknown'}">
             Added By
         </td>
-
 
         <!-- Visibility -->
         <td>
@@ -51,7 +48,6 @@
 
         </td>
 
-
         <!-- Flag Status -->
         <td>
 
@@ -67,7 +63,6 @@
 
         </td>
 
-
         <!-- Last Updated -->
         <td th:text="${system.updatedAt != null
                         ? #temporals.format(
@@ -76,7 +71,6 @@
                         : '-'}">
             Jan 01, 2026
         </td>
-
 
         <!-- ========================================================= -->
         <!-- Actions                                                    -->
@@ -96,7 +90,6 @@
 
             </a>
 
-
             <!-- ----------------------------------------------------- -->
             <!-- Game Designer Ownership Actions                       -->
             <!-- ----------------------------------------------------- -->
@@ -106,7 +99,6 @@
                 <!-- Only the owning Game Designer receives edit/delete
                      controls. These checks are only UI restrictions;
                      backend authorization must independently enforce them. -->
-
                 <th:block th:if="${system.owner != null
                                   and system.owner.username
                                       == #authentication.name}">
@@ -148,7 +140,6 @@
                 </th:block>
 
             </th:block>
-
 
             <!-- ----------------------------------------------------- -->
             <!-- Administrator Moderation                              -->

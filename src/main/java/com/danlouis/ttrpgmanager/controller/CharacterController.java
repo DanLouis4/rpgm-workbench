@@ -1,5 +1,9 @@
 package com.danlouis.ttrpgmanager.controller;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,12 +17,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.danlouis.ttrpgmanager.entity.Character;
-import com.danlouis.ttrpgmanager.form.CharacterForm;
-import com.danlouis.ttrpgmanager.service.CharacterService;
-import com.danlouis.ttrpgmanager.service.CharacterDetailsService;
-import com.danlouis.ttrpgmanager.service.ImageService;
 import com.danlouis.ttrpgmanager.entity.CharacterProfile;
 import com.danlouis.ttrpgmanager.entity.Image;
+import com.danlouis.ttrpgmanager.form.CharacterForm;
+import com.danlouis.ttrpgmanager.search.SearchCategory;
+import com.danlouis.ttrpgmanager.search.SearchQueryParser.SearchSyntaxException;
+import com.danlouis.ttrpgmanager.service.CharacterDetailsService;
+import com.danlouis.ttrpgmanager.service.CharacterService;
+import com.danlouis.ttrpgmanager.service.ImageService;
+import com.danlouis.ttrpgmanager.service.SearchService;
 
 import jakarta.validation.Valid;
 
@@ -35,6 +42,10 @@ import jakarta.validation.Valid;
 @RequestMapping("/characters")
 public class CharacterController {
 
+    private final SearchService searchService;
+
+    private final com.danlouis.ttrpgmanager.service.CharacterCampaignService membershipService;
+
     private final CharacterService characterService;
     private final CharacterDetailsService characterDetailsService;
     private final ImageService imageService;
@@ -43,9 +54,15 @@ public class CharacterController {
      * Creates a controller with its Character business service.
      *
      * @param characterService business service for Characters
+     * @param searchService service used to search and filter gallery records
+     * @param characterDetailsService service used for character details operations
+     * @param imageService service used for image operations
+     * @param membershipService service used for com.danlouis.ttrpgmanager.service.character campaign operations
      */
     public CharacterController(CharacterService characterService,
-            CharacterDetailsService characterDetailsService, ImageService imageService) {
+            CharacterDetailsService characterDetailsService, ImageService imageService, com.danlouis.ttrpgmanager.service.CharacterCampaignService membershipService, SearchService searchService) {
+        this.searchService = searchService;
+        this.membershipService = membershipService;
         this.characterService = characterService;
         this.characterDetailsService = characterDetailsService;
         this.imageService = imageService;
@@ -56,12 +73,37 @@ public class CharacterController {
      *
      * @param authentication current user, or null for guests
      * @param model page attributes for rendering accessible characters
+     * @param keyword optional search expression
+     * @param searchDescriptions whether descriptive text is searched
+     * @param sort requested gallery sort order
+     * @param filters submitted field-specific filters
      * @return the Character index view
      */
     @GetMapping
-    public String charactersHome(Authentication authentication, Model model) {
+    public String charactersHome(Authentication authentication, Model model,
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(defaultValue = "true") boolean searchDescriptions,
+            @RequestParam(defaultValue = "") String sort,
+            @RequestParam Map<String, String> filters) {
         String username = authentication == null ? null : authentication.getName();
-        model.addAttribute("characters", characterService.getBrowsableCharacters(username));
+        List<Character> characters = characterService.getBrowsableCharacters(username);
+        model.addAttribute("searchFilterOptions", searchService.getFilterOptions(characters));
+
+        try {
+            characters = searchService.filterGallery(characters, SearchCategory.CHARACTER, keyword,
+                    searchDescriptions, sort, username, filters, record -> "/characters/" + record.getCharacterId(),
+                    record -> Objects.requireNonNull(record).getCharacterName(),
+                    record -> Objects.requireNonNull(record).getCreatedAt());
+        } catch (SearchSyntaxException exception) {
+            model.addAttribute("searchError", exception.getMessage());
+            characters = List.of();
+        }
+        model.addAttribute("searchFilters", filters);
+        model.addAttribute("moduleKeyword", keyword);
+        model.addAttribute("moduleDescriptions", searchDescriptions);
+        model.addAttribute("moduleSort", sort);
+        model.addAttribute("characters", characters);
+
         return "characters/index";
     }
 
@@ -81,6 +123,8 @@ public class CharacterController {
             Character character = characterService.getViewableCharacterById(characterId, username);
             model.addAttribute("character", character);
             model.addAttribute("canManageCharacter", characterService.isOwner(character, username));
+            model.addAttribute("membershipHistory", membershipService.history(character, username));
+            model.addAttribute("applicationCandidates", membershipService.applicationCandidates(character, username));
             model.addAttribute("characterProfile", characterDetailsService.getProfile(characterId, username));
             model.addAttribute("characterOptions", characterDetailsService.getOptions(characterId, username));
             model.addAttribute("characterStats", characterDetailsService.getStats(characterId, username));
@@ -97,15 +141,31 @@ public class CharacterController {
      * @param authentication authenticated user's identity
      * @param model values used by the Thymeleaf form
      * @return Character creation view
+     * @param campaignId identifier of the Campaign
      */
     @GetMapping("/create")
     public String showCreateForm(@RequestParam(required = false) Long gameSystemId,
+            @RequestParam(required = false) Long campaignId,
             Authentication authentication, Model model) {
         String username = authentication.getName();
         CharacterForm form = new CharacterForm();
         var systems = characterService.getGameSystemsForCreation(username);
+        if (campaignId != null) {
+            try {
+                var campaign = membershipService.creationCampaign(campaignId, username);
+                gameSystemId = campaign.getGameSystem().getGameSystemId();
+                final Long requiredSystemId = gameSystemId;
+                if (systems.stream().noneMatch(system -> requiredSystemId.equals(system.getGameSystemId())))
+                    return "redirect:/campaigns/" + campaignId + "?status=unavailable";
+                model.addAttribute("creationCampaign", campaign);
+                model.addAttribute("creationCampaignOwned", campaign.getOwner().getUsername().equals(username));
+            } catch (IllegalArgumentException | SecurityException exception) {
+                return "redirect:/campaigns?status=unavailable";
+            }
+        }
+        final Long selectedId = gameSystemId;
         if (gameSystemId != null && systems.stream()
-                .anyMatch(system -> gameSystemId.equals(system.getGameSystemId()))) {
+                .anyMatch(system -> selectedId.equals(system.getGameSystemId()))) {
             form.setGameSystemId(gameSystemId);
         }
         model.addAttribute("characterForm", form);
@@ -123,21 +183,38 @@ public class CharacterController {
      * @param model values for redisplaying the creation form
      * @param redirectAttributes success notification for the next request
      * @return index redirect on success; form view on validation error
+     * @param campaignId identifier of the Campaign
      */
     @PostMapping("/create")
     public String createCharacter(
             @Valid @ModelAttribute("characterForm") CharacterForm characterForm,
-            BindingResult bindingResult, Authentication authentication,
+            BindingResult bindingResult, @RequestParam(required = false) Long campaignId, Authentication authentication,
             Model model, RedirectAttributes redirectAttributes) {
         String username = authentication.getName();
+        if (campaignId != null) {
+            try {
+                var campaign = membershipService.creationCampaign(campaignId, username);
+                model.addAttribute("creationCampaign", campaign);
+                model.addAttribute("creationCampaignOwned", campaign.getOwner().getUsername().equals(username));
+                if (!campaign.getGameSystem().getGameSystemId().equals(characterForm.getGameSystemId())) {
+                    bindingResult.reject("character.system", "Character must use the Campaign Game System.");
+                }
+            } catch (IllegalArgumentException | SecurityException exception) {
+                redirectAttributes.addFlashAttribute("error", exception.getMessage());
+                return "redirect:/campaigns";
+            }
+        }
         if (!bindingResult.hasErrors()) {
             try {
-                Character saved = characterService.createCharacter(username, characterForm);
+                Character saved = campaignId == null ? characterService.createCharacter(username, characterForm)
+                        : characterService.createCharacterForCampaign(username, characterForm, campaignId);
                 saveCharacterImage(saved.getCharacterId(), username, characterForm);
                 redirectAttributes.addFlashAttribute("message",
-                        "Character \"" + saved.getCharacterName() + "\" created successfully.");
+                        "Character \"" + saved.getCharacterName() + "\" created successfully."
+                        + (campaignId == null ? "" : Boolean.TRUE.equals(model.getAttribute("creationCampaignOwned"))
+                                ? " Added to Campaign." : " Membership request sent."));
                 return "redirect:/characters/" + saved.getCharacterId();
-            } catch (IllegalArgumentException exception) {
+            } catch (IllegalArgumentException | SecurityException exception) {
                 bindingResult.reject("character.create", exception.getMessage());
             }
         }
@@ -263,7 +340,12 @@ public class CharacterController {
 
     // -------------------- Profile and Portrait Helpers -------------------- //
 
-    /** Maps stored optional profile values into the shared Create/Edit form. */
+    /**
+     * Maps stored optional profile values into the shared Create/Edit form.
+     *
+     * @param form submitted form data
+     * @param profile the profile
+     */
     private void populateProfileForm(CharacterForm form, CharacterProfile profile) {
         form.setDescription(profile.getDescription());
         form.setAge(profile.getAge());
@@ -273,7 +355,13 @@ public class CharacterController {
         form.setSpecialCharacteristics(profile.getSpecialCharacteristics());
     }
 
-    /** Applies a newly uploaded portrait or explicit removal after record creation. */
+    /**
+     * Applies a newly uploaded portrait or explicit removal after record creation.
+     *
+     * @param characterId identifier of the Character
+     * @param username username of the requesting user
+     * @param form submitted form data
+     */
     private void saveCharacterImage(Long characterId, String username, CharacterForm form) {
         if (form.isImageRemoved()) {
             imageService.deleteCharacterImage(characterId, username);

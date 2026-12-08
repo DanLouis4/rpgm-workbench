@@ -36,6 +36,13 @@ public class CharacterOptionConfigurationController {
     private final CharacterDetailsService detailsService;
     private final CharacterOptionConfigurationService configurationService;
 
+    /**
+     * Constructs a CharacterOptionConfigurationController instance with the supplied dependencies.
+     *
+     * @param characterService service used for character operations
+     * @param detailsService service used for character details operations
+     * @param configurationService service used for character option configuration operations
+     */
     public CharacterOptionConfigurationController(CharacterService characterService,
             CharacterDetailsService detailsService,
             CharacterOptionConfigurationService configurationService) {
@@ -44,6 +51,14 @@ public class CharacterOptionConfigurationController {
         this.configurationService = configurationService;
     }
 
+    /**
+     * Displays the configurable options for a Character the user may manage.
+     *
+     * @param characterId identifier of the Character
+     * @param authentication current Spring Security authentication
+     * @param model model used to supply view attributes
+     * @return Character option configuration view
+     */
     @GetMapping
     public String showOptions(@PathVariable Long characterId,
             Authentication authentication, Model model) {
@@ -64,6 +79,16 @@ public class CharacterOptionConfigurationController {
         }
     }
 
+    /**
+     * Processes submitted Character option selections through the configuration services.
+     *
+     * @param characterId identifier of the Character
+     * @param submittedIds submitted option value identifiers
+     * @param singleSelections submitted single-choice selections by group
+     * @param authentication current Spring Security authentication
+     * @param redirectAttributes redirect attributes used to carry feedback
+     * @return redirect for the Character option workflow
+     */
     @PostMapping
     public String saveOptions(@PathVariable Long characterId,
             @RequestParam(value = "optionValueIds", required = false) List<String> submittedIds,

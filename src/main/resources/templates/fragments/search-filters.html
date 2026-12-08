@@ -1,0 +1,43 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="fields(category)">
+
+    <!-- ========================================================= -->
+    <!-- Dynamic Filter Builder                                    -->
+    <!-- ========================================================= -->
+
+    <div class="col-12 rpgm-filter-builder" th:attr="data-category=${category}">
+
+        <!-- Dynamic Filter Rows -->
+        <div class="rpgm-filter-rows d-grid gap-2"></div>
+
+        <!-- Add Filter Control -->
+        <button type="button" class="btn rpgm-btn-gold rpgm-add-filter mt-2">
+            <i class="bi bi-plus-circle" aria-hidden="true"></i> Add Filter
+        </button>
+
+        <!-- ========================================================= -->
+        <!-- Filter Data for JavaScript                                -->
+        <!-- ========================================================= -->
+
+        <div hidden class="rpgm-filter-data">
+
+            <!-- Database-provided autocomplete values -->
+            <th:block th:if="${searchFilterOptions != null}">
+                <th:block th:each="field : ${searchFilterOptions}">
+                    <span th:each="value : ${field.value}" th:attr="data-field=${field.key},data-value=${value}"></span>
+                </th:block>
+            </th:block>
+
+            <!-- Restore submitted filter rows -->
+            <th:block th:if="${searchFilters != null}">
+                <span th:each="entry : ${searchFilters}" th:if="${#strings.startsWith(entry.key, 'row_')}"
+                      th:attr="data-parameter=${entry.key},data-value=${entry.value}"></span>
+            </th:block>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- Filter Builder Script                                     -->
+    <!-- ========================================================= -->
+
+    <script th:src="@{/js/custom-search.js}" defer></script>
+</th:block>

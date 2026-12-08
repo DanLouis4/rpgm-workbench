@@ -12,7 +12,6 @@
     </title>
 
     <!-- Game System Module Styles -->
-
     <th:block layout:fragment="styles">
         <link rel="stylesheet"
               th:href="@{/css/custom-game-systems.css}">
@@ -26,7 +25,6 @@
 <main layout:fragment="content" class="rpgm-system-config-page flex-grow-1">
 
     <div class="container py-4 rpgm-system-config">
-
 
         <!-- ===================================================== -->
         <!-- Page Heading                                          -->
@@ -68,7 +66,6 @@
 
         </div>
 
-
         <!-- ===================================================== -->
         <!-- Page Feedback                                         -->
         <!-- ===================================================== -->
@@ -99,7 +96,6 @@
 
         <div class="row g-4">
 
-
             <!-- ================================================= -->
             <!-- Existing Option Groups                            -->
             <!-- ================================================= -->
@@ -115,9 +111,7 @@
 
                     <div class="card-body">
 
-
                         <!-- Empty State -->
-
                         <div class="text-center py-4"
                              th:if="${#lists.isEmpty(optionGroups)}">
 
@@ -137,11 +131,8 @@
 
                         </div>
 
-
                         <!-- Existing Groups -->
-
                         <div th:unless="${#lists.isEmpty(optionGroups)}">
-
 
                             <!-- ================================================= -->
                             <!-- Root Option Groups                                -->
@@ -155,9 +146,7 @@
                                                 ? ' opacity-50'
                                                 : ''">
 
-
                                     <!-- Root Group Summary -->
-
                                     <summary class="rpgm-config-parent-value-summary">
 
                                         <div class="d-flex align-items-center gap-2">
@@ -188,9 +177,7 @@
 
                                     </summary>
 
-
                                     <!-- Root Group Content -->
-
                                     <div class="rpgm-config-parent-value-body">
 
                                         <p class="mb-1">
@@ -224,9 +211,7 @@
 
                                         </p>
 
-
                                         <!-- Root Group Actions -->
-
                                         <div class="d-flex gap-2 flex-wrap mb-3">
 
                                             <a class="btn btn-sm btn-outline-primary text-nowrap"
@@ -303,7 +288,6 @@
 
                                         </div>
 
-
                                         <!-- ================================================= -->
                                         <!-- Child Option Groups                               -->
                                         <!-- ================================================= -->
@@ -318,9 +302,7 @@
                                                             ? ' opacity-50'
                                                             : ''">
 
-
                                                 <!-- Child Group Summary -->
-
                                                 <summary class="rpgm-config-option-summary">
 
                                                     <div class="d-flex align-items-center gap-2">
@@ -334,10 +316,8 @@
                                                             Subraces
                                                         </h4>
 
-
                                                         <!-- IMPORTANT:
                                                             Count the CHILD group, not parent group -->
-
                                                         <span class="rpgm-option-value-count"
                                                             th:text="${valueCountsByGroup.get(
                                                                     childGroup.optionGroupId
@@ -359,9 +339,7 @@
 
                                                 </summary>
 
-
                                                 <!-- Child Group Content -->
-
                                                 <div class="rpgm-config-option-body">
 
                                                     <p class="small text-muted mb-1">
@@ -408,9 +386,7 @@
 
                                                     </p>
 
-
                                                     <!-- Child Group Actions -->
-
                                                     <div class="d-flex gap-2 flex-wrap">
 
                                                         <a class="btn btn-sm btn-outline-primary text-nowrap"
@@ -507,7 +483,6 @@
 
             </div>
 
-
             <!-- ================================================= -->
             <!-- Add / Edit Option Group                           -->
             <!-- ================================================= -->
@@ -549,9 +524,7 @@
                             <input type="hidden"
                                    th:field="*{systemTermId}">
 
-
                             <!-- Global Errors -->
-
                             <div class="alert alert-danger"
                                  th:if="${#fields.hasGlobalErrors()}">
 
@@ -562,9 +535,7 @@
 
                             </div>
 
-
                             <!-- Group Name -->
-
                             <div class="mb-3">
 
                                 <label for="groupName" class="form-label">
@@ -587,9 +558,7 @@
 
                             </div>
 
-
                             <!-- Parent Group -->
-
                             <div class="mb-3">
 
                                 <div class="form-check form-switch">
@@ -620,9 +589,7 @@
 
                             </div>
 
-
                             <!-- Parent Group Selection -->
-
                             <div id="parentGroupContainer" class="mb-3"
                                  th:classappend="${optionGroupForm.parentOptionGroupId == null}
                                     ? ' d-none'
@@ -653,9 +620,7 @@
 
                             </div>
 
-
                             <!-- Description -->
-
                             <div class="mb-3">
 
                                 <label for="description" class="form-label">
@@ -668,9 +633,7 @@
 
                             </div>
 
-
                             <!-- Selection Behavior -->
-
                             <div class="mb-3">
 
                                 <div class="form-check form-switch">
@@ -692,9 +655,7 @@
 
                             </div>
 
-
                             <!-- Display Order -->
-
                             <div class="mb-4">
 
                                 <label for="displayOrder" class="form-label">
@@ -714,9 +675,7 @@
 
                             </div>
 
-
                             <!-- Actions -->
-
                             <div class="d-flex gap-2">
 
                                 <button type="submit" class="btn btn-primary">
@@ -788,7 +747,6 @@
         </div>
 
     </div>
-
 
     <!-- ========================================================= -->
     <!-- Parent Group Toggle                                       -->

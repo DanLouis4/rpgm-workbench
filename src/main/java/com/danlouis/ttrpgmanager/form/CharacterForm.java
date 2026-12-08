@@ -23,24 +23,34 @@ public class CharacterForm {
 
     // -------------------- Fields -------------------- //
 
-    /** Identifier of the Game System selected for this Character. */
+    /**
+     * Identifier of the Game System selected for this Character.
+     */
     @NotNull(message = "A Game System is required.")
     private Long gameSystemId;
 
-    /** Required display name, limited to the database column length. */
+    /**
+     * Required display name, limited to the database column length.
+     */
     @NotBlank(message = "Character name is required.")
     @Size(max = 150, message = "Character name cannot exceed 150 characters.")
     private String characterName;
 
-    /** Character category; defaults to player character. */
+    /**
+     * Character category; defaults to player character.
+     */
     @NotNull(message = "Character type is required.")
     private CharacterType characterType = CharacterType.Player_Character;
 
-    /** Public access setting; defaults to public. */
+    /**
+     * Public access setting; defaults to public.
+     */
     @NotNull(message = "Visibility is required.")
     private Visibility visibility = Visibility.Public;
 
-    /** Optional portrait URL, constrained to the database column length. */
+    /**
+     * Optional portrait URL, constrained to the database column length.
+     */
     @Size(max = 2048, message = "Image URL cannot exceed 2048 characters.")
     private String imageUrl;
 
@@ -158,22 +168,148 @@ public class CharacterForm {
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
     }
-    public String getAge() { return age; }
-    public void setAge(String age) { this.age = age; }
-    public String getGender() { return gender; }
-    public void setGender(String gender) { this.gender = gender; }
-    public String getHeight() { return height; }
-    public void setHeight(String height) { this.height = height; }
-    public String getWeight() { return weight; }
-    public void setWeight(String weight) { this.weight = weight; }
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-    public String getSpecialCharacteristics() { return specialCharacteristics; }
-    public void setSpecialCharacteristics(String specialCharacteristics) { this.specialCharacteristics = specialCharacteristics; }
-    public String getImageAssetId() { return imageAssetId; }
-    public void setImageAssetId(String imageAssetId) { this.imageAssetId = imageAssetId; }
-    public String getImagePublicId() { return imagePublicId; }
-    public void setImagePublicId(String imagePublicId) { this.imagePublicId = imagePublicId; }
-    public boolean isImageRemoved() { return imageRemoved; }
-    public void setImageRemoved(boolean imageRemoved) { this.imageRemoved = imageRemoved; }
+    /**
+     * Returns the age.
+     *
+     * @return the age
+     */
+    public String getAge() {
+        return age;
+    }
+    /**
+     * Sets the age.
+     *
+     * @param age the age
+     */
+    public void setAge(String age) {
+        this.age = age;
+    }
+    /**
+     * Returns the gender.
+     *
+     * @return the gender
+     */
+    public String getGender() {
+        return gender;
+    }
+    /**
+     * Sets the gender.
+     *
+     * @param gender the gender
+     */
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+    /**
+     * Returns the height.
+     *
+     * @return the height
+     */
+    public String getHeight() {
+        return height;
+    }
+    /**
+     * Sets the height.
+     *
+     * @param height crop height
+     */
+    public void setHeight(String height) {
+        this.height = height;
+    }
+    /**
+     * Returns the weight.
+     *
+     * @return the weight
+     */
+    public String getWeight() {
+        return weight;
+    }
+    /**
+     * Sets the weight.
+     *
+     * @param weight the weight
+     */
+    public void setWeight(String weight) {
+        this.weight = weight;
+    }
+    /**
+     * Returns the description.
+     *
+     * @return the description
+     */
+    public String getDescription() {
+        return description;
+    }
+    /**
+     * Sets the description.
+     *
+     * @param description the description
+     */
+    public void setDescription(String description) {
+        this.description = description;
+    }
+    /**
+     * Returns the special characteristics.
+     *
+     * @return the special characteristics
+     */
+    public String getSpecialCharacteristics() {
+        return specialCharacteristics;
+    }
+    /**
+     * Sets the special characteristics.
+     *
+     * @param specialCharacteristics the special characteristics
+     */
+    public void setSpecialCharacteristics(String specialCharacteristics) {
+        this.specialCharacteristics = specialCharacteristics;
+    }
+    /**
+     * Returns the image asset id.
+     *
+     * @return the image asset id
+     */
+    public String getImageAssetId() {
+        return imageAssetId;
+    }
+    /**
+     * Sets the image asset id.
+     *
+     * @param imageAssetId identifier of the image asset
+     */
+    public void setImageAssetId(String imageAssetId) {
+        this.imageAssetId = imageAssetId;
+    }
+    /**
+     * Returns the image public id.
+     *
+     * @return the image public id
+     */
+    public String getImagePublicId() {
+        return imagePublicId;
+    }
+    /**
+     * Sets the image public id.
+     *
+     * @param imagePublicId identifier of the image public
+     */
+    public void setImagePublicId(String imagePublicId) {
+        this.imagePublicId = imagePublicId;
+    }
+    /**
+     * Indicates whether the explicit image removal setting is set.
+     *
+     * @return true if the explicit image removal setting is set; otherwise false
+     */
+    public boolean isImageRemoved() {
+        return imageRemoved;
+    }
+    /**
+     * Sets the explicit image removal setting.
+     *
+     * @param imageRemoved the explicit image removal setting
+     */
+    public void setImageRemoved(boolean imageRemoved) {
+        this.imageRemoved = imageRemoved;
+    }
 }

@@ -11,7 +11,7 @@
             : 'Create Game System'}">
         Game System
     </title>
-    
+
     <!-- Game System Module Styles -->
     <th:block layout:fragment="styles">
 
@@ -54,7 +54,6 @@
 
         </div>
 
-
         <!-- ========================================================= -->
         <!-- Game System Form                                          -->
         <!-- ========================================================= -->
@@ -79,7 +78,6 @@
                             : '/systems/create'}"
                       method="post">
 
-
                     <!-- ================================================= -->
                     <!-- Form-Level Errors                                 -->
                     <!-- ================================================= -->
@@ -94,7 +92,6 @@
                         </div>
 
                     </div>
-
 
                     <!-- ================================================= -->
                     <!-- Name                                              -->
@@ -369,6 +366,23 @@
 
                     </div>
 
+                    <!-- Availability -->
+                    <div class="mb-4">
+                        <div class="form-check form-switch">
+                            <input type="checkbox" id="isActive"
+                                   th:field="*{isActive}"
+                                   class="form-check-input" role="switch">
+                            <label for="isActive" class="form-check-label fw-semibold">
+                                Active Game System
+                            </label>
+                        </div>
+                        <div class="form-text">
+                            Active systems may be used to create new Campaigns and Characters.
+                            Inactive systems remain available for owner configuration, but may
+                            restrict access to associated content.
+                        </div>
+                    </div>
+
                     <!-- ================================================= -->
                     <!-- Visibility                                        -->
                     <!-- ================================================= -->
@@ -467,10 +481,10 @@
 
     </div>
 
-
     <!-- ========================================================= -->
     <!-- RPGM Image Uploader: preview locally; upload on confirmation -->
     <!-- ========================================================= -->
+
     <dialog id="gameSystemUploadDialog"
             class="rpgm-clone-dialog rpgm-upload-dialog"
             aria-labelledby="gameSystemUploadDialogTitle">
@@ -487,6 +501,7 @@
         </div>
 
         <div class="rpgm-upload-dialog-body">
+
             <!-- Select the image source without leaving the RPGM dialog. -->
             <div class="rpgm-upload-source-tabs" role="group" aria-label="Image source">
                 <button type="button" id="systemUploadFileTab"

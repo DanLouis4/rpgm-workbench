@@ -17,7 +17,6 @@
                         )}"
                 th:alt="${system.name + ' banner'}">
 
-
             <!-- No Image Placeholder -->
             <i th:if="${systemImage == null}"
             class="text-align-center bi bi-image">
@@ -34,7 +33,6 @@
             </h2>
 
         </div>
-
 
         <!-- Card Body -->
         <div class="rpgm-game-systems-card-body">
@@ -75,7 +73,6 @@
 
             </div>
 
-
             <!-- Status Badges -->
             <div class="d-flex flex-wrap gap-2 mt-3">
 
@@ -103,7 +100,6 @@
 
         </div>
 
-
         <!-- Card Footer / Actions -->
         <div class="rpgm-game-systems-card-footer">
 
@@ -115,7 +111,6 @@
                 View
 
             </a>
-
 
             <!-- Edit -->
             <th:block sec:authorize=
@@ -131,7 +126,6 @@
                 </a>
 
             </th:block>
-
 
             <!-- Delete -->
             <th:block sec:authorize=
@@ -153,7 +147,6 @@
                 </form>
 
             </th:block>
-
 
             <!-- Review -->
             <a sec:authorize="hasRole('ADMINISTRATOR')"

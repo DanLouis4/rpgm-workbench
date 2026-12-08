@@ -19,7 +19,6 @@
             <!-- Cropper.js 1.6.2 Styles -->
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
 
-
             <!-- Game System hero layout (scoped to this profile only). -->
             <style>
                 .rpgm-system-profile .rpgm-profile-hero {
@@ -90,29 +89,40 @@
     <body>
 
         <main layout:fragment="content" class="rpgm-system-profile flex-grow-1">
+        <div class="container mt-3" th:if="${moderationMessage != null or moderationError != null}">
+            <div th:if="${moderationMessage != null}" class="alert alert-success" th:text="${moderationMessage}"></div>
+            <div th:if="${moderationError != null}" class="alert alert-danger" th:text="${moderationError}"></div>
+        </div>
+        <th:block th:if="${(#authentication == null or #authentication.name != gameSystem.owner.username) and !gameSystem.isDeleted}"><th:block th:replace="~{fragments/profile/report :: reportModal('GAME_SYSTEM',${gameSystem.gameSystemId},${gameSystem.name})}"></th:block></th:block>
+
 
             <div class="container py-4">
-
 
                 <!-- ===================================================== -->
                 <!-- Return Navigation                                     -->
                 <!-- ===================================================== -->
 
-                <a th:href="${returnUrl}" class="rpgm-profile-back-link">
+                <div class="rpgm-profile-navigation">
+                    <a th:href="${returnUrl}" class="rpgm-profile-back-link">
 
-                    <i class="bi bi-arrow-left"></i>
+                        <i class="bi bi-arrow-left"></i>
 
-                    Back to previous page
+                        Back to previous page
 
-                </a>
+                    </a>
+
+                    <th:block th:if="${(#authentication == null or #authentication.name != gameSystem.owner.username) and !gameSystem.isDeleted}"><th:block th:replace="~{fragments/profile/report :: reportButton('GAME_SYSTEM',${gameSystem.gameSystemId},${gameSystem.name},false)}"></th:block></th:block>
+                </div>
 
                 <!-- Shared cinematic hero: banner, identity, actions, and tabs -->
                 <div class="rpgm-profile-hero">
 
-
                     <!-- ===================================================== -->
+
                     <!-- Game System Hero Image Management                     -->
+
                     <!-- Visible only to users who can manage this system.     -->
+
                     <!-- ===================================================== -->
 
                     <button
@@ -148,8 +158,6 @@
                     >
                     </th:block>
 
-
-
                     <!-- ===================================================== -->
                     <!-- Game System Identity                                  -->
                     <!-- ===================================================== -->
@@ -168,6 +176,9 @@
                             >
                             </th:block>
 
+                            <span th:if="${!gameSystem.active and !gameSystem.deleted}"
+                                  class="badge text-bg-warning mt-2">Inactive Game System</span>
+
                             <!-- Cloned Game System Attribution -->
                             <th:block
                                 th:replace="~{fragments/profile/attribution ::
@@ -184,7 +195,6 @@
                         <!-- Game System Owner Actions -->
                         <div th:if="${canManage or canClone}" class="rpgm-profile-owner-actions">
 
-
                             <!-- Edit Basic Game System Information -->
                             <a
                                 th:if="${canManage}"
@@ -199,7 +209,6 @@
                                 Edit Basics
 
                             </a>
-
 
                             <!-- Begin / Resume System Configuration -->
                             <a
@@ -236,14 +245,20 @@
                     </section>
 
                     <!-- ===================================================== -->
+
                     <!-- Game System Creation Actions                           -->
+
                     <!-- Display only for active, non-deleted Game Systems.    -->
+
                     <!-- Separate from owner-specific management actions.      -->
+
                     <!-- ===================================================== -->
-                    <div th:if="${gameSystem.active and !gameSystem.deleted}"
+
+                    <div th:if="${gameSystem.active and !gameSystem.deleted and !gameSystem.flagged}"
                          class="d-flex flex-wrap justify-content-end gap-2 px-3 pb-3"
                          style="position: relative; z-index: 1;">
 
+                        <a th:href="@{/campaigns(gameSystemId=${gameSystem.gameSystemId})}" class="btn rpgm-btn-clone"><i class="bi bi-map me-1"></i> Browse Campaigns</a>
                         <a sec:authorize="hasAnyRole('ADMINISTRATOR', 'GAME_DESIGNER', 'GAME_MASTER')"
                            th:href="@{/campaigns/create(gameSystemId=${gameSystem.gameSystemId})}"
                            class="btn rpgm-btn-configure"
@@ -262,7 +277,6 @@
 
                     </div>
 
-
                     <!-- ===================================================== -->
                     <!-- Game System Profile Tabs                              -->
                     <!-- ===================================================== -->
@@ -270,7 +284,6 @@
                     <nav class="rpgm-profile-tabs">
 
                         <div class="nav nav-tabs" id="gameSystemTabs" role="tablist">
-
 
                             <!-- Overview -->
                             <button
@@ -288,7 +301,6 @@
 
                             </button>
 
-
                             <!-- Terminology -->
                             <button
                                 class="nav-link"
@@ -305,7 +317,6 @@
 
                             </button>
 
-
                             <!-- Options -->
                             <button
                                 class="nav-link"
@@ -321,7 +332,6 @@
                                 Options
 
                             </button>
-
 
                             <!-- Stats -->
                             <button
@@ -345,8 +355,9 @@
                     </nav>
 
 
-                </div> <!-- /.rpgm-profile-hero -->
+                </div>
 
+                <!-- /.rpgm-profile-hero -->
 
                 <!-- ===================================================== -->
                 <!-- Game System Tab Content                               -->
@@ -355,7 +366,6 @@
                 <section class="rpgm-profile-content">
 
                     <div class="tab-content" id="gameSystemTabContent">
-
 
                         <!-- ================================================= -->
                         <!-- Overview / Basics                                  -->
@@ -425,7 +435,6 @@
                             </div>
 
                         </div>
-
 
                         <!-- ================================================= -->
                         <!-- Stats                                             -->
@@ -501,9 +510,7 @@
           )}"
                 >
 
-
                     <!-- Source Information -->
-
                     <div class="rpgm-clone-source">
 
                         <span class="rpgm-clone-source-label">
@@ -527,9 +534,7 @@
 
                     </div>
 
-
                     <!-- Clone Error -->
-
                     <div th:if="${cloneError != null}" class="alert alert-danger mt-3" role="alert">
 
                         <i class="bi bi-exclamation-triangle me-2"></i>
@@ -540,9 +545,7 @@
 
                     </div>
 
-
                     <!-- Clone Explanation -->
-
                     <div class="rpgm-clone-dialog-description">
 
                         <p>
@@ -561,9 +564,7 @@
 
                     </div>
 
-
                     <!-- Clone Name -->
-
                     <div class="mb-4">
 
                         <label for="cloneName" class="form-label fw-semibold">
@@ -588,14 +589,10 @@
 
                     </div>
 
-
                     <!-- Workflow Return -->
-
                     <input type="hidden" name="returnUrl" th:value="${currentUrl}">
 
-
                     <!-- Actions -->
-
                     <div class="rpgm-clone-dialog-actions">
 
                         <button type="button" id="cancelCloneDialogButton" class="btn btn-outline-secondary">

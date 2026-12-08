@@ -5,12 +5,16 @@
       layout:decorate="~{layouts/defaultTemplate}">
 
 <head>
-    <title>Register</title>
+    <title>Sign Up</title>
+    <th:block layout:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/custom-dashboard.css}">
+        <link rel="stylesheet" th:href="@{/css/custom-account.css}">
+    </th:block>
 </head>
 
 <body>
 
-    <section layout:fragment="content">
+    <section layout:fragment="content" class="rpgm-dashboard rpgm-account-page flex-grow-1">
 
         <div class="container py-5">
 
@@ -18,30 +22,25 @@
 
                 <div class="col-12 col-md-9 col-lg-6">
 
-                    <div class="card shadow-sm">
+                    <div class="card rpgm-account-card shadow-sm">
 
                         <div class="card-body p-4">
 
                             <!-- Page Header -->
                             <div class="text-center mb-4">
 
-                                <i class="bi bi-person-plus fs-1"></i>
+                                <img class="rpgm-account-logo" th:src="@{/images/logo_rpgmw.png}" alt="RPGM Workbench">
 
                                 <h1 class="h3 mt-2">
-                                    Create an Account
+                                    Begin Your Journey
                                 </h1>
 
                                 <p class="text-muted mb-0">
-                                    Register for a RPGM Workbench profile and
-                                    select the role that best represents how
-                                    you plan to use the application.
+                                    Create your account and bring your tabletop worlds to life.
                                 </p>
 
                             </div>
 
-
-                            
-                            
                             <!-- Registration Form -->
                             <form th:action="@{/register}"
                                 th:object="${registrationForm}"
@@ -91,7 +90,6 @@
 
                                 </div>
 
-
                                 <!-- Email -->
                                 <div class="mb-3">
 
@@ -117,51 +115,6 @@
                                     </div>
 
                                 </div>
-
-
-                                <!-- Account Role -->
-                                <div class="mb-3">
-
-                                    <label for="roleId"
-                                           class="form-label">
-                                        Account Role
-                                    </label>
-
-                                    <select id="roleId"
-                                            th:field="*{roleId}"
-                                            class="form-select"
-                                            th:classappend="${#fields.hasErrors('roleId')}
-                                                ? ' is-invalid' : ''"
-                                            required>
-
-                                        <option value="">
-                                            Select a role
-                                        </option>
-
-                                        <option th:each="role : ${roles}"
-                                                th:value="${role.roleId}"
-                                                th:text="${#strings.replace(
-                                                    role.roleName,
-                                                    '_',
-                                                    ' ')}">
-                                            Role
-                                        </option>
-
-                                    </select>
-
-                                    <div class="invalid-feedback"
-                                         th:if="${#fields.hasErrors('roleId')}"
-                                         th:errors="*{roleId}">
-                                        Role error
-                                    </div>
-
-                                    <div class="form-text">
-                                        Select the role that best represents
-                                        how you intend to use the application.
-                                    </div>
-
-                                </div>
-
 
                                 <!-- Password -->
                                 <div class="mb-3">
@@ -195,7 +148,6 @@
 
                                 </div>
 
-
                                 <!-- Confirm Password -->
                                 <div class="mb-4">
 
@@ -221,12 +173,29 @@
 
                                 </div>
 
-
+                                <hr>
+                                <h2 class="h5">What brings you to the Workbench?</h2>
+                                <p>Choose your starting role.</p>
+<div class="rpgm-role-options">
+    <div th:each="role : ${roles}" th:with="rank=${T(com.danlouis.ttrpgmanager.entity.Role).functionalRank(role.roleName)}" class="rpgm-role-option">
+        <input type="radio" name="roleId" th:id="|role-${role.roleId}|" th:value="${role.roleId}" th:checked="${registrationForm.roleId == role.roleId}" required>
+        <label class="rpgm-role-card" th:for="|role-${role.roleId}|">
+            <i class="bi fs-3" th:classappend="${rank == 0 ? 'bi-person' : (rank == 1 ? 'bi-map' : 'bi-journal-bookmark')}" aria-hidden="true"></i>
+            <span><strong th:text="${rank == 0 ? 'Player' : (rank == 1 ? 'Game Master' : 'Game Designer')}"></strong>
+                <small class="d-block" th:text="${rank == 0 ? 'Create and develop characters.' : (rank == 1 ? 'Create campaigns and manage adventures.' : 'Create game systems and define their rules.')}" ></small>
+                
+            </span>
+            <i class="bi bi-circle rpgm-role-indicator" aria-hidden="true"></i>
+        </label>
+    </div>
+</div>
+                                <div class="text-danger" th:if="${#fields.hasErrors('roleId')}" th:errors="*{roleId}"></div>
+                                <p class="small mt-3"><i class="bi bi-info-circle"></i> Your role is not permanent. Change it at any time in Account Settings, subject to your account privileges.</p>
                                 <!-- Submit -->
                                 <div class="d-grid">
 
                                     <button type="submit"
-                                            class="btn btn-primary">
+                                            class="btn btn-warning">
 
                                         <i class="bi bi-person-plus"></i>
                                         Create Account
@@ -239,7 +208,6 @@
 
 
                             <hr class="my-4">
-
 
                             <!-- Login Link -->
                             <p class="text-center mb-0">

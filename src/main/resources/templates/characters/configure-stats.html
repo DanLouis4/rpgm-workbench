@@ -44,6 +44,7 @@
                 <div th:if="${#lists.isEmpty(section.definitions)}" class="rpgm-character-config-empty">
                     No active statistics have been configured for this category.
                 </div>
+
                 <!-- All top-level Stats share one ordered grid, including parents with children. -->
                 <div class="rpgm-character-stats-root-grid">
                     <div th:each="node : ${section.roots}" class="rpgm-character-stat-root-grid-item">

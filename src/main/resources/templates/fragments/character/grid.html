@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
+
     <!-- Index gallery only. The dashboard's character/list fragment is retained. -->
     <div th:fragment="characterGrid(characters)">
         <div th:if="${characters == null or #lists.isEmpty(characters)}"

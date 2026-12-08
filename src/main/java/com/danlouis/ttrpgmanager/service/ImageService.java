@@ -11,11 +11,11 @@ import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
 import com.danlouis.ttrpgmanager.entity.Campaign;
 import com.danlouis.ttrpgmanager.entity.Character;
-import com.danlouis.ttrpgmanager.repository.CharacterRepository;
 import com.danlouis.ttrpgmanager.entity.GameSystem;
 import com.danlouis.ttrpgmanager.entity.Image;
 import com.danlouis.ttrpgmanager.entity.User;
 import com.danlouis.ttrpgmanager.repository.CampaignRepository;
+import com.danlouis.ttrpgmanager.repository.CharacterRepository;
 import com.danlouis.ttrpgmanager.repository.ImageRepository;
 import com.danlouis.ttrpgmanager.repository.UserRepository;
 
@@ -53,6 +53,9 @@ public class ImageService {
      * @param gameSystemService service used to retrieve and validate Game
      * Systems
      * @param cloudinary Cloudinary client used for image asset management
+     * @param campaignRepository repository for campaign records
+     * @param characterService service used for character operations
+     * @param characterRepository repository for character records
      */
     public ImageService(
             ImageRepository imageRepository,
@@ -388,7 +391,13 @@ public class ImageService {
         }
     }
 
-    /** Validates Campaign image management without introducing a service cycle. */
+    /**
+     * Validates Campaign image management without introducing a service cycle.
+     *
+     * @param campaignId identifier of the Campaign
+     * @param username username of the requesting user
+     * @return the manageable image campaign
+     */
     private Campaign getManageableImageCampaign(Long campaignId, String username) {
         User user = getUserByUsername(username);
         String role = user.getRole().getRoleName();
@@ -407,13 +416,27 @@ public class ImageService {
 
     // -------------------- Character Portrait Management -------------------- //
 
-    /** Retrieves the Cloudinary metadata for a Character portrait. */
+    /**
+     * Retrieves the Cloudinary metadata for a Character portrait.
+     *
+     * @param characterId identifier of the Character
+     * @return the matching image, if present
+     */
     @Transactional(readOnly = true)
     public Optional<Image> getImageForCharacter(Long characterId) {
         return imageRepository.findByCharacterId(characterId);
     }
 
-    /** Saves an uploaded portrait after verifying Character ownership. */
+    /**
+     * Saves an uploaded portrait after verifying Character ownership.
+     *
+     * @param characterId identifier of the Character
+     * @param username username of the requesting user
+     * @param cloudinaryAssetId Cloudinary asset identifier
+     * @param cloudinaryPublicId Cloudinary public identifier
+     * @param imageUrl the image url
+     * @return the persisted Character image record
+     */
     @Transactional
     public Image saveCharacterImage(Long characterId, String username,
             String cloudinaryAssetId, String cloudinaryPublicId, String imageUrl) {
@@ -438,7 +461,12 @@ public class ImageService {
         return imageRepository.save(image);
     }
 
-    /** Removes a Character portrait after checking record ownership. */
+    /**
+     * Removes a Character portrait after checking record ownership.
+     *
+     * @param characterId identifier of the Character
+     * @param username username of the requesting user
+     */
     @Transactional
     public void deleteCharacterImage(Long characterId, String username) {
         Character character = characterService.getManageableCharacterById(characterId, username);
@@ -456,7 +484,16 @@ public class ImageService {
         characterRepository.save(character);
     }
 
-    /** Applies a portrait crop constrained to a 3:4 aspect ratio. */
+    /**
+     * Applies a portrait crop constrained to a 3:4 aspect ratio.
+     *
+     * @param characterId identifier of the Character
+     * @param username username of the requesting user
+     * @param x horizontal crop offset
+     * @param y vertical crop offset
+     * @param width crop width
+     * @param height crop height
+     */
     public void updateCharacterImageCrop(Long characterId, String username,
             int x, int y, int width, int height) {
         characterService.getManageableCharacterById(characterId, username);
@@ -528,7 +565,12 @@ public class ImageService {
         return imageRepository.save(image);
     }
 
-    /** Removes a Campaign's image after validating the current record owner. */
+    /**
+     * Removes a Campaign's image after validating the current record owner.
+     *
+     * @param campaignId identifier of the Campaign
+     * @param username username of the requesting user
+     */
     @Transactional
     public void deleteCampaignImage(Long campaignId, String username) {
         Campaign campaign = getManageableImageCampaign(campaignId, username);
@@ -550,6 +592,13 @@ public class ImageService {
     /**
      * Updates an existing Campaign image's Cloudinary custom crop using
      * server-validated original image bounds and the fixed 5:2 hero ratio.
+     *
+     * @param campaignId identifier of the Campaign
+     * @param username username of the requesting user
+     * @param x horizontal crop offset
+     * @param y vertical crop offset
+     * @param width crop width
+     * @param height crop height
      */
     public void updateCampaignImageCrop(
             Long campaignId, String username, int x, int y, int width, int height) {

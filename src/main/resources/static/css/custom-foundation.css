@@ -1,0 +1,33 @@
+/* ================================================================
+   RPGM WORKBENCH - FOUNDATION PAGES
+   Extends the existing Dashboard presentation for informational pages.
+   ================================================================ */
+
+.rpgm-foundation .rpgm-foundation-content {
+    max-width: 960px;
+}
+
+.rpgm-foundation .rpgm-dashboard-section {
+    padding-top: 1.5rem;
+    padding-bottom: 1.75rem;
+}
+
+.rpgm-foundation .rpgm-foundation-copy {
+    font-size: 1.2rem;
+    line-height: 1.65;
+    color: var(--rpgm-cream);
+}
+
+.rpgm-foundation .rpgm-foundation-copy p:last-child {
+    margin-bottom: 0;
+}
+
+.rpgm-foundation .rpgm-foundation-links a {
+    color: var(--rpgm-gold-light);
+    text-underline-offset: 0.2em;
+}
+
+.rpgm-foundation .rpgm-foundation-links a:hover,
+.rpgm-foundation .rpgm-foundation-links a:focus-visible {
+    color: var(--rpgm-cream);
+}

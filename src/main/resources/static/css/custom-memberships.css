@@ -1,0 +1,577 @@
+/* ================================================================
+   RPGM WORKBENCH - MEMBERSHIP CARDS AND REQUESTS
+   Shared Dashboard, Campaign roster, and membership modal styling.
+   Uses the shared palette defined in custom-main.css.
+   ================================================================ */
+
+/* ---------------------------------------------------------
+   Shared record card grid and artwork
+   --------------------------------------------------------- */
+.rpgm-member-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.rpgm-member-card {
+    display: flex;
+    min-height: 110px;
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+    border-radius: .5rem;
+    background: var(--bs-tertiary-bg);
+}
+
+.rpgm-member-portrait {
+    width: 34%;
+    flex-shrink: 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: #606b77;
+    color: white;
+    font-size: 2rem;
+}
+
+.rpgm-member-portrait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rpgm-member-body {
+    flex: 1;
+    min-width: 0;
+    padding: .65rem;
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+}
+
+.rpgm-member-linked {
+    color: var(--bs-success);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.rpgm-member-add {
+    border: 1px dashed var(--bs-border-color);
+    border-radius: .5rem;
+    padding: .75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rpgm-character-card-image {
+    position: relative;
+}
+
+.rpgm-gallery-membership-icon {
+    position: absolute;
+    top: .5rem;
+    left: .5rem;
+    z-index: 2;
+    background: #fff;
+    color: #176b42;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+}
+
+/* ---------------------------------------------------------
+   Wide record cards and metadata
+   --------------------------------------------------------- */
+
+.rpgm-wide-wrap {
+    min-width: 0;
+    height: 100%;
+}
+
+.rpgm-wide-card {
+    height: 100%;
+    min-height: 180px;
+    background: #182334;
+    color: #eee9df;
+    border: 1px solid #79613e;
+    border-radius: .45rem;
+    box-shadow: 0 5px 15px #0004;
+}
+
+.rpgm-wide-card .rpgm-member-portrait {
+    width: 29%;
+    background: #253247;
+    color: #b6a17b;
+}
+
+.rpgm-wide-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.rpgm-wide-content {
+    display: flex;
+    flex: 1;
+    gap: .65rem;
+    padding: .85rem;
+}
+
+.rpgm-wide-copy {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.rpgm-wide-title {
+    display: block;
+    font-family: var(--rpgm-font-heading);
+    color: #efcc89;
+    font-size: 1.12rem;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.3;
+    margin-bottom: .35rem;
+}
+
+.rpgm-wide-title:hover,
+.rpgm-request-row a:hover {
+    color: #fff0c9;
+}
+
+.rpgm-wide-copy small {
+    color: #b6b8bf;
+    display: block;
+}
+
+.rpgm-wide-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 .35rem;
+    font-size: .9rem;
+}
+
+.rpgm-wide-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .55rem;
+    font-size: .82rem;
+    align-items: center;
+}
+
+.rpgm-wide-status span + span {
+    border-left: 1px solid #79613e;
+    padding-left: .5rem;
+}
+
+.rpgm-lit {
+    color: #fff !important;
+}
+
+.rpgm-dim {
+    color: #8791a1 !important;
+}
+
+/* ---------------------------------------------------------
+   Membership and request indicators
+   --------------------------------------------------------- */
+
+.rpgm-wide-indicators {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .45rem;
+    flex-shrink: 0;
+}
+
+.rpgm-activity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    min-width: 2.5rem;
+    min-height: 2rem;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 1rem;
+    padding: .2rem;
+}
+
+.rpgm-activity i,
+.rpgm-wide-indicators > i {
+    font-size: 1.35rem;
+}
+
+button.rpgm-activity:hover,
+button.rpgm-activity:focus-visible {
+    background: #ffffff12;
+    border-radius: .25rem;
+    outline: 1px solid #bca06c;
+}
+
+/* ---------------------------------------------------------
+   Card action strips
+   --------------------------------------------------------- */
+
+.rpgm-wide-footer {
+    margin-top: auto;
+    border-top: 1px solid #5d503b;
+    background: #121b29;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.rpgm-wide-action {
+    background: transparent;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    width: 100%;
+    min-height: 2.8rem;
+    padding: .65rem .35rem;
+    border: 0;
+    border-right: 1px solid rgba(10, 8, 11, .25);
+    border-radius: 0;
+    font-family: inherit;
+    font-size: .75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--rpgm-cream);
+}
+
+.rpgm-wide-action:hover,
+.rpgm-wide-action:focus-visible {
+    background: #e6bc76;
+    color: var(--rpgm-cream);
+}
+
+.rpgm-wide-footer form {
+    margin: 0;
+}
+
+.rpgm-request-modal .modal-content {
+    background: #182334;
+    color: #eee9df;
+    border: 1px solid #79613e;
+}
+
+.rpgm-request-modal .modal-header,
+.rpgm-request-modal .modal-footer {
+    border-color: #79613e;
+    background: #111925;
+}
+
+.rpgm-request-modal .modal-title,
+.rpgm-request-row a {
+    color: #efcc89;
+}
+
+.rpgm-request-row {
+    display: grid;
+    gap: .35rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid #5d503b;
+}
+
+.rpgm-request-row small {
+    color: #b6b8bf;
+}
+
+@media (max-width:991.98px) {
+    .rpgm-member-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width:420px) {
+    .rpgm-wide-card .rpgm-member-portrait {
+        width: 25%;
+    }
+
+    .rpgm-wide-content {
+        padding: .55rem;
+        gap: .3rem;
+    }
+}
+
+/* ---------------------------------------------------------
+   Tall Game System and Campaign cards
+   --------------------------------------------------------- */
+.rpgm-member-grid.rpgm-tall-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rpgm-tall-card {
+    flex-direction: column;
+    min-height: 0;
+    border-radius: 0;
+}
+
+.rpgm-tall-card .rpgm-member-portrait {
+    width: 100%;
+    border-bottom: 1px solid #79613e;
+    aspect-ratio: 5 / 2;
+    min-height: 0;
+}
+
+.rpgm-tall-card .rpgm-wide-main {
+    flex: 1;
+}
+
+.rpgm-tall-card .rpgm-wide-content {
+    flex-direction: column;
+    gap: .55rem;
+    min-height: 165px;
+}
+
+.rpgm-tall-card .rpgm-wide-indicators {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.rpgm-tall-card .rpgm-wide-indicators:empty {
+    display: none;
+}
+
+.rpgm-tall-card .rpgm-wide-title {
+    font-size: 1.15rem;
+}
+
+
+.rpgm-wide-footer > a,
+.rpgm-wide-footer > form {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    margin: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Control button colors and interaction states
+   --------------------------------------------------------- */
+
+.rpgm-wide-action.rpgm-control-view {
+    background: var(--rpgm-navy);
+    color: var(--rpgm-gold-light, #efcc89);
+}
+
+.rpgm-wide-action.rpgm-control-edit {
+    background: #315C45;
+}
+
+.rpgm-wide-action.rpgm-control-delete {
+    background: #7A3030;
+}
+
+.rpgm-wide-action.rpgm-control-configure {
+    background: var(--rpgm-control-brown);
+}
+
+.rpgm-wide-action.rpgm-control-withdraw {
+    background: #885c2c;
+}
+
+.rpgm-wide-action.rpgm-control-close {
+    background: #46505e;
+    width: auto;
+    padding: .65rem 1.4rem;
+}
+
+.rpgm-wide-action.rpgm-control-view:hover {
+    background: #223A63;
+}
+
+.rpgm-wide-action.rpgm-control-edit:hover {
+    background: #447A5C;
+}
+
+.rpgm-wide-action.rpgm-control-delete:hover {
+    background: #A14444;
+}
+
+.rpgm-wide-action.rpgm-control-configure:hover {
+    background: var(--rpgm-control-brown-hover);
+}
+
+.rpgm-wide-action.rpgm-control-withdraw:hover {
+    background: #a66f33;
+}
+
+.rpgm-wide-action.rpgm-control-close:hover {
+    background: #596575;
+}
+
+.rpgm-wide-action:focus-visible {
+    outline: 2px solid #efcc89;
+    outline-offset: -3px;
+}
+
+
+/* ---------------------------------------------------------
+   Membership request dialogs
+   --------------------------------------------------------- */
+
+.rpgm-request-subtitle {
+    color: #dedbd4;
+    margin-top: .35rem;
+    overflow-wrap: anywhere;
+}
+
+.rpgm-request-tabs {
+    display: flex;
+    flex-shrink: 0;
+    padding: .5rem 1rem 0;
+    border-bottom: 1px solid #79613e;
+    background: #111925;
+}
+
+.rpgm-request-tabs .nav-link {
+    flex: 1;
+    color: #d5c5ab;
+    border-radius: .2rem .2rem 0 0;
+}
+
+.rpgm-request-tabs .nav-link.active {
+    background: #223044;
+    color: #efcc89;
+    border-color: #79613e #79613e #223044;
+}
+
+.rpgm-request-modal .modal-body {
+    background: #182334;
+}
+
+.rpgm-request-card {
+    margin-bottom: .75rem;
+    height: auto;
+    min-height: 150px;
+    background: #223044;
+    box-shadow: none;
+}
+
+.rpgm-request-card .rpgm-member-portrait {
+    width: 26%;
+}
+
+.rpgm-request-card .rpgm-wide-content {
+    padding: .9rem;
+}
+
+.rpgm-request-pending {
+    color: #e4b55d;
+    margin-top: .45rem;
+}
+
+.rpgm-request-empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #c0c6d0;
+}
+
+.rpgm-request-empty i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: .5rem;
+}
+
+@media (max-width:1199.98px) {
+    .rpgm-member-grid.rpgm-tall-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width:767.98px) {
+    .rpgm-member-grid.rpgm-tall-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width:420px) {
+
+    .rpgm-wide-footer > a,
+    .rpgm-wide-footer > form {
+        flex-basis: 45%;
+    }
+
+    .rpgm-tall-card .rpgm-member-portrait {
+        width: 100%;
+    }
+}
+
+/* Artwork fills its frame and is anchored at the top center. */
+.rpgm-wide-card .rpgm-member-portrait img {
+    object-fit: cover;
+    object-position: top center;
+}
+
+
+.rpgm-wide-card:not(.rpgm-tall-card):not(.rpgm-request-card) .rpgm-member-portrait {
+    aspect-ratio: 3 / 4;
+}
+
+/* ---------------------------------------------------------
+   Campaign roster and selection dialogs
+   --------------------------------------------------------- */
+.rpgm-roster-section {
+    margin-bottom: 1.75rem;
+}
+
+.rpgm-roster .rpgm-wide-card {
+    height: auto;
+    min-height: 180px;
+}
+
+.rpgm-identity-divider {
+    border: 0;
+    border-top: 1px solid #79613e;
+    opacity: .75;
+    margin: .45rem 0 .65rem;
+}
+
+.rpgm-roster-add {
+    min-height: 180px;
+    align-items: center;
+    gap: .65rem;
+    background: #182334;
+    color: #efcc89;
+    border: 1px dashed #79613e;
+    font: inherit;
+}
+
+.rpgm-roster-add i {
+    font-size: 2rem;
+}
+
+.rpgm-roster-add:hover {
+    background: #26364a;
+}
+
+.rpgm-wide-footer > .rpgm-join-action {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+}
+
+.rpgm-request-card .rpgm-wide-title,
+.rpgm-profile-section .rpgm-request-card .rpgm-wide-title {
+    color: #efcc89;
+    margin-bottom: .15rem;
+}

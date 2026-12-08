@@ -18,6 +18,12 @@
 <body>
 
     <main layout:fragment="content" class="rpgm-system-profile flex-grow-1">
+        <div class="container mt-3" th:if="${moderationMessage != null or moderationError != null}">
+            <div th:if="${moderationMessage != null}" class="alert alert-success" th:text="${moderationMessage}"></div>
+            <div th:if="${moderationError != null}" class="alert alert-danger" th:text="${moderationError}"></div>
+        </div>
+        <th:block th:if="${(#authentication == null or #authentication.name != campaign.owner.username) and !campaign.isDeleted}"><th:block th:replace="~{fragments/profile/report :: reportModal('CAMPAIGN',${campaign.campaignId},${campaign.name})}"></th:block></th:block>
+
 
         <div class="container py-4">
 
@@ -25,15 +31,20 @@
             <!-- Return Navigation                                     -->
             <!-- ===================================================== -->
 
-            <a th:href="@{/campaigns}" class="rpgm-profile-back-link">
+            <div class="rpgm-profile-navigation">
+                <a th:href="@{/campaigns}" class="rpgm-profile-back-link">
 
-                <i class="bi bi-arrow-left"></i>
-                Back to Campaigns
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Campaigns
 
-            </a>
+                </a>
+
+                <th:block th:if="${(#authentication == null or #authentication.name != campaign.owner.username) and !campaign.isDeleted}"><th:block th:replace="~{fragments/profile/report :: reportButton('CAMPAIGN',${campaign.campaignId},${campaign.name},false)}"></th:block></th:block>
+            </div>
 
 
             <div class="rpgm-profile-hero">
+
             <!-- Campaign owner-only image management control -->
             <button th:if="${canManageCampaign and !campaign.isDeleted}"
                     type="button" id="editHeroImageButton"
@@ -43,7 +54,7 @@
             </button>
 
             <!-- ===================================================== -->
-            <!-- Campaign Banner                                       -->
+                    <!-- Campaign Banner                                       -->
             <!-- ===================================================== -->
 
             <th:block
@@ -206,17 +217,17 @@
 
             </section>
 
-            <!-- Character creation is deferred until the Character Module. -->
-            <div class="rpgm-campaign-create-character"
-                 th:if="${!campaign.isDeleted and campaign.active
-                        and campaign.gameSystem != null
-                        and !campaign.gameSystem.isDeleted
-                        and campaign.gameSystem.active}">
-                <button type="button" class="btn rpgm-btn-clone" disabled
-                        title="Coming Soon — Character Management"
-                        aria-label="Create Character (Coming Soon)">
-                    <i class="bi bi-person-plus me-1" aria-hidden="true"></i>
-                    Create Character — Linking Coming Soon
+            <div class="rpgm-campaign-create-character" th:if="${canCreateCampaignCharacter}">
+                <a class="btn rpgm-btn-clone" th:href="@{/characters/create(campaignId=${campaign.campaignId})}">
+                    <i class="bi bi-person-plus me-1" aria-hidden="true"></i> Create Character
+                </a>
+                <button type="button"
+                        class="btn rpgm-btn-clone"
+                        data-bs-toggle="modal"
+                        data-bs-target="#campaign-profile-join">
+                    <i class="bi bi-person-plus me-1" aria-hidden="true">
+                    </i>
+                    Join Campaign
                 </button>
             </div>
 
@@ -246,7 +257,6 @@
                     </button>
 
                     <!-- Dynamic Campaign Section Tabs -->
-
                     <th:block th:each="section : ${campaignSections}">
 
                         <button class="nav-link"
@@ -271,7 +281,6 @@
                     </th:block>
 
                     <!-- Add Campaign Section -->
-
                     <a th:if="${canManageCampaign}"
                         th:href="@{/campaigns/{campaignId}/sections/create(
                             campaignId=${campaign.campaignId})}"
@@ -285,7 +294,9 @@
 
             </nav>
 
-            </div> <!-- /.rpgm-profile-hero -->
+            </div>
+
+            <!-- /.rpgm-profile-hero -->
 
             <!-- ===================================================== -->
             <!-- Campaign Tab Content                                  -->
@@ -361,7 +372,6 @@
                 th:attr="data-open-on-load=${cloneError != null}">
 
             <!-- Dialog Header -->
-
             <div class="rpgm-clone-dialog-header">
 
                 <div>
@@ -388,7 +398,6 @@
                     campaignId=${campaign.campaignId})}">
 
                 <!-- Source Information -->
-
                 <div class="rpgm-clone-source">
 
                     <span class="rpgm-clone-source-label">
@@ -410,7 +419,6 @@
                 </div>
 
                 <!-- Clone Error -->
-
                 <div th:if="${cloneError != null}"
                     class="alert alert-danger mt-3"
                     role="alert">
@@ -424,7 +432,6 @@
                 </div>
 
                 <!-- Clone Explanation -->
-
                 <div class="rpgm-clone-dialog-description">
 
                     <p>
@@ -446,7 +453,6 @@
                 </div>
 
                 <!-- Clone Name -->
-
                 <div class="mb-4">
 
                     <label for="cloneCampaignName"
@@ -471,7 +477,6 @@
                 </div>
 
                 <!-- Actions -->
-
                 <div class="rpgm-clone-dialog-actions">
 
                     <button type="button"
@@ -951,7 +956,13 @@
                     });
                 });
             </script>
-    </main>
+        <th:block th:if="${canCreateCampaignCharacter}">
+            <th:block th:with="joinRecords=${@characterCampaignService.joinCandidates(campaign, #authentication.name)}">
+                <div th:replace="~{fragments/character/membership-selection :: dialog('campaign-profile-join', 'Join Campaign', ${campaign.name}, ${joinRecords}, 'campaign', ${campaign.campaignId}, 'campaign')}">
+                </div>
+            </th:block>
+        </th:block>
+</main>
 
 </body>
 

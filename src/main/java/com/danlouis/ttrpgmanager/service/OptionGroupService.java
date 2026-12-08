@@ -31,8 +31,8 @@ public class OptionGroupService {
          * Constructs the OptionGroupService with its required dependencies.
          *
          * @param optionGroupRepository repository used to manage option groups
-         * @param systemTermService service used to retrieve and authorize
-         *        System Terms
+         * @param systemTermService service used to retrieve and authorize System Terms
+         * @param optionValueRepository repository used to manage option values
          */
         public OptionGroupService(
                 OptionGroupRepository optionGroupRepository,
@@ -192,7 +192,7 @@ public class OptionGroupService {
                 }
 
                 OptionGroup parentOptionGroup = resolveParentOptionGroup(systemTerm, parentOptionGroupId, null);
-                
+
                 OptionGroup optionGroup = new OptionGroup(
                         systemTerm,
                         normalizedGroupName,
@@ -500,5 +500,5 @@ public class OptionGroupService {
         }
 
         return parentOptionGroup;
-        }        
+        }
 }

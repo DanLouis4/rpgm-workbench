@@ -88,6 +88,11 @@
                         </div>
                     </div>
 
+                    <div th:if="${creationCampaign != null}" class="alert alert-info">
+                        <input type="hidden" name="campaignId" th:value="${creationCampaign.campaignId}">
+                        <strong th:text="${creationCampaign.name}"></strong>
+                        <p class="mb-0" th:text="${creationCampaignOwned ? 'Your Character will be added to this Campaign.' : 'A membership request will be sent to the Game Master for approval.'}"></p>
+                    </div>
                     <div class="rpgm-character-form-content rpgm-character-form-edit-layout">
                         <div class="rpgm-character-form-fields">
 
@@ -112,7 +117,7 @@
                             Game System
                         </p>
 
-                        <select th:if="${formMode != 'edit'}"
+                        <select th:if="${formMode != 'edit' and creationCampaign == null}"
                                 id="gameSystemId"
                                 th:field="*{gameSystemId}"
                                 class="form-select"
@@ -126,6 +131,10 @@
                             </option>
                         </select>
 
+                        <th:block th:if="${creationCampaign != null}">
+                            <input type="hidden" name="gameSystemId" th:value="${creationCampaign.gameSystem.gameSystemId}">
+                            <p class="form-control-plaintext fw-semibold" th:text="${creationCampaign.gameSystem.name}"></p>
+                        </th:block>
                         <div th:if="${#fields.hasErrors('gameSystemId')}"
                              th:errors="*{gameSystemId}"
                              class="invalid-feedback">
@@ -230,10 +239,10 @@
 
                     </div>
 
-
                     <!-- ================================================= -->
                     <!-- Character Profile                                 -->
                     <!-- ================================================= -->
+
                     <h2 class="h5 mt-4 mb-3">Character Profile (Optional)</h2>
                     <div class="mb-3">
                         <label for="description" class="form-label fw-semibold">Description</label>
@@ -272,8 +281,11 @@
                                   rows="3" class="form-control"></textarea>
                     </div>
 
-                        </div><!-- Character fields -->
+                        </div>
+
+                        <!-- Character fields -->
                         <aside class="rpgm-character-form-portrait">
+
                     <!-- ================================================= -->
                     <!-- Character Portrait                                -->
                     <!-- ================================================= -->
@@ -312,8 +324,12 @@
                     </div>
 
 
-                        </aside><!-- Character portrait -->
-                    </div><!-- Character form layout -->
+                        </aside>
+
+                        <!-- Character portrait -->
+                    </div>
+
+                    <!-- Character form layout -->
 
                     <!-- ================================================= -->
                     <!-- Actions                                           -->
@@ -323,7 +339,7 @@
 
                         <a th:href="${formMode == 'edit'
                                 ? '/characters/' + characterId
-                                : '/characters'}"
+                                : (creationCampaign != null ? '/campaigns/' + creationCampaign.campaignId : '/characters')}"
                            class="btn rpgm-form-cancel">
                             Cancel
                         </a>
@@ -365,6 +381,7 @@
         </div>
 
         <div class="rpgm-upload-dialog-body">
+
             <!-- Select the image source without leaving the RPGM dialog. -->
             <div class="rpgm-upload-source-tabs" role="group" aria-label="Image source">
                 <button type="button" id="characterUploadFileTab"

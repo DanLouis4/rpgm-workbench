@@ -35,6 +35,8 @@ public class SystemTermService {
          * @param systemTermRepository repository used to manage system terms
          * @param gameSystemService service used to retrieve and authorize
          *        Game Systems
+         * @param optionGroupRepository repository for option group records
+         * @param statDefinitionRepository repository for stat definition records
          */
         public SystemTermService(
                 SystemTermRepository systemTermRepository,

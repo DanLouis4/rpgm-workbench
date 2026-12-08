@@ -34,81 +34,121 @@ import jakarta.persistence.Table;
 @Table(name = "characters")
 public class Character {
 
-    /** Describes the Character's role in a tabletop game. */
+    /**
+     * Describes the Character's role in a tabletop game.
+     */
     public enum CharacterType {
-        /** A Character operated by a player. */
+        /**
+         * A Character operated by a player.
+         */
         Player_Character,
-        /** A non-player Character. */
+        /**
+         * A non-player Character.
+         */
         NPC,
-        /** A monster or creature Character. */
+        /**
+         * A monster or creature Character.
+         */
         Monster
     }
 
-    /** Controls how a Character may be displayed to other users. */
+    /**
+     * Controls how a Character may be displayed to other users.
+     */
     public enum Visibility {
-        /** Available in public Character browsing, subject to moderation. */
+        /**
+         * Available in public Character browsing, subject to moderation.
+         */
         Public,
-        /** Visible only to authorized users. */
+        /**
+         * Visible only to authorized users.
+         */
         Private,
-        /** Intended for authorized campaign participants. */
+        /**
+         * Intended for authorized campaign participants.
+         */
         Campaign_Only
     }
 
     // -------------------- Fields -------------------- //
 
-    /** Database-generated Character identifier. */
+    /**
+     * Database-generated Character identifier.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "character_id", nullable = false, updatable = false)
     private Long characterId;
 
-    /** User who owns and may manage this Character record. */
+    /**
+     * User who owns and may manage this Character record.
+     */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "owner_user_id", nullable = false)
     private User owner;
 
-    /** Game System to which this Character belongs. */
+    /**
+     * Game System to which this Character belongs.
+     */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "game_system_id")
     private GameSystem gameSystem;
 
-    /** Character name shown in lists and profile pages. */
+    /**
+     * Character name shown in lists and profile pages.
+     */
     @Column(name = "character_name", nullable = false, length = 150)
     private String characterName;
 
-    /** General Character category; defaults to player character. */
+    /**
+     * General Character category; defaults to player character.
+     */
     @Enumerated(EnumType.STRING)
     @Column(name = "character_type", nullable = false)
     private CharacterType characterType = CharacterType.Player_Character;
 
-    /** Character visibility; defaults to public. */
+    /**
+     * Character visibility; defaults to public.
+     */
     @Enumerated(EnumType.STRING)
     @Column(name = "visibility", nullable = false)
     private Visibility visibility = Visibility.Public;
 
-    /** Optional URL of an image representing the Character. */
+    /**
+     * Optional URL of an image representing the Character.
+     */
     @Column(name = "image_url", length = 2048)
     private String imageUrl;
 
-    /** True when the Character has been flagged for moderation. */
+    /**
+     * True when the Character has been flagged for moderation.
+     */
     @Column(name = "is_flagged", nullable = false)
     private boolean flagged = false;
 
-    /** Timestamp of initial persistence; populated by Hibernate. */
+    /**
+     * Timestamp of initial persistence; populated by Hibernate.
+     */
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    /** Timestamp of latest update; populated by Hibernate. */
+    /**
+     * Timestamp of latest update; populated by Hibernate.
+     */
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    /** True when the Character is in the Trash Bin. */
+    /**
+     * True when the Character is in the Trash Bin.
+     */
     @Column(name = "is_deleted", nullable = false)
     private boolean deleted = false;
 
-    /** Timestamp of soft deletion, or null for an active Character. */
+    /**
+     * Timestamp of soft deletion, or null for an active Character.
+     */
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 

@@ -57,6 +57,11 @@ public class CampaignSectionForm {
         return sectionTitle;
     }
 
+    /**
+     * Sets the section title.
+     *
+     * @param sectionTitle the section title
+     */
     public void setSectionTitle(String sectionTitle) {
         this.sectionTitle = sectionTitle;
     }
@@ -70,6 +75,11 @@ public class CampaignSectionForm {
         return content;
     }
 
+    /**
+     * Sets the content.
+     *
+     * @param content the content
+     */
     public void setContent(String content) {
         this.content = content;
     }
@@ -83,6 +93,11 @@ public class CampaignSectionForm {
         return isPrivate;
     }
 
+    /**
+     * Sets the is private.
+     *
+     * @param isPrivate the is private
+     */
     public void setIsPrivate(boolean isPrivate) {
         this.isPrivate = isPrivate;
     }
@@ -96,6 +111,11 @@ public class CampaignSectionForm {
         return displayOrder;
     }
 
+    /**
+     * Sets the display order.
+     *
+     * @param displayOrder the display order
+     */
     public void setDisplayOrder(Integer displayOrder) {
         this.displayOrder = displayOrder;
     }

@@ -1,8 +1,6 @@
 package com.danlouis.ttrpgmanager.controller;
 
-import java.util.LinkedHashMap;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Objects;
 
 import org.springframework.security.core.Authentication;
@@ -14,7 +12,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.danlouis.ttrpgmanager.entity.Campaign;
 import com.danlouis.ttrpgmanager.form.RegistrationForm;
 import com.danlouis.ttrpgmanager.service.CampaignService;
 import com.danlouis.ttrpgmanager.service.CharacterService;
@@ -36,6 +33,8 @@ import jakarta.validation.Valid;
 @Controller
 public class UserController {
 
+    private final com.danlouis.ttrpgmanager.service.CharacterCampaignService membershipService;
+
     private final UserService userService;
     private final GameSystemService gameSystemService;
     private final CampaignService campaignService;
@@ -48,8 +47,10 @@ public class UserController {
      * @param gameSystemService service used to perform game system operations
      * @param campaignService service used to perform campaign operations
      * @param characterService service used to retrieve Characters for the dashboard
+     * @param membershipService service used for com.danlouis.ttrpgmanager.service.character campaign operations
      */
-    public UserController(UserService userService, GameSystemService gameSystemService, CampaignService campaignService, CharacterService characterService) {
+    public UserController(UserService userService, GameSystemService gameSystemService, CampaignService campaignService, CharacterService characterService, com.danlouis.ttrpgmanager.service.CharacterCampaignService membershipService) {
+        this.membershipService = membershipService;
         this.userService = userService;
         this.gameSystemService = gameSystemService;
         this.campaignService = campaignService;
@@ -64,6 +65,7 @@ public class UserController {
      *
      * @param model model used to provide registration data to the view
      * @return the registration template
+     * @param authentication current Spring Security authentication
      */
     @GetMapping("/register")
     public String showRegistrationForm(Model model, Authentication authentication) {
@@ -150,6 +152,7 @@ public class UserController {
      * @param status optional login-page status identifier
      * @param model model used to provide login status information
      * @return the login template
+     * @param authentication current Spring Security authentication
      */
     @GetMapping("/login")
     public String showLoginForm(
@@ -186,60 +189,12 @@ public class UserController {
             Authentication authentication,
             Model model) {
 
-        // -------------------- Game Systems -------------------- //
-        boolean isGameDesigner =
-                authentication.getAuthorities()
-                        .stream()
-                        .anyMatch(authority ->
-                                authority.getAuthority()
-                                        .equals("ROLE_GAME_DESIGNER"));
+        // Provide role privileges for contextual Dashboard guidance.
+        model.addAttribute("settings", userService.getRoleSettings(authentication.getName()));
 
-        if (isGameDesigner) {
-
-            model.addAttribute(
-                    "gameSystems",
-                    gameSystemService.getOwnedGameSystems(
-                            authentication.getName()));
-
-        } else {
-
-            model.addAttribute(
-                    "gameSystems",
-                    gameSystemService.getPublicGameSystems());
-        }
-
-        // -------------------- Campaigns -------------------- //
-
-        boolean canManageCampaigns =
-                authentication.getAuthorities()
-                        .stream()
-                        .anyMatch(authority ->
-                                authority.getAuthority().equals("ROLE_GAME_MASTER")
-                                || authority.getAuthority().equals("ROLE_GAME_DESIGNER")
-                                || authority.getAuthority().equals("ROLE_ADMINISTRATOR"));
-
-        // Use Campaign IDs to prevent duplicate records.
-        Map<Long, Campaign> dashboardCampaigns = new LinkedHashMap<>();
-
-        // Include owned Campaigns for users with management roles.
-        if (canManageCampaigns) {
-
-            for (Campaign campaign :
-                    campaignService.getOwnedCampaigns(authentication.getName())) {
-
-                dashboardCampaigns.put(campaign.getCampaignId(), campaign);
-            }
-        }
-
-            // Retrieve Campaigns belonging to the authenticated user.
-            model.addAttribute(
-                    "campaigns",
-                    campaignService.getOwnedCampaigns(authentication.getName()));
-
-            model.addAttribute(
-                    "campaigns",
-                    new java.util.ArrayList<>(dashboardCampaigns.values()));
-
+        // Display owned content independently of the selected functional role.
+        model.addAttribute("gameSystems", gameSystemService.getOwnedGameSystems(authentication.getName()));
+        model.addAttribute("campaigns", campaignService.getOwnedCampaigns(authentication.getName()));
 
         // -------------------- Characters -------------------- //
         // Display only active Characters owned by the authenticated user.
@@ -247,7 +202,43 @@ public class UserController {
                 "characters",
                 characterService.getOwnedCharacters(authentication.getName()));
 
+        model.addAttribute("incomingMemberships", membershipService.incoming(authentication.getName()));
+        model.addAttribute("outgoingMemberships", membershipService.outgoing(authentication.getName()));
         return "users/dashboard";
+    }
+
+    /**
+     * Displays the authenticated user's current role and available functional roles.
+     *
+     * @param authentication current Spring Security authentication
+     * @param model model used to supply view attributes
+     * @return account settings view
+     */
+    @GetMapping("/account/settings")
+    public String showAccountSettings(Authentication authentication, Model model) {
+        model.addAttribute("settings", userService.getRoleSettings(authentication.getName()));
+        model.addAttribute("roles", userService.getRegistrationRoles());
+        return "users/settings";
+    }
+
+    /**
+     * Processes the user's requested functional role change and returns account settings feedback.
+     *
+     * @param role requested role
+     * @param authentication current Spring Security authentication
+     * @param redirect redirect attributes used to carry feedback
+     * @return redirect to account settings
+     */
+    @PostMapping("/account/settings/role")
+    public String changeRole(@RequestParam String role, Authentication authentication,
+            org.springframework.web.servlet.mvc.support.RedirectAttributes redirect) {
+        try {
+            userService.changeRole(authentication.getName(), role);
+            redirect.addFlashAttribute("accountMessage", "Your role has been updated.");
+        } catch (IllegalArgumentException exception) {
+            redirect.addFlashAttribute("accountError", exception.getMessage());
+        }
+        return "redirect:/account/settings";
     }
 
     /**

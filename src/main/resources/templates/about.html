@@ -5,17 +5,147 @@
       layout:decorate="~{layouts/defaultTemplate}">
 
 <head>
-    <title>RPGM Workbench: About</title>
-    <link rel="stylesheet" th:href="@{/css/rpgm-theme.css}" href="/css/rpgm-theme.css">
+    <title>About</title>
+    <th:block layout:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/custom-dashboard.css}">
+        <link rel="stylesheet" th:href="@{/css/custom-foundation.css}">
+    </th:block>
 </head>
 
 <body>
-    <section layout:fragment="content">
-        <div class="rpgm-content m-5">
-            <h1>About</h1>
-            <p>
-                <!-- About page content goes here -->
-            </p>
+    <section layout:fragment="content" class="rpgm-dashboard rpgm-foundation flex-grow-1">
+
+        <!-- ========================================================= -->
+        <!-- Page Header                                               -->
+        <!-- ========================================================= -->
+
+        <header class="rpgm-dashboard-header">
+            <div class="container text-center">
+                <p class="rpgm-dashboard-eyebrow mb-2">RPGM Workbench</p>
+                <h1 class="display-6 fw-bold mb-2">About</h1>
+                <p class="rpgm-dashboard-welcome mb-0">A workbench for tabletop roleplaying creativity.</p>
+            </div>
+        </header>
+
+        <div class="container rpgm-foundation-content">
+            <section class="rpgm-dashboard-section" aria-labelledby="about-section-1">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-journal-bookmark"></i>
+                    </span>
+                    <h2 id="about-section-1" class="h4 mb-1">Our Purpose</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>RPGM Workbench (Roleplaying Game Manager Workbench) is a browser-based repository for creating, organizing, and managing tabletop roleplaying game systems, campaigns, and characters. It was developed as a senior capstone project at Grand Canyon University.</p>
+                    <p>The Workbench is designed to accommodate different rulesets without imposing a single commercial game system. It is not a virtual tabletop, automated combat engine, or marketplace.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="about-section-2">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-people"></i>
+                    </span>
+                    <h2 id="about-section-2" class="h4 mb-1">Choose Your Role</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Players create and manage characters. Game Masters also create and manage campaigns. Game Designers also define game systems, terminology, options, and statistics. Registered users may change their selected role through Account Settings, subject to their account privileges.</p>
+                    <p>Your creations remain yours to manage within the permissions of your selected role. Administrators oversee platform accounts and content moderation.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="about-section-3">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-map"></i>
+                    </span>
+                    <h2 id="about-section-3" class="h4 mb-1">Connected Creations</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Game systems establish the foundation for campaigns and characters. Characters can participate in compatible campaigns according to the applicable membership and access rules. Search and filtering help users discover available records.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="about-cloning">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-files"></i>
+                    </span>
+                    <h2 id="about-cloning" class="h4 mb-1">Cloning Game Systems and Campaigns</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Cloning allows you to create an independent copy of an existing record rather than starting from scratch. Game Designers may clone their own Game Systems or another user’s public Game System when its owner has enabled cloning. A new copy has its own record owner, name and configuration. The active terminology, option groups, option values and stat definitions are copied, including their hierarchy. Existing campaigns and characters are not copied. The new Game System starts private, inactive and non-cloneable. Subsequent changes to either system do not synchronize with the other.</p>
+                    <p>Game Masters and Game Designers may clone their own campaigns when the associated Game System is available and active. The copy retains that Game System and duplicates the campaign description and custom sections, including private sections. Characters, membership requests and campaign artwork are not copied by this operation. The new campaign starts private and inactive. Cloning another user’s campaign is not supported in this version.</p>
+                    <p>The Workbench records the immediate source and the account that originally added the clone lineage, where those references remain available. These records are attribution and provenance information, not proof of copyright ownership. Only clone content you are legally authorized to reproduce.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="about-membership">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-people"></i>
+                    </span>
+                    <h2 id="about-membership" class="h4 mb-1">Joining Campaigns</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Your character can participate in another user’s campaign without transferring ownership. The character and campaign must use the exact same Game System record; two independently cloned systems are not interchangeable. The campaign must be active and both records and their associated systems must be available and free of moderation restrictions.</p>
+                    <p>You may request to join an eligible public campaign with a character you own. A campaign owner acting as a Game Master or Game Designer may also invite another user’s eligible public character. The receiving owner can approve or reject the request. If you own both records, an eligible request is approved automatically. A character may have only one approved campaign membership at a time. Pending requests can be withdrawn by their initiator; either owner can end an approved membership.</p>
+                    <p>Campaign membership grants applicable viewing access, not permission to edit or delete another person’s creations. Campaign-only characters are visible to eligible participants of their approved campaign. Private characters remain restricted to their owner under normal access rules.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="about-deletion">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-trash"></i>
+                    </span>
+                    <h2 id="about-deletion" class="h4 mb-1">Deleting and Restoring Content</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Delete moves an owned record into the Trash Bin rather than immediately removing it from the database. A deleted Game System or Campaign becomes private and inactive. Restoring it does not automatically republish or reactivate it. Permanent purge is irreversible and requires the confirmation phrase PERMANENTLY DELETE.</p>
+                    <p>Deleting a Game System makes its dependent campaigns private without deleting them or changing their owners. Characters and their configuration remain stored, but ordinary access by other users and new campaign participation are restricted while the associated system is unavailable. Restoring the system does not automatically restore campaign visibility.</p>
+                    <p>Permanently purging a Game System removes its terminology, option groups, option values and stat definitions, including character option selections and statistics that depend on those definitions. The campaigns, campaign sections, characters and character profiles themselves are intended to remain, without their original system association. System-dependent functionality will no longer be available. Consider the effect on other creators before purging a shared system.</p>
+                    <p>Deleting a Campaign preserves its sections and character membership records but makes the campaign unavailable for normal participation. Restoring it preserves those relationships; it must be reactivated to resume compatible participation. Permanently purging a campaign removes its own sections and membership relationships, not the associated Game System or the independently owned characters.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="about-administration">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-shield-check"></i>
+                    </span>
+                    <h2 id="about-administration" class="h4 mb-1">Administrative Oversight</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Administrators may inspect public, private and flagged content for legitimate moderation, security and operational purposes, including content that has not been reported. Registered users may report accessible content belonging to another user. Administrators may initiate cases, review reports, flag content and clear flags after review.</p>
+                    <p>Administrators may limit an ordinary account to Game Master or Player privileges, restore those privileges, or suspend and reactivate an account. Restricted users retain ownership of their records, but management actions depend on their permitted and selected role. Administrators cannot use their ordinary moderation tools to edit or delete another user’s creative records or change other Administrator accounts.</p>
+                </div>
+            </section>
+
+            <section class="rpgm-dashboard-section" aria-labelledby="about-section-4">
+                <div class="rpgm-dashboard-section-heading text-center">
+                    <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                        <i class="bi bi-shield-check"></i>
+                    </span>
+                    <h2 id="about-section-4" class="h4 mb-1">Creative Responsibility</h2>
+                </div>
+
+                <div class="rpgm-foundation-copy">
+                    <p>Respect the rights of other creators and share only content you are authorized to use. A record ownership designation or “Added by” label identifies the account responsible for the record, not the legal owner of the underlying intellectual property.</p>
+                </div>
+            </section>
+
+            <nav class="rpgm-foundation-links text-center pt-3" aria-label="Foundation pages">
+                <a class="mx-2" th:href="@{/privacy-policy}">Privacy Policy</a>
+                <a class="mx-2" th:href="@{/terms-of-use}">Terms of Use</a>
+            </nav>
         </div>
     </section>
 </body>

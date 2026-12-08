@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/defaultTemplate}">
+<head>
+    <title>Search Results</title>
+
+    <!-- Page Styles -->
+    <th:block layout:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/custom-dashboard.css}">
+        <link rel="stylesheet" th:href="@{/css/custom-game-systems.css}">
+        <link rel="stylesheet" th:href="@{/css/custom-characters.css}">
+        <link rel="stylesheet" th:href="@{/css/custom-search-results.css}">
+    </th:block>
+</head>
+<body>
+    <section class="rpgm-dashboard rpgm-search-page flex-grow-1" layout:fragment="content">
+
+        <!-- ========================================================= -->
+        <!-- Page Header                                               -->
+        <!-- ========================================================= -->
+
+        <header class="rpgm-dashboard-header">
+            <div class="container text-center">
+                <p class="rpgm-dashboard-eyebrow mb-2">RPGM Workbench</p>
+                <h1 class="display-6 fw-bold mb-2">Search Results</h1>
+                <p class="rpgm-dashboard-welcome mb-0" th:if="${!#strings.isEmpty(searchKeyword)}">
+                    Search expression: <strong th:text="${searchKeyword}"></strong>
+                </p>
+            </div>
+        </header>
+
+        <div class="container">
+
+            <!-- ========================================================= -->
+            <!-- Advanced Search Controls                                  -->
+            <!-- ========================================================= -->
+
+            <section class="rpgm-browse-toolbar mb-4">
+
+                <!-- Collapse toggle for search criteria -->
+                <button type="button" class="btn rpgm-search-toggle d-flex align-items-center justify-content-between p-0"
+                        data-bs-toggle="collapse" data-bs-target="#advancedSearchCriteria"
+                        th:aria-expanded="${openCriteria ? 'true' : 'false'}" aria-controls="advancedSearchCriteria">
+                    <span>Advanced Search</span><i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div class="collapse" th:classappend="${openCriteria == true} ? 'show' : ''" id="advancedSearchCriteria">
+
+                    <!-- Advanced Search Form -->
+                    <form th:action="@{/search}" method="get" class="row g-3 align-items-end mt-1">
+
+                        <!-- Enable advanced search expression parsing -->
+                        <input type="hidden" name="advanced" value="true">
+
+                        <!-- Module Selection -->
+                        <div class="col-12 col-md-3">
+                            <label class="rpgm-browse-label" for="searchCategory">Module</label>
+                            <select class="form-select rpgm-search-input" id="searchCategory" name="category">
+                                <option th:each="category : ${searchCategories}"
+                                        th:value="${category.name()}" th:text="${#strings.replace(category.name(), '_', ' ')}"
+                                        th:selected="${category.name() == searchCategory}"></option>
+                            </select>
+                        </div>
+
+                        <!-- Search Expression -->
+                        <div class="col-12 col-md-9">
+                            <label class="rpgm-browse-label" for="advancedKeyword">Search Expression</label>
+                            <input class="form-control rpgm-search-input" id="advancedKeyword" name="keyword" type="search"
+                                   th:value="${searchKeyword}" placeholder="genre:fantasy NOT ruleset:d20" maxlength="256">
+                        </div>
+
+                        <!-- Shared dynamic filter builder -->
+                        <div th:replace="~{fragments/search-filters :: fields('ALL')}"></div>
+
+                        <!-- Search Help / Submit Control -->
+                        <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                            <a th:href="@{/search/help}">Search Help</a>
+                            <button class="btn rpgm-btn-gold ms-auto" type="submit">Search</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- Search Criteria / Validation Feedback                     -->
+            <!-- ========================================================= -->
+
+            <p th:if="${searchError != null}" class="alert alert-warning" th:text="${searchError}"></p>
+
+            <!-- ========================================================= -->
+            <!-- Search Results                                            -->
+            <!-- ========================================================= -->
+
+            <th:block th:if="${searchError == null}">
+
+                <!-- Result Count / Empty Results -->
+                <p class="text-center rpgm-dashboard-subtitle" th:text="|${searchCount} matching records|">0 matching records</p>
+                <p class="text-center" th:if="${searchCount == 0}">No matching records were found.</p>
+
+                <!-- ========================================================= -->
+                <!-- Game Systems Results                                      -->
+                <!-- ========================================================= -->
+
+                <th:block th:with="systemResults=${searchResults.?[gameSystem() != null]}">
+                    <section class="rpgm-dashboard-section rpgm-search-section" th:if="${!#lists.isEmpty(systemResults)}" aria-labelledby="search-systems-title">
+
+                        <!-- Module heading / result count -->
+                        <div class="rpgm-dashboard-section-heading text-center">
+                            <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                                <i class="bi bi-journal-bookmark"></i>
+                            </span>
+                            <h2 id="search-systems-title" class="h4 text-uppercase mb-1">Game Systems</h2>
+                            <p class="rpgm-dashboard-subtitle fst-italic mb-0" th:text="|${#lists.size(systemResults)} matching on this page|">Matching records</p>
+                        </div>
+                        <div class="rpgm-member-grid">
+
+                            <!-- Display viewable game systems in horizontal cards -->
+                            <th:block th:each="result : ${systemResults}" th:with="system=${result.gameSystem()}, artwork=${gameSystemImages[system.gameSystemId]}">
+                                <th:block th:replace="~{fragments/search-card :: wideCard(${system.name}, ${result.url()}, ${artwork != null ? artwork.imageUrl : null}, 'bi-image', ${system.owner != null ? system.owner.username : 'Unknown'}, ${system.genre}, ${system.description}, ${system.public ? 'Public' : 'Private'})}"></th:block>
+                            </th:block>
+                        </div>
+                    </section>
+                </th:block>
+
+                <!-- ========================================================= -->
+                <!-- Campaigns Results                                         -->
+                <!-- ========================================================= -->
+
+                <th:block th:with="campaignResults=${searchResults.?[campaign() != null]}">
+                    <section class="rpgm-dashboard-section rpgm-search-section" th:if="${!#lists.isEmpty(campaignResults)}" aria-labelledby="search-campaigns-title">
+
+                        <!-- Module heading / result count -->
+                        <div class="rpgm-dashboard-section-heading text-center">
+                            <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                                <i class="bi bi-map"></i>
+                            </span>
+                            <h2 id="search-campaigns-title" class="h4 text-uppercase mb-1">Campaigns</h2>
+                            <p class="rpgm-dashboard-subtitle fst-italic mb-0" th:text="|${#lists.size(campaignResults)} matching on this page|">Matching records</p>
+                        </div>
+                        <div class="rpgm-member-grid">
+
+                            <!-- Display viewable campaigns in horizontal cards -->
+                            <th:block th:each="result : ${campaignResults}" th:with="campaign=${result.campaign()}, artwork=${campaignImages[campaign.campaignId]}">
+                                <th:block th:replace="~{fragments/search-card :: wideCard(${campaign.name}, ${result.url()}, ${artwork != null ? artwork.imageUrl : null}, 'bi-image', ${campaign.owner != null ? campaign.owner.username : 'Unknown'}, ${campaign.gameSystem != null ? campaign.gameSystem.name : 'No Game System'}, ${campaign.description}, ${campaign.public ? 'Public' : 'Private'})}"></th:block>
+                            </th:block>
+                        </div>
+                    </section>
+                </th:block>
+
+                <!-- ========================================================= -->
+                <!-- Characters Results                                        -->
+                <!-- ========================================================= -->
+
+                <th:block th:with="characterResults=${searchResults.?[character() != null]}">
+                    <section class="rpgm-dashboard-section rpgm-search-section" th:if="${!#lists.isEmpty(characterResults)}" aria-labelledby="search-characters-title">
+
+                        <!-- Module heading / result count -->
+                        <div class="rpgm-dashboard-section-heading text-center">
+                            <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                                <i class="bi bi-person-vcard"></i>
+                            </span>
+                            <h2 id="search-characters-title" class="h4 text-uppercase mb-1">Characters</h2>
+                            <p class="rpgm-dashboard-subtitle fst-italic mb-0" th:text="|${#lists.size(characterResults)} matching on this page|">Matching records</p>
+                        </div>
+                        <div class="rpgm-member-grid">
+
+                            <!-- Display viewable characters in horizontal cards -->
+                            <th:block th:each="result : ${characterResults}" th:with="character=${result.character()}, artwork=${@imageService.getImageForCharacter(character.characterId).orElse(null)}">
+                                <th:block th:replace="~{fragments/search-card :: wideCard(${character.characterName}, ${result.url()}, ${artwork != null ? artwork.imageUrl : character.imageUrl}, 'bi-person-fill', ${character.owner != null ? character.owner.username : 'Unknown'}, ${character.gameSystem != null ? character.gameSystem.name : 'No Game System'}, ${character.characterType != null ? #strings.replace(character.characterType.name(), '_', ' ') : 'Unspecified type'}, ${character.visibility != null ? #strings.replace(character.visibility.name(), '_', ' ') : ''})}"></th:block>
+                            </th:block>
+                        </div>
+                    </section>
+                </th:block>
+
+                <!-- ========================================================= -->
+                <!-- Users Results                                             -->
+                <!-- ========================================================= -->
+
+                <th:block th:with="userResults=${searchResults.?[category() == 'User']}">
+                    <section class="rpgm-dashboard-section rpgm-search-section" th:if="${!#lists.isEmpty(userResults)}" aria-labelledby="search-users-title">
+
+                        <!-- Module heading / result count -->
+                        <div class="rpgm-dashboard-section-heading text-center">
+                            <span class="rpgm-dashboard-section-icon" aria-hidden="true">
+                                <i class="bi bi-people"></i>
+                            </span>
+                            <h2 id="search-users-title" class="h4 text-uppercase mb-1">Users</h2>
+                            <p class="rpgm-dashboard-subtitle fst-italic mb-0" th:text="|${#lists.size(userResults)} matching on this page|">Matching records</p>
+                        </div>
+                        <div class="rpgm-member-grid">
+
+                            <!-- Display viewable users in horizontal cards -->
+                            <th:block th:each="result : ${userResults}">
+                                <th:block th:replace="~{fragments/search-card :: wideCard(${result.name()}, ${null}, ${null}, 'bi-person-circle', ${null}, ${null}, ${null}, ${null})}"></th:block>
+                            </th:block>
+                        </div>
+                    </section>
+                </th:block>
+
+                <!-- ========================================================= -->
+                <!-- Search Result Pagination                                  -->
+                <!-- ========================================================= -->
+
+                <nav th:if="${searchPageCount > 1}" aria-label="Search result pages">
+                    <div class="d-flex align-items-center gap-3">
+                        <a th:if="${searchPage > 0}" class="btn btn-outline-secondary"
+                           th:href="@{${previousSearchUrl}}">Previous</a>
+                        <span th:text="|Page ${searchPage + 1} of ${searchPageCount}|"></span>
+                        <a th:if="${searchPage + 1 < searchPageCount}" class="btn btn-outline-secondary"
+                           th:href="@{${nextSearchUrl}}">Next</a>
+                    </div>
+                </nav>
+            </th:block>
+        </div>
+    </section>
+</body>
+</html>

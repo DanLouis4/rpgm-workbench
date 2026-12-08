@@ -37,6 +37,8 @@ public class GameSystemForm {
 
     private boolean imageRemoved = false;
 
+    private boolean isActive = true;
+
     private boolean isPublic = true;
 
     private boolean cloneable = false;
@@ -225,6 +227,24 @@ public class GameSystemForm {
      */
     public void setImageRemoved(boolean imageRemoved) {
         this.imageRemoved = imageRemoved;
+    }
+
+    /**
+     * Returns whether the system is available for new Campaigns and Characters.
+     *
+     * @return true if the Game System is active; otherwise false
+     */
+    public boolean getIsActive() {
+        return isActive;
+    }
+
+    /**
+     * Sets the availability of the system for new Campaigns and Characters.
+     *
+     * @param isActive the active state
+     */
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
     /**

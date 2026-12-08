@@ -7,6 +7,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+
 import jakarta.persistence.FetchType; // For specifying fetch strategies for associations: LAZY (loaded on demand) or EAGER (loaded immediately)
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;

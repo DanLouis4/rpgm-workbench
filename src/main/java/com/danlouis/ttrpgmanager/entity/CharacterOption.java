@@ -7,9 +7,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
-import jakarta.persistence.ManyToOne;
 
 /**
  * Records one option value selected for a Character.
@@ -27,25 +27,33 @@ public class CharacterOption {
 
     // -------------------- Fields -------------------- //
 
-    /** Database-generated identifier. */
+    /**
+     * Database-generated identifier.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "character_option_id", nullable = false, updatable = false)
     private Long characterOptionId;
 
-    /** Associated Character. */
+    /**
+     * Associated Character.
+     */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "character_id", nullable = false)
     private Character character;
 
-    /** Associated OptionValue. */
+    /**
+     * Associated OptionValue.
+     */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "option_value_id", nullable = false)
     private OptionValue optionValue;
 
     // -------------------- Constructors -------------------- //
 
-    /** Constructs an empty CharacterOption for JPA. */
+    /**
+     * Constructs an empty CharacterOption for JPA.
+     */
     public CharacterOption() {
     }
 

@@ -28,7 +28,6 @@
 
     <div class="container py-4 rpgm-system-config">
 
-
         <!-- ===================================================== -->
         <!-- Page Heading                                          -->
         <!-- ===================================================== -->
@@ -69,7 +68,6 @@
 
         </div>
 
-
         <!-- ===================================================== -->
         <!-- Context                                               -->
         <!-- ===================================================== -->
@@ -89,7 +87,6 @@
             <strong>Stats</strong>
 
         </div>
-
 
         <!-- ===================================================== -->
         <!-- Page Feedback                                         -->
@@ -121,7 +118,6 @@
 
         <div class="row g-4">
 
-
             <!-- ================================================= -->
             <!-- Existing Stat Definitions                         -->
             <!-- ================================================= -->
@@ -137,9 +133,7 @@
 
                     <div class="card-body">
 
-
                         <!-- Empty State -->
-
                         <div class="text-center py-4"
                              th:if="${#lists.isEmpty(statDefinitions)}">
 
@@ -159,14 +153,10 @@
 
                         </div>
 
-
                         <!-- Existing Stats -->
-
                         <div th:unless="${#lists.isEmpty(statDefinitions)}">
 
-
                             <!-- Root Stats -->
-
                             <th:block th:each="stat : ${statDefinitions}">
 
                                 <div class="rpgm-option-record py-3"
@@ -177,9 +167,7 @@
 
                                     <div class="d-flex justify-content-between align-items-start gap-3">
 
-
                                         <!-- Stat Information -->
-
                                         <div class="flex-grow-1">
 
                                             <div class="d-flex align-items-center gap-2 mb-1">
@@ -222,14 +210,10 @@
 
                                         </div>
 
-
                                         <!-- Root Stat Actions -->
-
                                         <div class="d-flex gap-2 flex-shrink-0">
 
-
                                             <!-- Edit -->
-
                                             <a class="btn btn-sm btn-outline-success text-nowrap"
                                                th:href="@{/systems/{gameSystemId}/terms/{systemTermId}/stats/{statDefinitionId}/edit(
                                                     gameSystemId=${gameSystem.gameSystemId},
@@ -243,9 +227,7 @@
 
                                             </a>
 
-
                                             <!-- Retire -->
-
                                             <form method="post"
                                                   th:if="${stat.active}"
                                                   th:action="@{/systems/{gameSystemId}/terms/{systemTermId}/stats/{statDefinitionId}/retire(
@@ -270,9 +252,7 @@
 
                                             </form>
 
-
                                             <!-- Restore -->
-
                                             <form method="post"
                                                   th:if="${!stat.active}"
                                                   th:action="@{/systems/{gameSystemId}/terms/{systemTermId}/stats/{statDefinitionId}/restore(
@@ -298,9 +278,7 @@
 
                                     </div>
 
-
                                     <!-- Child Stats -->
-
                                     <th:block th:each="childStat : ${statDefinitions}">
 
                                         <div class="border-start border-2 ms-4 mt-3 ps-3 pt-3"
@@ -313,9 +291,7 @@
 
                                             <div class="d-flex justify-content-between align-items-start gap-3">
 
-
                                                 <!-- Child Stat Information -->
-
                                                 <div class="flex-grow-1">
 
                                                     <div class="d-flex align-items-center gap-2 mb-1">
@@ -371,14 +347,10 @@
 
                                                 </div>
 
-
                                                 <!-- Child Stat Actions -->
-
                                                 <div class="d-flex gap-2 flex-shrink-0">
 
-
                                                     <!-- Edit -->
-
                                                     <a class="btn btn-sm btn-outline-success text-nowrap"
                                                        th:href="@{/systems/{gameSystemId}/terms/{systemTermId}/stats/{statDefinitionId}/edit(
                                                             gameSystemId=${gameSystem.gameSystemId},
@@ -392,9 +364,7 @@
 
                                                     </a>
 
-
                                                     <!-- Retire -->
-
                                                     <form method="post"
                                                           th:if="${childStat.active}"
                                                           th:action="@{/systems/{gameSystemId}/terms/{systemTermId}/stats/{statDefinitionId}/retire(
@@ -419,9 +389,7 @@
 
                                                     </form>
 
-
                                                     <!-- Restore -->
-
                                                     <form method="post"
                                                           th:if="${!childStat.active}"
                                                           th:action="@{/systems/{gameSystemId}/terms/{systemTermId}/stats/{statDefinitionId}/restore(
@@ -463,7 +431,6 @@
 
             </div>
 
-
             <!-- ================================================= -->
             <!-- Add / Edit Stat Definition                        -->
             <!-- ================================================= -->
@@ -502,9 +469,7 @@
                             <input type="hidden" name="returnUrl"
                                    th:value="${returnUrl}">
 
-
                             <!-- Global Errors -->
-
                             <div class="alert alert-danger"
                                  th:if="${#fields.hasGlobalErrors()}">
 
@@ -515,9 +480,7 @@
 
                             </div>
 
-
                             <!-- Stat Name -->
-
                             <div class="mb-3">
 
                                 <label for="statName" class="form-label">
@@ -540,9 +503,7 @@
 
                             </div>
 
-
                             <!-- Abbreviation -->
-
                             <div class="mb-3">
 
                                 <label for="abbreviation" class="form-label">
@@ -565,9 +526,7 @@
 
                             </div>
 
-
                             <!-- Belongs To -->
-
                             <div class="mb-3">
 
                                 <label for="parentStatId" class="form-label">
@@ -599,9 +558,7 @@
 
                             </div>
 
-
                             <!-- Description -->
-
                             <div class="mb-3">
 
                                 <label for="description" class="form-label">
@@ -614,9 +571,7 @@
 
                             </div>
 
-
                             <!-- Display Order -->
-
                             <div class="mb-4">
 
                                 <label for="displayOrder" class="form-label">
@@ -638,9 +593,7 @@
 
                             </div>
 
-
                             <!-- Actions -->
-
                             <div class="d-flex gap-2">
 
                                 <button type="submit" class="btn btn-primary">

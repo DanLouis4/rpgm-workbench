@@ -3,6 +3,7 @@
 <body>
 <tr th:fragment="characterRecord(character)">
     <td th:text="${character.characterId}">1</td>
+
     <!-- Second column: portrait thumbnail -->
     <td>
         <img th:if="${character.imageUrl != null and !#strings.isEmpty(character.imageUrl)}"
@@ -24,6 +25,7 @@
     <td th:text="${character.visibility}">Public</td>
     <td th:text="${character.flagged ? 'Flagged' : 'Clear'}">Clear</td>
     <td th:text="${character.updatedAt != null ? #temporals.format(character.updatedAt, 'MMM dd, yyyy') : '-'}">Updated</td>
+
     <!-- Reserved until the Character profile, update, delete routes exist -->
     <td>
         <a class="btn btn-sm btn-outline-primary"

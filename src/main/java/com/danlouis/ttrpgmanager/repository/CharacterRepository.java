@@ -1,9 +1,11 @@
 package com.danlouis.ttrpgmanager.repository;
 
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
 import com.danlouis.ttrpgmanager.entity.Character;
 import com.danlouis.ttrpgmanager.entity.User;
-import org.springframework.data.jpa.repository.JpaRepository;
-import java.util.List;
 
 /**
  * Provides persistence operations for Character entities.

@@ -1,0 +1,39 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="wideCard(title, url, artworkUrl, placeholderIcon, owner, detail, description, status)">
+
+    <!-- ========================================================= -->
+    <!-- Horizontal Search Result Card                             -->
+    <!-- ========================================================= -->
+
+    <article class="rpgm-member-card rpgm-wide-card">
+
+        <!-- Record artwork or default placeholder -->
+        <div class="rpgm-member-portrait">
+            <i class="bi" th:classappend="${placeholderIcon}" aria-hidden="true"></i>
+            <img th:if="${artworkUrl != null and !#strings.isEmpty(artworkUrl)}"
+                 th:src="${#strings.replace(artworkUrl, '/upload/', '/upload/c_crop,g_custom/c_limit,w_800/')}"
+                 alt="" loading="lazy" onerror="this.style.display='none'">
+        </div>
+
+        <!-- Record identity and details -->
+        <div class="rpgm-wide-main">
+            <div class="rpgm-wide-content">
+                <div class="rpgm-wide-copy">
+                    <a th:if="${url != null}" class="rpgm-wide-title" th:href="@{${url}}" th:text="${title}"></a>
+                    <span th:unless="${url != null}" class="rpgm-wide-title" th:text="${title}"></span>
+                    <small th:if="${owner != null}" th:text="|Added by: ${owner}|"></small>
+                    <hr th:if="${detail != null or description != null}" class="rpgm-identity-divider">
+                    <div th:if="${detail != null}" th:text="${detail}"></div>
+                    <p th:if="${description != null}" class="rpgm-wide-description" th:text="${description}"></p>
+                    <div th:if="${status != null}" class="rpgm-wide-status" th:text="${status}"></div>
+                </div>
+            </div>
+
+            <!-- Read-only profile action -->
+            <footer th:if="${url != null}" class="rpgm-wide-footer">
+                <a class="rpgm-wide-action rpgm-control-view" th:href="@{${url}}">
+                    <i class="bi bi-eye" aria-hidden="true"></i> View
+                </a>
+            </footer>
+        </div>
+    </article>
+</th:block>

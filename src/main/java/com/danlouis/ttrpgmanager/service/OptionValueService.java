@@ -176,7 +176,7 @@ public class OptionValueService {
                         systemTermId,
                         optionGroupId,
                         username);
-        
+
         if (!optionGroup.isActive()) {
                 throw new IllegalArgumentException(
                         "Option Values cannot be updated in a retired Option Group.");
@@ -285,7 +285,7 @@ public class OptionValueService {
                         throw new IllegalArgumentException(
                                 "This Option Value cannot be restored while its Option Group is retired.");
                 }
-                
+
                 OptionValue optionValue = getOptionValueById(optionValueId, optionGroup);
 
                 if (optionValue.isActive()) {

@@ -46,11 +46,13 @@
             </div>
         </div>
 
+        <div class="container" th:replace="~{fragments/character/membership-feedback :: feedback}"></div>
+
         <!-- ========================================================= -->
         <!-- Game Systems                                              -->
         <!-- ========================================================= -->
 
-        <section sec:authorize="hasAnyRole('GAME_DESIGNER', 'ADMINISTRATOR')" class="container rpgm-dashboard-section" aria-labelledby="dashboard-systems-title">
+        <section class="container rpgm-dashboard-section" aria-labelledby="dashboard-systems-title">
 
             <div class="rpgm-dashboard-section-heading text-center">
                 <span class="rpgm-dashboard-section-icon" aria-hidden="true">
@@ -62,16 +64,32 @@
                    class="rpgm-dashboard-subtitle fst-italic mb-0">Owned Game Systems</p>
 
                 <p sec:authorize="hasAnyRole('PLAYER', 'GAME_MASTER')"
-                   class="rpgm-dashboard-subtitle fst-italic mb-0">Available Game Systems</p>
+                   class="rpgm-dashboard-subtitle fst-italic mb-0">
+                    Owned Game Systems
+                    <span th:if="${!#lists.isEmpty(gameSystems)}" class="text-warning small ms-2">
+                        <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                        <span th:if="${settings.maximumRank >= 2}">
+                            Switch to Game Designer in
+                            <a class="text-warning text-decoration-underline" th:href="@{/account/settings}">Account Settings</a>
+                            to edit your Game Systems.
+                        </span>
+                        <span th:if="${settings.maximumRank < 2}">
+                            Game Designer privileges are required to edit your Game Systems and are currently restricted.
+                        </span>
+                    </span>
+                </p>
 
                 <p sec:authorize="hasRole('ADMINISTRATOR')"
-                   class="rpgm-dashboard-subtitle fst-italic mb-0">Game System Administration</p>
+                   class="rpgm-dashboard-subtitle fst-italic mb-0">Owned Game Systems</p>
             </div>
 
             <!-- Existing reusable list fragment: no controller/model changes. -->
-            <div class="rpgm-dashboard-table">
-                <div th:replace="~{fragments/game-system/list :: gameSystemList(${gameSystems})}"></div>
+            <div class="rpgm-member-grid rpgm-tall-grid">
+                <th:block th:each="system : ${gameSystems}">
+                    <div th:replace="~{fragments/dashboard/wide-cards :: systemCard(${system})}"></div>
+                </th:block>
             </div>
+            <p th:if="${#lists.isEmpty(gameSystems)}" class="text-center">No records found.</p>
 
             <div class="rpgm-dashboard-actions">
                 <div sec:authorize="hasAnyRole('GAME_DESIGNER', 'ADMINISTRATOR')">
@@ -94,7 +112,7 @@
         <!-- Campaigns                                                 -->
         <!-- ========================================================= -->
 
-        <section sec:authorize="hasAnyRole('GAME_MASTER','GAME_DESIGNER','ADMINISTRATOR')" class="container rpgm-dashboard-section" aria-labelledby="dashboard-campaigns-title">
+        <section class="container rpgm-dashboard-section" aria-labelledby="dashboard-campaigns-title">
 
             <div class="rpgm-dashboard-section-heading text-center">
                 <span class="rpgm-dashboard-section-icon" aria-hidden="true">
@@ -103,18 +121,34 @@
                 <h2 id="dashboard-campaigns-title" class="h4 text-uppercase mb-1">Campaigns</h2>
 
                 <p sec:authorize="hasRole('PLAYER')"
-                   class="rpgm-dashboard-subtitle fst-italic mb-0">Available Campaigns</p>
+                   class="rpgm-dashboard-subtitle fst-italic mb-0">
+                    Owned Campaigns
+                    <span th:if="${!#lists.isEmpty(campaigns)}" class="text-warning small ms-2">
+                        <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                        <span th:if="${settings.maximumRank >= 1}">
+                            Switch to Game Master<span th:if="${settings.maximumRank >= 2}"> or Game Designer</span> in
+                            <a class="text-warning text-decoration-underline" th:href="@{/account/settings}">Account Settings</a>
+                            to edit your Campaigns.
+                        </span>
+                        <span th:if="${settings.maximumRank < 1}">
+                            Game Master privileges are required to edit your Campaigns and are currently restricted.
+                        </span>
+                    </span>
+                </p>
 
                 <p sec:authorize="hasAnyRole('GAME_MASTER', 'GAME_DESIGNER')"
-                   class="rpgm-dashboard-subtitle fst-italic mb-0">Owned and Available Campaigns</p>
+                   class="rpgm-dashboard-subtitle fst-italic mb-0">Owned Campaigns</p>
 
                 <p sec:authorize="hasRole('ADMINISTRATOR')"
-                   class="rpgm-dashboard-subtitle fst-italic mb-0">Campaign Administration</p>
+                   class="rpgm-dashboard-subtitle fst-italic mb-0">Owned Campaigns</p>
             </div>
 
-            <div class="rpgm-dashboard-table">
-                <div th:replace="~{fragments/campaign/list :: campaignList(${campaigns})}"></div>
+            <div class="rpgm-member-grid rpgm-tall-grid">
+                <th:block th:each="campaign : ${campaigns}">
+                    <div th:replace="~{fragments/dashboard/wide-cards :: campaignCard(${campaign})}"></div>
+                </th:block>
             </div>
+            <p th:if="${#lists.isEmpty(campaigns)}" class="text-center">No records found.</p>
 
             <div class="rpgm-dashboard-actions">
                 <div sec:authorize="hasAnyRole('GAME_DESIGNER', 'GAME_MASTER', 'ADMINISTRATOR')">
@@ -151,9 +185,13 @@
                    class="rpgm-dashboard-subtitle fst-italic mb-0">Character Administration</p>
             </div>
 
-            <div class="rpgm-dashboard-table">
-                <!-- Temporary table presentation for Character READ verification. -->
-                <div th:replace="~{fragments/character/list :: characterList(${characters})}"></div>
+            <div>
+                <p th:if="${#lists.isEmpty(characters)}" class="text-center">No Characters found.</p>
+                <div class="rpgm-member-grid">
+                    <th:block th:each="character : ${characters}">
+                        <div th:replace="~{fragments/dashboard/wide-cards :: wideCharacter(${character}, true)}"></div>
+                    </th:block>
+                </div>
             </div>
 
             <div class="rpgm-dashboard-actions">
@@ -172,5 +210,9 @@
 
         </section>
 
+    </section>
+    <th:block layout:fragment="scripts">
+        <script th:src="@{/js/custom-membership-requests.js}"></script>
+    </th:block>
 </body>
 </html>

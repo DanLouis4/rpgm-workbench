@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/defaultTemplate}">
+<head>
+    <title>Search Help</title>
+</head>
+<body>
+    <section class="container py-5 rpgm-search-page" layout:fragment="content">
+
+        <!-- ========================================================= -->
+        <!-- Page Header / Introduction                                -->
+        <!-- ========================================================= -->
+
+        <h1 class="display-6">Search Help</h1>
+        <p>Select a category or All. Searches are case-insensitive and return only eligible records.</p>
+
+        <!-- ========================================================= -->
+        <!-- Search Expression Examples                                -->
+        <!-- ========================================================= -->
+
+        <div class="table-responsive">
+        <table class="table">
+            <thead><tr><th>Search expression</th><th>Meaning</th></tr></thead>
+            <tbody>
+                <tr><td><code>fantasy</code></td><td>Contains fantasy in a searchable field.</td></tr>
+                <tr><td><code>"fantasy"</code></td><td>Matches an entire searchable field exactly.</td></tr>
+                <tr><td><code>NOT fantasy</code></td><td>Excludes records containing fantasy in any searchable field.</td></tr>
+                <tr><td><code>NOT "fantasy"</code></td><td>Excludes records with a searchable field equal to fantasy.</td></tr>
+                <tr><td><code>fantasy adventure</code></td><td>Both terms must match (implicit AND).</td></tr>
+                <tr><td><code>fantasy NOT dark</code></td><td>Fantasy must match and dark must not match.</td></tr>
+                <tr><td><code>fantasy OR horror</code></td><td>Either term may match.</td></tr>
+            </tbody>
+        </table>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- Field-Specific Searches / Dynamic Filters                 -->
+        <!-- ========================================================= -->
+
+        <h2 class="h5">Field-specific searches</h2>
+        <p>Use key:value to restrict matching to a field. For example, genre:fantasy, NOT genre:"fantasy", system:GURPS, or gender:"male" AND option:rogue. Unsupported fields do not match a module. Add Filter creates a field-specific condition; select NOT to exclude matches. All filter rows must match, including when the search expression contains OR. Structured values match exactly; other filter values match partially.</p>
+
+        <!-- Supported field keys by module -->
+        <p>Game Systems: name, genre, ruleset, description, overview, terminology, group, option, owner. Campaigns: name, system, genre, ruleset, description, section, owner. Characters: name, system, genre, ruleset, gender, type, special_characteristics, description, option, owner. Users: name, user.</p>
+
+        <!-- ========================================================= -->
+        <!-- Global Search Behavior                                    -->
+        <!-- ========================================================= -->
+
+        <p>The navbar treats all text as one literal substring, not an advanced expression.</p>
+
+        <!-- ========================================================= -->
+        <!-- Operator Precedence / Search Scope                        -->
+        <!-- ========================================================= -->
+
+        <p>NOT takes precedence over AND, followed by OR. General keywords include descriptions and non-private campaign section content. GM-only sections are never searched.</p>
+
+        <!-- Search Expression Limits -->
+        <p>Use up to 12 terms and filters per alternative, and 256 characters per expression or filter value. Parenthesized expressions are not supported.</p>
+    </section>
+</body>
+</html>

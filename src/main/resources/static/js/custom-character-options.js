@@ -28,18 +28,40 @@
     const getChildren = (group, allGroups) =>
         [...allGroups.values()].filter(candidate => candidate.parentId === group.id);
 
-    // A classification-only group has no selectable values of its own.
-    const availableChoices = (group, allGroups, visited = new Set()) => {
-        if (visited.has(group.id)) return [];
+    // Empty groups organize choices; they are not independent selectors.
+    const availableChoices = (group, allGroups, allowedParentIds, visited = new Set()) => {
+        if (visited.has(group.id)) {
+            return [];
+        }
         visited.add(group.id);
-        if (group.values.length) return group.values.map(value => ({ ...value, classification: '' }));
+        const matches = value => allowedParentIds === null
+            ? !value.parentValueId
+            : allowedParentIds.has(value.parentValueId);
+        if (group.values.length) {
+            return group.values.filter(matches).map(value => ({ ...value, classification: '' }));
+        }
         return getChildren(group, allGroups).flatMap(child => {
-            if (child.values.length) return child.values.map(value => ({ ...value, classification: child.name }));
-            return availableChoices(child, allGroups, new Set(visited));
+            if (child.values.length) {
+                return child.values.filter(matches).map(value => ({ ...value, classification: child.name }));
+            }
+            return availableChoices(child, allGroups, allowedParentIds, new Set(visited));
         });
     };
 
-    const activeSelections = new Set();
+    // Search descendants for explicitly linked choices, including those beneath
+    // classification-only groups flattened into a parent selector.
+    const dependentGroups = (group, allGroups, parentId, visited = new Set()) => {
+        if (visited.has(group.id)) {
+            return [];
+        }
+        visited.add(group.id);
+        return getChildren(group, allGroups).flatMap(child => {
+            if (child.values.some(value => value.parentValueId === parentId)) {
+                return [child];
+            }
+            return dependentGroups(child, allGroups, parentId, new Set(visited));
+        });
+    };
 
     panels.forEach(panel => {
         const groups = new Map();
@@ -66,17 +88,11 @@
             if (lineage.has(group.id)) return;
             const visited = new Set(lineage);
             visited.add(group.id);
-            const choices = availableChoices(group, groups).filter(value =>
-                !value.parentValueId || (allowedParentIds !== null && allowedParentIds.has(value.parentValueId)));
-            if (!choices.length && !group.values.length && !getChildren(group, groups).length) return;
-
-            // Classification groups are navigation, not additional selections.
-            if (!group.values.length && getChildren(group, groups).length && !choices.length) {
-                getChildren(group, groups).forEach(child => renderGroup(child, mount, allowedParentIds, visited));
+            const choices = availableChoices(group, groups, allowedParentIds);
+            if (!choices.length) {
                 return;
             }
 
-            const children = getChildren(group, groups).filter(child => child.values.length);
             const section = make('section', 'rpgm-character-config-repeat-section');
             const termHeading = panel.querySelector('h2')?.textContent?.trim().toLowerCase();
             if (group.name.toLowerCase() !== termHeading) {
@@ -143,8 +159,12 @@
                     childrenMount.replaceChildren();
                     if (selected) {
                         const descendantParentIds = new Set([selected.id]);
-                        children.forEach(child => renderGroup(child, childrenMount, descendantParentIds, visited));
+                        dependentGroups(group, groups, selected.id).forEach(child => {
+                            renderGroup(child, childrenMount, descendantParentIds, visited);
+                        });
                     }
+                    childrenMount.hidden = !childrenMount.childElementCount;
+                    paired.classList.toggle('rpgm-character-config-repeat-single', childrenMount.hidden);
                     refreshDisabled();
                 };
                 select.addEventListener('change', update);

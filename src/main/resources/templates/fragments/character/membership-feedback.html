@@ -1,0 +1,13 @@
+<!-- Membership operation feedback -->
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="feedback">
+    <div class="alert alert-success"
+         role="status"
+         th:if="${membershipMessage}"
+         th:text="${membershipMessage}">
+    </div>
+    <div class="alert alert-danger"
+         role="alert"
+         th:if="${membershipError}"
+         th:text="${membershipError}">
+    </div>
+</div>

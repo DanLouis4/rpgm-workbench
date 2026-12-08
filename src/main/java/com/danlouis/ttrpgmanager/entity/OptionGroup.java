@@ -79,6 +79,7 @@ public class OptionGroup {
      * @param description explanation of the option group
      * @param allowMultiple whether multiple values may be selected
      * @param displayOrder presentation order of the option group
+     * @param parentOptionGroup the parent option group
      */
     public OptionGroup(
             SystemTerm systemTerm,

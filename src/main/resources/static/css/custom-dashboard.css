@@ -181,7 +181,7 @@
 
 .rpgm-dashboard .rpgm-dashboard-show-more {
     border: 1px solid var(--rpgm-gold);
-    background: rgba(10, 8, 11, 0.18);
+    background: var(--rpgm-navy);
     color: var(--rpgm-gold-light);
 }
 

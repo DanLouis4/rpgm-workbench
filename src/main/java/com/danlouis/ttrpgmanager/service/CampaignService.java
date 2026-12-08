@@ -34,6 +34,8 @@ import com.danlouis.ttrpgmanager.repository.UserRepository;
 @Service
 public class CampaignService {
 
+    private final CharacterCampaignService membershipService;
+
     private static final String GAME_MASTER_ROLE = "GAME_MASTER";
     private static final String GAME_DESIGNER_ROLE = "GAME_DESIGNER";
     private static final String GAME_ADMIN_ROLE = "ADMINISTRATOR";
@@ -53,13 +55,16 @@ public class CampaignService {
      * @param gameSystemRepository repository for Game System records
      * @param campaignSectionRepository repository for Campaign Section records
      * @param userRepository repository for application users
+     * @param imageService service used for image operations
+     * @param membershipService service used for character campaign operations
      */
     public CampaignService(
             CampaignRepository campaignRepository,
             GameSystemRepository gameSystemRepository,
             CampaignSectionRepository campaignSectionRepository,
             UserRepository userRepository,
-            ImageService imageService) {
+            ImageService imageService, CharacterCampaignService membershipService) {
+        this.membershipService = membershipService;
 
         this.campaignRepository = campaignRepository;
         this.gameSystemRepository = gameSystemRepository;
@@ -159,30 +164,31 @@ public class CampaignService {
 
         Campaign campaign = getCampaignById(campaignId);
 
-        // Deleted Campaigns cannot use normal profile retrieval.
-        if (campaign.isDeleted()) {
+        if (!canViewCampaign(campaign, username)) {
             throw new IllegalArgumentException("Campaign unavailable.");
         }
+        return campaign;
+    }
 
-        // Owners retain access to their non-deleted Campaigns.
-        if (isOwner(campaign, username)) {
-            return campaign;
+    /**
+     * Evaluates normal Campaign profile access without throwing on denial.
+     *
+     * @param campaign the campaign
+     * @param username username of the requesting user
+     * @return true if the user may view the Campaign; otherwise false
+     */
+    @Transactional(readOnly = true)
+    public boolean canViewCampaign(Campaign campaign, String username) {
+        if (campaign == null || campaign.isDeleted()) {
+            return false;
         }
-
+        if (isOwner(campaign, username) || membershipService.participant(campaign, username)) {
+            return true;
+        }
         GameSystem gameSystem = campaign.getGameSystem();
-
-        // Public visibility requires an available, public Game System.
-        if (campaign.isPublic()
-                && !campaign.isFlagged()
-                && gameSystem != null
-                && gameSystem.isPublic()
-                && !gameSystem.isDeleted()
-                && !gameSystem.isFlagged()) {
-
-            return campaign;
-        }
-
-        throw new IllegalArgumentException("Campaign unavailable.");
+        return campaign.isPublic() && !campaign.isFlagged()
+                && gameSystem != null && gameSystem.isPublic()
+                && !gameSystem.isDeleted() && !gameSystem.isFlagged();
     }
 
     /**
@@ -285,6 +291,7 @@ public class CampaignService {
     }
 
     // -------------------- Ownership -------------------- //
+
     /**
      * Determines whether a user owns the specified campaign.
      *
@@ -316,6 +323,8 @@ public class CampaignService {
      * @param description Campaign description
      * @param isPublic requested visibility
      * @return the newly created Campaign
+     * @param isActive the active state
+     * @param isCloneable the cloning permission
      */
     @Transactional
     public Campaign createCampaign(
@@ -352,6 +361,7 @@ public class CampaignService {
     }
 
     // -------------------- Campaign Modification -------------------- //
+
     /**
      * Updates an existing campaign owned by an authorized user.
      *
@@ -363,6 +373,8 @@ public class CampaignService {
      * @param description updated campaign description
      * @param isPublic updated visibility setting
      * @return the updated campaign
+     * @param isActive the active state
+     * @param isCloneable the cloning permission
      */
     @Transactional
     public Campaign updateCampaign(

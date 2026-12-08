@@ -116,3 +116,120 @@
 .rpgm-character-profile-stat-term-compact > h3 { font-size:1rem; }
 @media(max-width:850px) { .rpgm-character-profile-stats-rendered { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:580px) { .rpgm-character-profile-stats-rendered { grid-template-columns:minmax(0,1fr); } }
+
+
+/* =========================================================
+   Compact Character Options and Statistics
+   ========================================================= */
+
+.rpgm-character-profile-compact-options .rpgm-character-profile-options-rendered {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem 1rem;
+}
+.rpgm-character-profile-compact-options .rpgm-character-profile-option-term {
+    border: 0;
+    background: none;
+    margin: 0;
+    min-width: 0;
+}
+.rpgm-character-profile-compact-options .rpgm-character-profile-option-term > h3 {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: .85rem;
+}
+.rpgm-character-profile-compact-options .rpgm-character-profile-option-pairs {
+    padding: 0;
+    gap: .35rem;
+}
+.rpgm-character-profile-compact-options .rpgm-character-profile-option-pair {
+    align-items: flex-end;
+    padding: .2rem 0;
+    border: 0;
+    gap: .25rem;
+}
+.rpgm-character-profile-compact-options .rpgm-character-profile-option-part {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.rpgm-character-profile-compact-options .rpgm-character-profile-option-part small {
+    color: #694324;
+}
+.rpgm-character-profile-compact-stats {
+    border-top: 1px solid rgba(105,70,30,.28);
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+.rpgm-character-profile-compact-stats h2 { margin-bottom: .75rem; }
+.rpgm-character-profile-compact-stats .rpgm-character-profile-stats-rendered {
+    display: block;
+}
+.rpgm-character-profile-compact-stats .rpgm-character-profile-stat-term {
+    border: 0;
+    background: none;
+    margin-bottom: .65rem;
+}
+.rpgm-character-profile-compact-stats .rpgm-character-profile-stat-term > h3 {
+    background: none;
+    border: 0;
+    padding: .2rem 0;
+    font-size: .9rem;
+}
+.rpgm-character-profile-compact-stats .rpgm-character-profile-stat-grid {
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    padding: 0;
+    gap: .45rem .8rem;
+}
+.rpgm-character-profile-compact-stats .rpgm-character-profile-stat-card {
+    border: 0;
+    padding: 0;
+    background: none;
+    overflow-wrap: anywhere;
+}
+.rpgm-character-profile-compact-stats .rpgm-character-profile-stat-card-title {
+    display: block;
+    font-size: .85rem;
+}
+.rpgm-character-profile-compact-stats .rpgm-character-profile-stat-card-title small {
+    border: 0;
+    padding: 0;
+    margin-left: .25rem;
+}
+.rpgm-character-profile-compact-stats .rpgm-character-profile-stat-value {
+    font-size: 1.15rem;
+    margin-top: 0;
+}
+.rpgm-character-profile-compact-stats .rpgm-character-profile-stat-children {
+    margin-top: .3rem;
+    padding: .2rem 0 .2rem .5rem;
+    border-top: 0;
+    border-left: 1px solid #d8bd90;
+}
+.rpgm-character-profile-compact-empty {
+    color: #765337;
+    font-style: italic;
+}
+.rpgm-character-profile-compact-empty p { margin: 0; }
+
+/* Join Campaign button on the light parchment background. */
+.rpgm-character-profile-join {
+    --bs-btn-color: #fff4d8;
+    --bs-btn-bg: #65432c;
+    --bs-btn-border-color: #946c36;
+    --bs-btn-hover-color: #fff4d8;
+    --bs-btn-hover-bg: #4c3020;
+    --bs-btn-hover-border-color: #946c36;
+    --bs-btn-active-color: #fff4d8;
+    --bs-btn-active-bg: #3d251a;
+    --bs-btn-active-border-color: #946c36;
+    --bs-btn-focus-shadow-rgb: 148, 108, 54;
+    font-family: Cinzel, serif;
+    border-radius: 0;
+}
+
+@media (max-width: 480px) {
+    .rpgm-character-profile-compact-options .rpgm-character-profile-options-rendered {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

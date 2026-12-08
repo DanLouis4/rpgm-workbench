@@ -5,12 +5,16 @@
       layout:decorate="~{layouts/defaultTemplate}">
 
 <head>
-    <title>Login</title>
+    <title>Sign In</title>
+    <th:block layout:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/custom-dashboard.css}">
+        <link rel="stylesheet" th:href="@{/css/custom-account.css}">
+    </th:block>
 </head>
 
 <body>
 
-    <section layout:fragment="content">
+    <section layout:fragment="content" class="rpgm-dashboard rpgm-account-page flex-grow-1">
 
         <div class="container py-5">
 
@@ -18,13 +22,13 @@
 
                 <div class="col-12 col-md-8 col-lg-5">
 
-                    <div class="card shadow-sm">
+                    <div class="card rpgm-account-card shadow-sm">
 
                         <div class="card-body p-4">
 
                             <div class="text-center mb-4">
 
-                                <i class="bi bi-box-arrow-in-right fs-1"></i>
+                                <img class="rpgm-account-logo" th:src="@{/images/logo_rpgmw.png}" alt="RPGM Workbench">
 
                                 <h1 class="h3 mt-2">
                                     Sign In
@@ -36,7 +40,6 @@
 
                             </div>
 
-
                             <!-- Login Status Message -->
                             <div th:if="${loginStatus}"
                                  class="alert"
@@ -45,7 +48,6 @@
                                  th:text="${loginStatus.message}">
                                 Login status message
                             </div>
-
 
                             <!-- Login Form -->
                             <form th:action="@{/login}"
@@ -69,7 +71,6 @@
 
                                 </div>
 
-
                                 <!-- Password -->
                                 <div class="mb-3">
 
@@ -87,12 +88,11 @@
 
                                 </div>
 
-
                                 <!-- Submit -->
                                 <div class="d-grid">
 
                                     <button type="submit"
-                                            class="btn btn-primary">
+                                            class="btn btn-warning">
 
                                         <i class="bi bi-box-arrow-in-right"></i>
                                         Sign In
@@ -105,7 +105,6 @@
 
 
                             <hr class="my-4">
-
 
                             <!-- Registration Link -->
                             <p class="text-center mb-0">

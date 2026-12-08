@@ -58,6 +58,11 @@ public class CampaignForm {
         return name;
     }
 
+    /**
+     * Sets the name.
+     *
+     * @param name the name
+     */
     public void setName(String name) {
         this.name = name;
     }
@@ -71,6 +76,11 @@ public class CampaignForm {
         return gameSystemId;
     }
 
+    /**
+     * Sets the game system id.
+     *
+     * @param gameSystemId identifier of the Game System
+     */
     public void setGameSystemId(Long gameSystemId) {
         this.gameSystemId = gameSystemId;
     }
@@ -84,6 +94,11 @@ public class CampaignForm {
         return description;
     }
 
+    /**
+     * Sets the description.
+     *
+     * @param description the description
+     */
     public void setDescription(String description) {
         this.description = description;
     }
@@ -97,6 +112,11 @@ public class CampaignForm {
         return isPublic;
     }
 
+    /**
+     * Sets the public visibility setting.
+     *
+     * @param isPublic the public visibility setting
+     */
     public void setIsPublic(boolean isPublic) {
         this.isPublic = isPublic;
     }
@@ -110,6 +130,11 @@ public class CampaignForm {
         return isActive;
     }
 
+    /**
+     * Sets the active state.
+     *
+     * @param isActive the active state
+     */
     public void setIsActive(boolean isActive) {
         this.isActive = isActive;
     }
@@ -123,23 +148,80 @@ public class CampaignForm {
         return isCloneable;
     }
 
+    /**
+     * Sets the cloning permission.
+     *
+     * @param isCloneable the cloning permission
+     */
     public void setIsCloneable(boolean isCloneable) {
         this.isCloneable = isCloneable;
     }
 
-    /** Cloudinary asset identifier submitted by the image uploader. */
-    public String getImageAssetId() { return imageAssetId; }
-    public void setImageAssetId(String imageAssetId) { this.imageAssetId = imageAssetId; }
+    /**
+     * Cloudinary asset identifier submitted by the image uploader.
+     *
+     * @return the image asset id
+     */
+    public String getImageAssetId() {
+        return imageAssetId;
+    }
+    /**
+     * Sets the image asset id.
+     *
+     * @param imageAssetId identifier of the image asset
+     */
+    public void setImageAssetId(String imageAssetId) {
+        this.imageAssetId = imageAssetId;
+    }
 
-    /** Cloudinary public identifier submitted by the image uploader. */
-    public String getImagePublicId() { return imagePublicId; }
-    public void setImagePublicId(String imagePublicId) { this.imagePublicId = imagePublicId; }
+    /**
+     * Cloudinary public identifier submitted by the image uploader.
+     *
+     * @return the image public id
+     */
+    public String getImagePublicId() {
+        return imagePublicId;
+    }
+    /**
+     * Sets the image public id.
+     *
+     * @param imagePublicId identifier of the image public
+     */
+    public void setImagePublicId(String imagePublicId) {
+        this.imagePublicId = imagePublicId;
+    }
 
-    /** Original Cloudinary delivery URL. */
-    public String getImageUrl() { return imageUrl; }
-    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+    /**
+     * Original Cloudinary delivery URL.
+     *
+     * @return the image url
+     */
+    public String getImageUrl() {
+        return imageUrl;
+    }
+    /**
+     * Sets the image url.
+     *
+     * @param imageUrl the image url
+     */
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
 
-    /** True when the user explicitly removes the current image. */
-    public boolean isImageRemoved() { return imageRemoved; }
-    public void setImageRemoved(boolean imageRemoved) { this.imageRemoved = imageRemoved; }
+    /**
+     * True when the user explicitly removes the current image.
+     *
+     * @return true if the explicit image removal setting is set; otherwise false
+     */
+    public boolean isImageRemoved() {
+        return imageRemoved;
+    }
+    /**
+     * Sets the explicit image removal setting.
+     *
+     * @param imageRemoved the explicit image removal setting
+     */
+    public void setImageRemoved(boolean imageRemoved) {
+        this.imageRemoved = imageRemoved;
+    }
 }

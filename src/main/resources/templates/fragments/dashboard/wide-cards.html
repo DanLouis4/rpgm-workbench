@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+    <body>
+
+        <!-- ========================================================= -->
+        <!-- Game System Dashboard Card -->
+        <!-- ========================================================= -->
+
+        <div xmlns:th="http://www.thymeleaf.org"
+             xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+             th:fragment="systemCard(system)"
+             th:with="dashboard=${true}, owned=${#authentication != null and system.owner != null and #authentication.name == system.owner.username}, cardKey=|system-${system.gameSystemId}|, artwork=${@imageService.getGameSystemImage(system.gameSystemId).orElse(null)}"
+             class="rpgm-wide-wrap">
+
+            <!-- Record card content and action strip -->
+            <article class="rpgm-member-card rpgm-wide-card rpgm-tall-card">
+                <div class="rpgm-member-portrait">
+                    <i class="bi bi-image" aria-hidden="true">
+                    </i>
+                    <img th:if="${artwork != null}"
+                         th:src="${#strings.replace(artwork.imageUrl, '/upload/', '/upload/c_crop,g_custom/c_limit,w_800/')}"
+                         alt=""
+                         loading="lazy"
+                         onerror="this.style.display='none'">
+                </div>
+                <div class="rpgm-wide-main">
+                    <div class="rpgm-wide-content">
+                        <div class="rpgm-wide-copy">
+                            <a class="rpgm-wide-title"
+                               th:href="@{/systems/{id}(id=${system.gameSystemId})}"
+                               th:text="${system.name}">
+                            </a>
+                            <p class="rpgm-wide-description" th:text="${system.description}">
+                            </p>
+                            <small th:text="|Added by: ${system.owner != null ? system.owner.username : 'Unknown'}|">
+                            </small>
+                            <div class="rpgm-wide-status">
+                                <span th:text="${system.public ? 'Public' : 'Private'}">
+                                </span>
+                                <span th:classappend="${system.active} ? 'rpgm-lit' : 'rpgm-dim'"
+                                      th:title="${system.active ? 'Active' : 'Inactive'}"
+                                      th:attr="aria-label=${system.active ? 'Active' : 'Inactive'}">
+                                    Active
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="rpgm-wide-footer">
+                        <a class="rpgm-wide-action rpgm-control-view"
+                           th:href="@{/systems/{id}(id=${system.gameSystemId})}">
+                            <i class="bi bi-eye">
+                            </i>
+                            View
+                        </a>
+                        <th:block sec:authorize="hasAnyRole('GAME_DESIGNER','ADMINISTRATOR')">
+                            <th:block th:if="${owned}">
+                                <a class="rpgm-wide-action rpgm-control-edit"
+                                   th:href="@{/systems/{id}/edit(id=${system.gameSystemId})}">
+                                    <i class="bi bi-pencil">
+                                    </i>
+                                    Edit
+                                </a>
+                                <a class="rpgm-wide-action rpgm-control-configure"
+                                   th:href="@{/systems/{id}/terms(id=${system.gameSystemId},returnUrl='/dashboard')}">
+                                    <i class="bi bi-gear">
+                                    </i>
+                                    Configure
+                                </a>
+                                <form method="post"
+                                      th:action="@{/systems/{id}/delete(id=${system.gameSystemId})}"
+                                      onsubmit="return confirm('Move this record to the Trash Bin?');">
+                                    <button class="rpgm-wide-action rpgm-control-delete" type="submit">
+                                        <i class="bi bi-trash">
+                                        </i>
+                                        Delete
+                                    </button>
+                                </form>
+                            </th:block>
+                        </th:block>
+                    </footer>
+                </div>
+            </article>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- Campaign Dashboard Card -->
+        <!-- ========================================================= -->
+
+        <div xmlns:th="http://www.thymeleaf.org"
+             xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+             th:fragment="campaignCard(campaign)"
+             th:with="dashboard=${true}, owned=${#authentication != null and campaign.owner != null and #authentication.name == campaign.owner.username}, cardKey=|campaign-${campaign.campaignId}|, artwork=${@imageService.getImageForCampaign(campaign.campaignId).orElse(null)}, recordId=${campaign.campaignId}"
+             class="rpgm-wide-wrap">
+            <th:block th:with="inItems=${owned and dashboard and incomingMemberships != null ? incomingMemberships.?[campaign.campaignId == #vars.recordId] : {}}, outItems=${owned and dashboard and outgoingMemberships != null ? outgoingMemberships.?[campaign.campaignId == #vars.recordId] : {}}">
+                <article class="rpgm-member-card rpgm-wide-card rpgm-tall-card">
+                    <div class="rpgm-member-portrait">
+                        <i class="bi bi-image" aria-hidden="true">
+                        </i>
+                        <img th:if="${artwork != null}"
+                             th:src="${#strings.replace(artwork.imageUrl, '/upload/', '/upload/c_crop,g_custom/c_limit,w_800/')}"
+                             alt=""
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+                    </div>
+                    <div class="rpgm-wide-main">
+                        <div class="rpgm-wide-content">
+                            <div class="rpgm-wide-copy">
+                                <a class="rpgm-wide-title"
+                                   th:href="@{/campaigns/{id}(id=${campaign.campaignId})}"
+                                   th:text="${campaign.name}">
+                                </a>
+                                <div th:text="${campaign.gameSystem != null ? campaign.gameSystem.name : 'No Game System'}">
+                                </div>
+                                <p class="rpgm-wide-description" th:text="${campaign.description}">
+                                </p>
+                                <small th:text="|Added by: ${campaign.owner != null ? campaign.owner.username : 'Unknown'}|">
+                                </small>
+                                <div class="rpgm-wide-status">
+                                    <span th:text="${campaign.public ? 'Public' : 'Private'}">
+                                    </span>
+                                    <span th:classappend="${campaign.active} ? 'rpgm-lit' : 'rpgm-dim'"
+                                          th:title="${campaign.active ? 'Active' : 'Inactive'}"
+                                          th:attr="aria-label=${campaign.active ? 'Active' : 'Inactive'}">
+                                        Active
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="rpgm-wide-indicators">
+                                <th:block th:if="${owned and dashboard}">
+                                    <div th:replace="~{fragments/dashboard/requests :: indicator(${cardKey}, 'Incoming', ${inItems})}">
+                                    </div>
+                                    <div th:replace="~{fragments/dashboard/requests :: indicator(${cardKey}, 'Outgoing', ${outItems})}">
+                                    </div>
+                                </th:block>
+                            </div>
+                        </div>
+                        <footer class="rpgm-wide-footer">
+                            <a class="rpgm-wide-action rpgm-control-view"
+                               th:href="@{/campaigns/{id}(id=${campaign.campaignId})}">
+                                <i class="bi bi-eye">
+                                </i>
+                                View
+                            </a>
+                            <th:block sec:authorize="hasAnyRole('GAME_MASTER','GAME_DESIGNER','ADMINISTRATOR')">
+                                <th:block th:if="${owned}">
+                                    <a class="rpgm-wide-action rpgm-control-edit"
+                                       th:href="@{/campaigns/{id}/edit(id=${campaign.campaignId})}">
+                                        <i class="bi bi-pencil">
+                                        </i>
+                                        Edit
+                                    </a>
+                                    <form method="post"
+                                          th:action="@{/campaigns/{id}/delete(id=${campaign.campaignId})}"
+                                          onsubmit="return confirm('Move this record to the Trash Bin?');">
+                                        <button class="rpgm-wide-action rpgm-control-delete"
+                                                type="submit">
+                                            <i class="bi bi-trash">
+                                            </i>
+                                            Delete
+                                        </button>
+                                    </form>
+                                </th:block>
+                            </th:block>
+                        </footer>
+                    </div>
+                </article>
+                <th:block th:if="${owned and dashboard}">
+                    <div th:replace="~{fragments/dashboard/requests :: dialog(${cardKey}, ${inItems}, ${outItems}, ${campaign.name}, 'campaign')}">
+                    </div>
+                </th:block>
+            </th:block>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- Character Card -->
+        <!-- ========================================================= -->
+
+        <div xmlns:th="http://www.thymeleaf.org"
+             xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+             th:fragment="wideCharacter(character, dashboard)"
+             th:with="owned=${#authentication != null and character.owner != null and #authentication.name == character.owner.username}, cardKey=|character-${character.characterId}|, artwork=${@imageService.getImageForCharacter(character.characterId).orElse(null)}, recordId=${character.characterId}"
+             class="rpgm-wide-wrap">
+            <th:block th:with="inItems=${owned and dashboard and incomingMemberships != null ? incomingMemberships.?[character.characterId == #vars.recordId] : {}}, outItems=${owned and dashboard and outgoingMemberships != null ? outgoingMemberships.?[character.characterId == #vars.recordId] : {}}, activeMembership=${owned and dashboard ? @characterCampaignService.activeMembershipForOwner(character.characterId, #authentication.name) : null}, linked=${activeMembership != null or @characterCampaignService.active(character.characterId)}">
+                <article class="rpgm-member-card rpgm-wide-card">
+                    <div class="rpgm-member-portrait">
+                        <i class="bi bi-person-fill" aria-hidden="true">
+                        </i>
+                        <img th:if="${character.imageUrl != null and !#strings.isEmpty(character.imageUrl)}"
+                             th:src="${artwork != null ? #strings.replace(artwork.imageUrl, '/upload/', '/upload/c_crop,g_custom/c_limit,w_800/') : character.imageUrl}"
+                             alt=""
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+                    </div>
+                    <div class="rpgm-wide-main">
+                        <div class="rpgm-wide-content">
+                            <div class="rpgm-wide-copy">
+                                <a class="rpgm-wide-title"
+                                   th:href="@{/characters/{id}(id=${character.characterId})}"
+                                   th:text="${character.characterName}">
+                                </a>
+                                <div th:text="${#strings.replace(character.characterType.name(), '_', ' ')}">
+                                </div>
+                                <div th:text="${character.gameSystem != null ? character.gameSystem.name : 'No Game System'}">
+                                </div>
+                                <small th:text="|Added by: ${character.owner != null ? character.owner.username : 'Unknown'}|">
+                                </small>
+                                <div class="rpgm-wide-status">
+                                    <span th:text="${#strings.replace(character.visibility.name(), '_', ' ')}">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="rpgm-wide-indicators">
+                                <button th:if="${activeMembership != null}"
+                                        type="button"
+                                        class="rpgm-activity rpgm-lit"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#${cardKey}-active-campaign|"
+                                        title="View current Campaign"
+                                        aria-label="View current Campaign">
+                                    <i class="bi bi-link-45deg" aria-hidden="true">
+                                    </i>
+                                </button>
+                                <i th:unless="${activeMembership != null}"
+                                   class="bi bi-link-45deg rpgm-activity"
+                                   th:classappend="${linked} ? 'rpgm-lit' : 'rpgm-dim'"
+                                   th:title="${linked ? 'Currently in a Campaign' : 'Not in a Campaign'}"
+                                   th:attr="aria-label=${linked ? 'Currently in a Campaign' : 'Not in a Campaign'}"
+                                   role="img">
+                                </i>
+                                <th:block th:if="${owned and dashboard}">
+                                    <div th:replace="~{fragments/dashboard/requests :: indicator(${cardKey}, 'Incoming', ${inItems})}">
+                                    </div>
+                                    <div th:replace="~{fragments/dashboard/requests :: indicator(${cardKey}, 'Outgoing', ${outItems})}">
+                                    </div>
+                                </th:block>
+                            </div>
+                        </div>
+                        <footer class="rpgm-wide-footer">
+                            <a class="rpgm-wide-action rpgm-control-view"
+                               th:href="@{/characters/{id}(id=${character.characterId})}">
+                                <i class="bi bi-eye">
+                                </i>
+                                View
+                            </a>
+                            <th:block sec:authorize="isAuthenticated()">
+                                <th:block th:if="${owned}">
+                                    <button th:if="${dashboard and !linked}"
+                                            type="button"
+                                            class="rpgm-wide-action rpgm-control-configure rpgm-join-action"
+                                            data-bs-toggle="modal"
+                                            th:attr="data-bs-target=|#${cardKey}-join|">
+                                        <i class="bi bi-person-plus me-1" aria-hidden="true">
+                                        </i>
+                                        Join
+                                    </button>
+                                    <a class="rpgm-wide-action rpgm-control-edit"
+                                       th:href="@{/characters/{id}/edit(id=${character.characterId})}">
+                                        <i class="bi bi-pencil">
+                                        </i>
+                                        Edit
+                                    </a>
+                                    <form method="post"
+                                          th:action="@{/characters/{id}/delete(id=${character.characterId})}"
+                                          onsubmit="return confirm('Move this record to the Trash Bin?');">
+                                        <button class="rpgm-wide-action rpgm-control-delete"
+                                                type="submit">
+                                            <i class="bi bi-trash">
+                                            </i>
+                                            Delete
+                                        </button>
+                                    </form>
+                                </th:block>
+                            </th:block>
+                        </footer>
+                    </div>
+                </article>
+                <th:block th:if="${owned and dashboard}">
+                    <th:block th:unless="${linked}">
+                        <th:block th:with="joinRecords=${@characterCampaignService.applicationCandidates(character, #authentication.name)}">
+                            <div th:replace="~{fragments/character/membership-selection :: dialog(|${cardKey}-join|, 'Join a Campaign', ${character.characterName}, ${joinRecords}, 'character', ${character.characterId}, 'dashboard')}">
+                            </div>
+                        </th:block>
+                    </th:block>
+                    <div th:replace="~{fragments/dashboard/requests :: dialog(${cardKey}, ${inItems}, ${outItems}, ${character.characterName}, 'character')}">
+                    </div>
+                    <th:block th:if="${activeMembership != null}">
+                        <div th:replace="~{fragments/dashboard/requests :: activeCampaignDialog(${cardKey}, ${activeMembership})}">
+                        </div>
+                    </th:block>
+                </th:block>
+            </th:block>
+        </div>
+    </body>
+</html>

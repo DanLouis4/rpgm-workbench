@@ -30,6 +30,8 @@ import com.danlouis.ttrpgmanager.repository.UserRepository;
  *
  * The service manages game system retrieval, creation, modification, deletion,
  * ownership validation, and input normalization.
+ *
+ * @author Daniel Louis
  */
 @Service
 public class GameSystemService {
@@ -87,7 +89,9 @@ public class GameSystemService {
     @Transactional(readOnly = true)
     public List<GameSystem> getPublicGameSystems() {
 
-        return gameSystemRepository.findByIsPublicTrueOrderByNameAsc();
+        return gameSystemRepository.findByIsPublicTrueOrderByNameAsc().stream()
+                .filter(system -> !system.isFlagged() && !system.isDeleted())
+                .toList();
     }
 
     /**
@@ -209,6 +213,7 @@ public class GameSystemService {
      * @param rulesetEdition ruleset edition used by the game system
      * @param description descriptive information for the game system
      * @param systemOverview detailed overview of the game system
+     * @param isActive whether the system is available for new records
      * @param isPublic whether the game system is publicly viewable
      * @param cloneable whether the game system may be cloned by other users
      * @return the newly created game system
@@ -224,6 +229,7 @@ public class GameSystemService {
             String rulesetEdition,
             String description,
             String systemOverview,
+            boolean isActive,
             boolean isPublic,
             boolean cloneable) {
 
@@ -242,6 +248,7 @@ public class GameSystemService {
                 isPublic,
                 false);
 
+        gameSystem.setActive(isActive);
         gameSystem.setCloneable(isPublic && cloneable);
 
         return gameSystemRepository.save(gameSystem);
@@ -254,11 +261,16 @@ public class GameSystemService {
      * @param username username of the authenticated user
      * @param name updated display name
      * @param description updated description
+     * @param isActive updated availability setting
      * @param isPublic updated visibility setting
      * @param cloneable updated cloneable setting
      * @return the updated game system
      * @throws SecurityException if the user does not have permission to manage
      * the game system
+     * @param genre the genre
+     * @param rulesetFamily the ruleset family
+     * @param rulesetEdition the ruleset edition
+     * @param systemOverview the system overview
      */
     @Transactional
     public GameSystem updateGameSystem(
@@ -270,6 +282,7 @@ public class GameSystemService {
             String rulesetEdition,
             String description,
             String systemOverview,
+            boolean isActive,
             boolean isPublic,
             boolean cloneable) {
 
@@ -281,6 +294,10 @@ public class GameSystemService {
 
         requireOwner(gameSystem, user);
 
+        if (gameSystem.isDeleted()) {
+            throw new IllegalArgumentException("Restore the Game System before editing it.");
+        }
+
         gameSystem.setName(normalizeName(name));
         gameSystem.setGenre(normalizeOptionalText(genre, 50));
         gameSystem.setRulesetFamily(normalizeOptionalText(rulesetFamily, 100));
@@ -288,6 +305,7 @@ public class GameSystemService {
         gameSystem.setDescription(normalizeDescription(description));
         gameSystem.setSystemOverview(normalizeSystemOverview(systemOverview));
         gameSystem.setPublic(isPublic);
+        gameSystem.setActive(isActive);
         gameSystem.setCloneable(isPublic && cloneable);
 
         return gameSystemRepository.save(gameSystem);

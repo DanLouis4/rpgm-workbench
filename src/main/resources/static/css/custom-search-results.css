@@ -1,0 +1,13 @@
+/* ================================================================
+   RPGM WORKBENCH - SEARCH RESULTS
+   Page-specific styling for search/index.html.
+   Reuses dashboard headings and shared horizontal cards.
+   ================================================================ */
+
+/* ---------------------------------------------------------
+   Module separation
+   --------------------------------------------------------- */
+
+.rpgm-search-page .rpgm-search-section {
+    border-top: 1px solid rgba(225, 160, 71, 0.25);
+}

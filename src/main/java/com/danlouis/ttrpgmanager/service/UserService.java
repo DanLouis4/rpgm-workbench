@@ -55,8 +55,10 @@ public class UserService {
      * @return the list of publicly selectable application roles
      */
     public List<Role> getRegistrationRoles() {
-        return roleRepository
-                .findByRoleNameNotOrderByRoleIdAsc(ADMINISTRATOR_ROLE);
+        return roleRepository.findByRoleNameNotOrderByRoleIdAsc(ADMINISTRATOR_ROLE)
+                .stream().filter(role -> Role.functionalRank(role.getRoleName()) >= 0)
+                .sorted(java.util.Comparator.comparingInt(role -> Role.functionalRank(role.getRoleName())))
+                .toList();
     }
 
     /**
@@ -92,7 +94,7 @@ public class UserService {
                 .orElseThrow(() ->
                         new IllegalArgumentException("Selected role does not exist."));
 
-        if (ADMINISTRATOR_ROLE.equals(selectedRole.getRoleName())) {
+        if (Role.functionalRank(selectedRole.getRoleName()) < 0) {
             throw new IllegalArgumentException(
                     "Administrator cannot be selected during registration.");
         }
@@ -105,6 +107,45 @@ public class UserService {
                 normalizedEmail,
                 passwordHash);
 
+        user.setMaxRole(roleRepository.findByRoleName("GAME_DESIGNER")
+                .orElseThrow(() -> new IllegalStateException("Game Designer role is missing.")));
         return userRepository.save(user);
+    }
+
+    /**
+     * Provides the current role and privilege ceiling for account settings.
+     */
+    public record RoleSettings(String currentRole, int maximumRank, boolean administrator) { }
+
+    /**
+     * Retrieves the selected role and maximum permitted functional role for the specified account.
+     *
+     * @param username username of the requesting user
+     * @return role settings used by the account and Dashboard views
+     */
+    @Transactional(readOnly = true)
+    public RoleSettings getRoleSettings(String username) {
+        User user = userRepository.findByUsername(username).orElseThrow();
+        String current = user.getRole().getRoleName();
+        return new RoleSettings(current, Role.functionalRank(user.getMaxRole().getRoleName()),
+                ADMINISTRATOR_ROLE.equals(current));
+    }
+
+    /**
+     * Changes only the selected role, never the administrative privilege ceiling.
+     * Rejects unavailable roles, disabled accounts, and changes to an Administrator account.
+     *
+     * @param username username of the requesting user
+     * @param roleName requested functional role name
+     */
+    @Transactional
+    public void changeRole(String username, String roleName) {
+        User user = userRepository.findForRoleChange(username).orElseThrow();
+        int rank = Role.functionalRank(roleName);
+        if (!user.isEnabled() || ADMINISTRATOR_ROLE.equals(user.getRole().getRoleName())
+                || rank < 0 || rank > Role.functionalRank(user.getMaxRole().getRoleName())) {
+            throw new IllegalArgumentException("This role is not available to your account.");
+        }
+        user.setRole(roleRepository.findByRoleName(roleName).orElseThrow());
     }
 }

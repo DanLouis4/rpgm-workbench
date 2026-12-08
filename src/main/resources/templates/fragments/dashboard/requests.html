@@ -1,0 +1,293 @@
+<!-- ========================================================= -->
+<!-- Request Indicator -->
+<!-- ========================================================= -->
+
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="indicator(key, direction, items)">
+    <button type="button"
+            class="rpgm-activity"
+            th:classappend="${#lists.isEmpty(items)} ? 'rpgm-dim' : ''"
+            data-bs-toggle="modal"
+            th:attr="data-bs-target=|#${key}-requests|,data-request-tab=${direction},aria-label=|${direction} requests: ${#lists.size(items)}|"
+            th:title="|${direction} requests|">
+        <i class="bi"
+           th:classappend="${direction == 'Incoming'} ? 'bi-envelope-arrow-down' : 'bi-send'"
+           aria-hidden="true">
+        </i>
+        <span th:text="${#lists.size(items)}">
+        </span>
+    </button>
+</th:block>
+
+<!-- ========================================================= -->
+<!-- Incoming / Outgoing Membership Requests -->
+<!-- ========================================================= -->
+
+<th:block xmlns:th="http://www.thymeleaf.org"
+          th:fragment="dialog(key, inItems, outItems, title, context)">
+    <div class="modal fade rpgm-request-modal"
+         tabindex="-1"
+         th:id="|${key}-requests|"
+         th:attr="aria-labelledby=|${key}-requests-title|"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h2 class="modal-title fs-5" th:id="|${key}-requests-title|">
+                            <i class="bi bi-envelope me-2" aria-hidden="true">
+                            </i>
+                            Membership Requests
+                        </h2>
+                        <div class="rpgm-request-subtitle" th:text="${title}">
+                        </div>
+                    </div>
+                    <button class="btn-close btn-close-white"
+                            type="button"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+                </div>
+                <div class="rpgm-request-tabs nav nav-tabs" role="tablist">
+                    <button th:each="direction : ${ {'Incoming','Outgoing'} }"
+                            type="button"
+                            class="nav-link"
+                            th:classappend="${direction == 'Incoming'} ? 'active' : ''"
+                            data-bs-toggle="tab"
+                            role="tab"
+                            th:id="|${key}-${direction}-tab|"
+                            th:attr="data-bs-target=|#${key}-${direction}-pane|,aria-controls=|${key}-${direction}-pane|,aria-selected=${direction == 'Incoming'},data-request-direction=${direction}"
+                            th:text="|${direction} (${#lists.size(direction == 'Incoming' ? inItems : outItems)})|">
+                    </button>
+                </div>
+                <div class="modal-body tab-content">
+                    <div th:each="direction : ${ {'Incoming','Outgoing'} }"
+                         class="tab-pane fade"
+                         th:classappend="${direction == 'Incoming'} ? 'show active' : ''"
+                         role="tabpanel"
+                         tabindex="0"
+                         th:id="|${key}-${direction}-pane|"
+                         th:attr="aria-labelledby=|${key}-${direction}-tab|"
+                         th:with="items=${direction == 'Incoming' ? inItems : outItems}">
+                        <div th:if="${#lists.isEmpty(items)}" class="rpgm-request-empty">
+                            <i class="bi bi-inbox" aria-hidden="true">
+                            </i>
+                            <p th:text="|No ${#strings.toLowerCase(direction)} pending requests.|">
+                            </p>
+                        </div>
+                        <div th:each="membership : ${items}"
+                             th:insert="~{fragments/dashboard/requests :: requestCard(${membership}, ${direction}, ${context}, 'dashboard')}">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="rpgm-wide-action rpgm-control-close"
+                            type="button"
+                            data-bs-dismiss="modal">
+                        <i class="bi bi-x-lg" aria-hidden="true">
+                        </i>
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+
+<!-- ========================================================= -->
+<!-- Membership Request Card -->
+<!-- ========================================================= -->
+
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="requestCard(membership, direction, context, source)">
+    <article class="rpgm-member-card rpgm-wide-card rpgm-request-card"
+             th:with="isCharacter=${context == 'campaign'}, record=${isCharacter ? membership.character : membership.campaign}, viewable=${@characterCampaignService.canViewRequestRecord(membership, context, #authentication.name)}, portrait=${isCharacter and viewable ? @imageService.getImageForCharacter(membership.character.characterId).orElse(null) : null}, artwork=${!isCharacter and viewable ? @imageService.getImageForCampaign(membership.campaign.campaignId).orElse(null) : null}">
+        <div class="rpgm-member-portrait">
+            <i class="bi"
+               th:classappend="${isCharacter} ? 'bi-person-fill' : 'bi-image'"
+               aria-hidden="true">
+            </i>
+            <img th:if="${isCharacter and viewable and membership.character.imageUrl != null and !#strings.isEmpty(membership.character.imageUrl)}"
+                 th:src="${portrait != null ? #strings.replace(portrait.imageUrl, '/upload/', '/upload/c_crop,g_custom/c_limit,w_800/') : membership.character.imageUrl}"
+                 alt=""
+                 loading="lazy"
+                 onerror="this.style.display='none'">
+            <img th:if="${artwork != null}"
+                 th:src="${#strings.replace(artwork.imageUrl, '/upload/', '/upload/c_crop,g_custom/c_limit,w_800/')}"
+                 alt=""
+                 loading="lazy"
+                 onerror="this.style.display='none'">
+        </div>
+        <div class="rpgm-wide-main">
+            <div class="rpgm-wide-content">
+                <div class="rpgm-wide-copy">
+                    <h3 class="rpgm-wide-title"
+                        th:text="${viewable ? (isCharacter ? membership.character.characterName : membership.campaign.name) : 'Record unavailable'}">
+                    </h3>
+                    <div th:if="${viewable and isCharacter}"
+                         th:text="${#strings.replace(membership.character.characterType.name(), '_', ' ')}">
+                    </div>
+                    <div th:if="${viewable}"
+                         th:text="${record.gameSystem != null ? record.gameSystem.name : 'No Game System'}">
+                    </div>
+                    <small th:if="${viewable}"
+                           th:text="|${isCharacter ? 'Owner' : 'Game Master'}: ${record.owner != null ? record.owner.username : 'Unknown'}|">
+                    </small>
+                    <small th:if="${membership.requestedAt != null}"
+                           th:text="|Requested: ${#temporals.format(membership.requestedAt, 'MMM dd, yyyy')}|">
+                    </small>
+                    <div class="rpgm-request-pending">
+                        <i class="bi bi-clock" aria-hidden="true">
+                        </i>
+                        <span th:text="${direction == 'Incoming' ? 'Awaiting your response' : 'Awaiting response'}">
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <footer class="rpgm-wide-footer">
+                <a th:if="${viewable and isCharacter}"
+                   class="rpgm-wide-action rpgm-control-view"
+                   th:href="@{/characters/{id}(id=${membership.character.characterId})}">
+                    <i class="bi bi-eye" aria-hidden="true">
+                    </i>
+                    View
+                </a>
+                <a th:if="${viewable and !isCharacter}"
+                   class="rpgm-wide-action rpgm-control-view"
+                   th:href="@{/campaigns/{id}(id=${membership.campaign.campaignId})}">
+                    <i class="bi bi-eye" aria-hidden="true">
+                    </i>
+                    View
+                </a>
+                <form th:each="action : ${ {'approve','reject','withdraw'} }"
+                      th:if="${direction == 'Incoming' ? (action == 'reject' or (action == 'approve' and viewable)) : action == 'withdraw'}"
+                      method="post"
+                      th:action="@{/memberships/{action}(action=${action})}">
+                    <input type="hidden"
+                           name="characterId"
+                           th:value="${membership.character.characterId}">
+                    <input type="hidden"
+                           name="campaignId"
+                           th:value="${membership.campaign.campaignId}">
+                    <input type="hidden"
+                           name="source"
+                           th:value="${source}">
+                    <button type="submit"
+                            class="rpgm-wide-action"
+                            th:classappend="${action == 'approve' ? 'rpgm-control-edit' : (action == 'reject' ? 'rpgm-control-delete' : 'rpgm-control-withdraw')}">
+                        <i class="bi"
+                           th:classappend="${action == 'approve' ? 'bi-check-lg' : (action == 'reject' ? 'bi-x-lg' : 'bi-arrow-counterclockwise')}"
+                           aria-hidden="true">
+                        </i>
+                        <span th:text="${action == 'approve' ? (isCharacter ? 'Approve' : 'Accept') : (action == 'reject' ? (isCharacter ? 'Reject' : 'Decline') : 'Withdraw')}">
+                        </span>
+                    </button>
+                </form>
+            </footer>
+        </div>
+    </article>
+</th:block>
+
+<!-- ========================================================= -->
+<!-- Current Campaign Dialog -->
+<!-- ========================================================= -->
+
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="activeCampaignDialog(key, membership)">
+    <div class="modal fade rpgm-request-modal"
+         tabindex="-1"
+         th:id="|${key}-active-campaign|"
+         th:attr="aria-labelledby=|${key}-active-title|"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h2 class="modal-title fs-5" th:id="|${key}-active-title|">
+                            <i class="bi bi-link-45deg me-2" aria-hidden="true">
+                            </i>
+                            Current Campaign
+                        </h2>
+                        <div class="rpgm-request-subtitle"
+                             th:text="${membership.character.characterName}">
+                        </div>
+                    </div>
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+                </div>
+                <div class="modal-body"
+                     th:with="campaign=${membership.campaign}, viewable=${@characterCampaignService.canViewRequestRecord(membership, 'character', #authentication.name)}, artwork=${viewable ? @imageService.getImageForCampaign(campaign.campaignId).orElse(null) : null}">
+                    <article class="rpgm-member-card rpgm-wide-card rpgm-request-card">
+                        <div class="rpgm-member-portrait">
+                            <i class="bi bi-image" aria-hidden="true">
+                            </i>
+                            <img th:if="${artwork != null}"
+                                 th:src="${#strings.replace(artwork.imageUrl, '/upload/', '/upload/c_crop,g_custom/c_limit,w_800/')}"
+                                 alt=""
+                                 loading="lazy"
+                                 onerror="this.style.display='none'">
+                        </div>
+                        <div class="rpgm-wide-main">
+                            <div class="rpgm-wide-content">
+                                <div class="rpgm-wide-copy">
+                                    <h3 class="rpgm-wide-title"
+                                        th:text="${viewable ? campaign.name : 'Campaign unavailable'}">
+                                    </h3>
+                                    <div th:if="${viewable}"
+                                         th:text="${campaign.gameSystem != null ? campaign.gameSystem.name : 'No Game System'}">
+                                    </div>
+                                    <small th:if="${viewable}"
+                                           th:text="|Game Master: ${campaign.owner != null ? campaign.owner.username : 'Unknown'}|">
+                                    </small>
+                                    <p class="rpgm-wide-description"
+                                       th:if="${viewable}"
+                                       th:text="${campaign.description}">
+                                    </p>
+                                    <div class="rpgm-lit">
+                                        <i class="bi bi-link-45deg" aria-hidden="true">
+                                        </i>
+                                        Approved membership
+                                    </div>
+                                </div>
+                            </div>
+                            <footer class="rpgm-wide-footer">
+                                <a th:if="${viewable}"
+                                   class="rpgm-wide-action rpgm-control-view"
+                                   th:href="@{/campaigns/{id}(id=${campaign.campaignId})}">
+                                    <i class="bi bi-eye" aria-hidden="true">
+                                    </i>
+                                    View
+                                </a>
+                                <form method="post"
+                                      th:action="@{/memberships/leave}"
+                                      onsubmit="return confirm('Leave this Campaign? You will need a new approved request to rejoin.');">
+                                    <input type="hidden"
+                                           name="characterId"
+                                           th:value="${membership.character.characterId}">
+                                    <input type="hidden"
+                                           name="campaignId"
+                                           th:value="${campaign.campaignId}">
+                                    <input type="hidden"
+                                           name="source"
+                                           value="dashboard">
+                                    <button type="submit" class="rpgm-wide-action rpgm-control-withdraw">
+                                        <i class="bi bi-box-arrow-right" aria-hidden="true">
+                                        </i>
+                                        Leave Campaign
+                                    </button>
+                                </form>
+                            </footer>
+                        </div>
+                    </article>
+                </div>
+                <div class="modal-footer">
+                    <button type="button"
+                            class="rpgm-wide-action rpgm-control-close"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>

@@ -15,7 +15,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-
 /**
  * Represents a registered user account within the RPGM Workbench.
  *
@@ -44,6 +43,31 @@ public class User {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
+
+    /**
+     * Highest functional role available to this account.
+     */
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "max_role_id", nullable = false)
+    private Role maxRole;
+
+    /**
+     * Returns the maximum permitted functional role.
+     *
+     * @return the maximum permitted functional role
+     */
+    public Role getMaxRole() {
+        return maxRole;
+    }
+
+    /**
+     * Sets the maximum permitted functional role.
+     *
+     * @param maxRole maximum permitted functional role
+     */
+    public void setMaxRole(Role maxRole) {
+        this.maxRole = maxRole;
+    }
 
     /**
      * The unique username used to identify the user within the application.

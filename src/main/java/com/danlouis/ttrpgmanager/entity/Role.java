@@ -7,7 +7,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-
 /**
  * Represents an application role used to define user permissions
  * within the RPGM Workbench.
@@ -20,6 +19,21 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "roles")
 public class Role {
+
+    /**
+     * Functional privileges are cumulative; database identifiers are not ranks.
+     *
+     * @param name application role name
+     * @return 0 for Player, 1 for Game Master, 2 for Game Designer, or -1 for other roles
+     */
+    public static int functionalRank(String name) {
+        return switch (name) {
+            case "PLAYER" -> 0;
+            case "GAME_MASTER" -> 1;
+            case "GAME_DESIGNER" -> 2;
+            default -> -1;
+        };
+    }
 
     /**
      * The unique identifier for the role.

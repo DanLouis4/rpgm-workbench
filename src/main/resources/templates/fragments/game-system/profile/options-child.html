@@ -10,7 +10,6 @@
         childGroupsByParentGroup,
         childValuesByParentValue)">
 
-
     <!-- ===================================================== -->
     <!-- Child Groups for Current Option Value                 -->
     <!-- ===================================================== -->
@@ -21,7 +20,6 @@
 
         <th:block th:if="${childGroups != null
                 and !#lists.isEmpty(childGroups)}">
-
 
             <!-- ================================================= -->
             <!-- Child Option Groups                               -->
@@ -37,7 +35,6 @@
                             : null}
                       ">
 
-
                 <!-- ================================================= -->
                 <!-- Only Render Groups Containing Values              -->
                 <!-- ================================================= -->
@@ -46,7 +43,6 @@
                         and !#lists.isEmpty(childValues)}"
                          class="rpgm-option-child-group
                                 rpgm-profile-collapse">
-
 
                     <!-- ============================================= -->
                     <!-- Child Group Heading                           -->
@@ -80,16 +76,13 @@
 
                     </summary>
 
-
                     <!-- ============================================= -->
                     <!-- Child Group Content                           -->
                     <!-- ============================================= -->
 
                     <div class="rpgm-profile-collapse-content">
 
-
                         <!-- Child Group Description -->
-
                         <p class="rpgm-preserve-text
                                   rpgm-option-child-group-description"
                            th:if="${childGroup.description != null
@@ -97,7 +90,6 @@
                            th:text="${childGroup.description}">
                             Child Option Group description.
                         </p>
-
 
                         <!-- ========================================= -->
                         <!-- Child Values                              -->
@@ -117,7 +109,6 @@
                                                 childValue.description
                                             )}
                                       ">
-
 
                                 <!-- ================================= -->
                                 <!-- Collapsible Child Value           -->
@@ -144,7 +135,6 @@
                                     <div class="rpgm-profile-collapse-content
                                                 rpgm-option-child-value-body">
 
-
                                         <!-- Value Description -->
                                         <div class="rpgm-expandable-description-container"
                                             th:if="${hasDescription}">
@@ -169,9 +159,7 @@
 
                                         </div>
 
-
                                         <!-- Recursive Child Options -->
-
                                         <div th:if="${hasChildren}"
                                              th:replace="~{
                                             fragments/game-system/profile/options-child
@@ -186,7 +174,6 @@
                                     </div>
 
                                 </details>
-
 
                                 <!-- ================================= -->
                                 <!-- Leaf Child Value                  -->

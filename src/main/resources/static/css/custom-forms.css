@@ -118,3 +118,158 @@
     font-size: 1.05rem;
     line-height: 1.5;
 }
+/* ---------------------------------------------------------
+   Shared Configuration Cards and Controls
+   Preserve the existing parchment record creation forms.
+   --------------------------------------------------------- */
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) {
+    --rpgm-config-surface: #202a38;
+    --rpgm-config-header: #293648;
+    --rpgm-config-input: #141d29;
+    --rpgm-config-border: #75654b;
+    --rpgm-config-muted: #c2b9a8;
+    --bs-card-bg: var(--rpgm-config-surface);
+    --bs-card-color: var(--rpgm-cream);
+    --bs-card-border-color: var(--rpgm-config-border);
+    --bs-card-cap-bg: var(--rpgm-config-header);
+    --bs-card-cap-color: var(--rpgm-gold-light);
+    --bs-body-color: var(--rpgm-cream);
+    --bs-secondary-color: var(--rpgm-config-muted);
+    --bs-border-color: var(--rpgm-config-border);
+    color: var(--rpgm-cream);
+    color-scheme: dark;
+    box-shadow: 0 .5rem 1.25rem rgba(0, 0, 0, .2);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) > .card-header {
+    font-family: var(--rpgm-font-heading);
+    font-weight: 600;
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .card-header :is(h1, h2, h3, h4, h5, h6),
+.rpgm-system-config .card:not(.rpgm-system-form-card) .form-label {
+    color: var(--rpgm-gold-light);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .form-check-label {
+    color: var(--rpgm-cream);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) :is(.form-control, .form-select) {
+    background-color: var(--rpgm-config-input);
+    color: var(--rpgm-cream);
+    border-color: var(--rpgm-config-border);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .form-control::placeholder {
+    color: var(--rpgm-config-muted);
+    opacity: 1;
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23F4CF7F' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .form-select option {
+    background-color: var(--rpgm-config-input);
+    color: var(--rpgm-cream);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) :is(.form-control, .form-select, .form-check-input):focus {
+    border-color: var(--rpgm-gold);
+    box-shadow: 0 0 0 .2rem rgba(225, 160, 71, .23);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) :is(.form-control, .form-select):disabled,
+.rpgm-system-config .card:not(.rpgm-system-form-card) .form-control[readonly] {
+    background-color: var(--rpgm-config-header);
+    color: var(--rpgm-config-muted);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .form-text {
+    color: var(--rpgm-config-muted);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .form-check-input {
+    background-color: var(--rpgm-config-input);
+    border-color: var(--rpgm-config-border);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .form-switch .form-check-input:not(:checked) {
+    --bs-form-switch-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='3' fill='%23C2B9A8'/%3E%3C/svg%3E");
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .form-check-input:checked {
+    background-color: var(--rpgm-gold);
+    border-color: var(--rpgm-gold);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .rpgm-option-record {
+    border-bottom-color: var(--rpgm-config-border);
+}
+
+/* Keep Bootstrap's validation and destructive-action semantics. */
+.rpgm-system-config .card:not(.rpgm-system-form-card) {
+    --bs-danger-rgb: 255, 150, 150;
+    --bs-form-invalid-color: #ff9696;
+    --bs-form-invalid-border-color: #ff9696;
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) :is(.form-control, .form-select, .form-check-input).is-invalid,
+.rpgm-system-config .card:not(.rpgm-system-form-card) .was-validated :is(.form-control, .form-select, .form-check-input):invalid {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .invalid-feedback {
+    color: var(--bs-form-invalid-color);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .btn-primary {
+    --bs-btn-color: var(--rpgm-navy);
+    --bs-btn-bg: var(--rpgm-gold);
+    --bs-btn-border-color: var(--rpgm-gold);
+    --bs-btn-hover-color: var(--rpgm-navy);
+    --bs-btn-hover-bg: var(--rpgm-gold-light);
+    --bs-btn-hover-border-color: var(--rpgm-gold-light);
+    --bs-btn-active-color: var(--rpgm-navy);
+    --bs-btn-active-bg: var(--rpgm-gold-light);
+    --bs-btn-active-border-color: var(--rpgm-gold-light);
+    --bs-btn-disabled-color: var(--rpgm-navy);
+    --bs-btn-disabled-bg: var(--rpgm-gold);
+    --bs-btn-disabled-border-color: var(--rpgm-gold);
+    --bs-btn-focus-shadow-rgb: 225, 160, 71;
+    font-weight: 600;
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .btn-outline-secondary {
+    --bs-btn-color: var(--rpgm-config-muted);
+    --bs-btn-border-color: var(--rpgm-config-muted);
+    --bs-btn-hover-color: var(--rpgm-navy);
+    --bs-btn-hover-bg: var(--rpgm-config-muted);
+    --bs-btn-hover-border-color: var(--rpgm-config-muted);
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .btn-outline-success {
+    --bs-btn-color: #83d5ad;
+    --bs-btn-border-color: #83d5ad;
+    --bs-btn-hover-color: #141d29;
+    --bs-btn-hover-bg: #83d5ad;
+    --bs-btn-hover-border-color: #83d5ad;
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .btn-outline-danger {
+    --bs-btn-color: #ff9696;
+    --bs-btn-border-color: #ff9696;
+    --bs-btn-hover-color: #141d29;
+    --bs-btn-hover-bg: #ff9696;
+    --bs-btn-hover-border-color: #ff9696;
+}
+
+.rpgm-system-config .card:not(.rpgm-system-form-card) .btn-outline-primary {
+    --bs-btn-color: var(--rpgm-gold-light);
+    --bs-btn-border-color: var(--rpgm-gold);
+    --bs-btn-hover-color: var(--rpgm-navy);
+    --bs-btn-hover-bg: var(--rpgm-gold-light);
+    --bs-btn-hover-border-color: var(--rpgm-gold-light);
+}

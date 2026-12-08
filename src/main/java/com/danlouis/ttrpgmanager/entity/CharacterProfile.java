@@ -7,10 +7,10 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Lob;
 
 /**
  * Stores optional descriptive details for one Character.
@@ -28,46 +28,64 @@ public class CharacterProfile {
 
     // -------------------- Fields -------------------- //
 
-    /** Database-generated identifier. */
+    /**
+     * Database-generated identifier.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "character_profile_id", nullable = false, updatable = false)
     private Long characterProfileId;
 
-    /** Associated Character. */
+    /**
+     * Associated Character.
+     */
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "character_id", nullable = false, unique = true)
     private Character character;
 
-    /** Optional description detail. */
+    /**
+     * Optional description detail.
+     */
     @Lob
     @Column(name = "description", columnDefinition = "LONGTEXT")
     private String description;
 
-    /** Optional age detail. */
+    /**
+     * Optional age detail.
+     */
     @Column(name = "age", length = 50)
     private String age;
 
-    /** Optional gender detail. */
+    /**
+     * Optional gender detail.
+     */
     @Column(name = "gender", length = 100)
     private String gender;
 
-    /** Optional height detail. */
+    /**
+     * Optional height detail.
+     */
     @Column(name = "height", length = 50)
     private String height;
 
-    /** Optional weight detail. */
+    /**
+     * Optional weight detail.
+     */
     @Column(name = "weight", length = 50)
     private String weight;
 
-    /** Optional specialCharacteristics detail. */
+    /**
+     * Optional specialCharacteristics detail.
+     */
     @Lob
     @Column(name = "special_characteristics", columnDefinition = "LONGTEXT")
     private String specialCharacteristics;
 
     // -------------------- Constructors -------------------- //
 
-    /** Constructs an empty CharacterProfile for JPA. */
+    /**
+     * Constructs an empty CharacterProfile for JPA.
+     */
     public CharacterProfile() {
     }
 

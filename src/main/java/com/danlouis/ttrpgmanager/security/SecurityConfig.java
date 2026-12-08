@@ -35,9 +35,10 @@ public class SecurityConfig {
      * @param http the Spring Security HTTP configuration
      * @return the configured security filter chain
      * @throws Exception if the security configuration cannot be created
+     * @param userDetailsService service used for custom user details operations
      */
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, CustomUserDetailsService userDetailsService)
             throws Exception {
 
         http
@@ -70,17 +71,25 @@ public class SecurityConfig {
                         // ---------------------------------------------------------
                         // Protected Management Routes (MUST precede public wildcards)
                         // ---------------------------------------------------------
+                        .requestMatchers("/admin", "/admin/**").hasRole("ADMINISTRATOR")
+                        .requestMatchers("/moderation/**").authenticated()
+
                         .requestMatchers(
                                 "/systems/create",
                                 "/systems/*/edit",
                                 "/systems/*/delete",
-                                "/systems/*/terms/**")
+                                "/systems/*/terms/**",
+                                "/systems/*/clone",
+                                "/api/images/systems/**")
                         .hasAnyRole("GAME_DESIGNER", "ADMINISTRATOR")
 
                         .requestMatchers(
                                 "/campaigns/create",
                                 "/campaigns/*/edit",
-                                "/campaigns/*/delete")
+                                "/campaigns/*/delete",
+                                "/campaigns/*/clone",
+                                "/campaigns/*/sections/**",
+                                "/api/images/campaigns/**")
                         .hasAnyRole(
                                 "GAME_MASTER",
                                 "GAME_DESIGNER",
@@ -97,6 +106,8 @@ public class SecurityConfig {
                         // ---------------------------------------------------------
                         .requestMatchers(
                                 HttpMethod.GET,
+                                "/search",
+                                "/search/help",
                                 "/systems",
                                 "/systems/*",
                                 "/campaigns",
@@ -151,6 +162,8 @@ public class SecurityConfig {
                         .permitAll()
                 );
 
+        http.addFilterBefore(new AccountStatusFilter(userDetailsService),
+                org.springframework.security.web.access.intercept.AuthorizationFilter.class);
         return http.build();
     }
 
